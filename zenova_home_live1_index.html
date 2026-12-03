@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f7f9fc">
+<title>Zenova | Live Classes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/remixicon@4.6.0/fonts/remixicon.css" rel="stylesheet">
+<style>
+:root{--bg:#f7f9fc;--surface:#fff;--soft:#f0f5fb;--ink:#172338;--muted:#7b8799;--line:#e7edf5;--blue:#3978e8;--dark:#245fc9;--pale:#eaf2ff;--green:#159b78;--greenbg:#e8f8f2;--red:#df4855;--redbg:#fff0f1;--amber:#b9781d;--amberbg:#fff5e5;--radius:18px;--shadow:0 8px 28px rgba(29,54,91,.055)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:13px Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;padding-bottom:82px}button,input,select{font:inherit}button{cursor:pointer}a{color:inherit;text-decoration:none}.hidden{display:none!important}.wrap{max-width:1120px;margin:auto;padding:0 18px}
+.topbar{position:sticky;top:0;z-index:30;background:#ffffffed;backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}.topinner{max-width:1120px;margin:auto;padding:12px 18px;min-height:68px;display:flex;align-items:center;justify-content:space-between;gap:14px}.brand{display:flex;align-items:center;gap:10px}.logo{width:40px;height:40px;border-radius:13px;background:var(--blue);color:#fff;display:grid;place-items:center;font-size:21px;font-weight:800}.brand b{display:block;font-size:15px;letter-spacing:.3px}.brand small{display:block;color:var(--muted);font-size:10px;margin-top:3px}.nav{display:flex;gap:5px}.nav a{padding:10px 12px;border-radius:10px;color:#68778c;font-size:11px;font-weight:700}.nav a.active,.nav a:hover{background:var(--pale);color:var(--dark)}.profile{width:39px;height:39px;border:1px solid var(--line);border-radius:50%;background:var(--soft);display:grid;place-items:center;overflow:hidden;color:var(--dark)}.profile img{width:100%;height:100%;object-fit:cover}
+main{padding-top:23px}.hero{padding:25px;border:1px solid #dce8fb;border-radius:22px;background:linear-gradient(125deg,#fff,#edf4ff);box-shadow:var(--shadow)}.eyebrow{font-size:9px;font-weight:800;letter-spacing:1.2px;color:var(--blue);text-transform:uppercase}.hero h1{font-size:29px;letter-spacing:-1px;margin:8px 0}.hero p{font-size:11px;color:var(--muted);line-height:1.7;margin:0;max-width:650px}.section{margin-top:25px}.heading{display:flex;justify-content:space-between;align-items:end;gap:12px;margin-bottom:13px}.heading h2{font-size:17px;letter-spacing:-.4px;margin:5px 0 0}.heading p{font-size:10px;color:var(--muted);margin:5px 0 0}.panel{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:17px;box-shadow:var(--shadow)}
+.btn{border:0;border-radius:10px;padding:11px 15px;background:var(--blue);color:white;font-size:10px;font-weight:800}.btn:hover{background:var(--dark)}.btn.light{background:var(--pale);color:var(--dark)}.btn.white{background:#fff;color:var(--ink);border:1px solid var(--line)}.btn:disabled{opacity:.55;cursor:not-allowed}.status{display:inline-flex;align-items:center;gap:6px;padding:6px 9px;border-radius:30px;font-size:9px;font-weight:800;white-space:nowrap}.status.live{background:var(--redbg);color:var(--red)}.status.scheduled{background:var(--pale);color:var(--dark)}.status.recorded{background:var(--greenbg);color:var(--green)}.status.completed{background:#eff2f6;color:#68778b}.status.cancelled{background:var(--redbg);color:var(--red)}.pulse{width:7px;height:7px;border-radius:50%;background:var(--red);animation:pulse 1s infinite}@keyframes pulse{50%{opacity:.25;box-shadow:0 0 0 5px #df485530}}
+.feature{display:grid;grid-template-columns:1.1fr .9fr;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:#fff;box-shadow:var(--shadow)}.feature-image{position:relative;min-height:240px;background:var(--soft)}.feature-image img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.feature-image .status{position:absolute;top:14px;left:14px}.feature-copy{padding:22px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center}.feature-copy h3{font-size:19px;line-height:1.4;margin:9px 0 5px}.feature-copy p{font-size:10px;line-height:1.7;color:var(--muted);margin:3px 0}.meta{display:flex;flex-wrap:wrap;gap:12px;margin:12px 0 16px;font-size:10px;color:var(--muted)}.empty{padding:29px 18px;text-align:center;border:1px dashed #d9e2ee;border-radius:14px;background:#fff;color:var(--muted);font-size:11px;line-height:1.7}.empty i{display:block;font-size:27px;color:var(--blue);margin-bottom:7px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.classcard{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;min-width:0}.thumb{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;background:var(--soft)}.cardbody{padding:12px}.cardbody h3{font-size:12px;line-height:1.5;margin:8px 0 5px}.cardbody p{font-size:10px;color:var(--muted);line-height:1.6;margin:4px 0}.cardfoot{display:flex;justify-content:space-between;align-items:center;gap:8px;border-top:1px solid var(--line);padding-top:10px;margin-top:10px}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}.search{flex:1;min-width:170px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:white}.select{padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}.rows{display:grid;gap:9px}.classrow{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px;border:1px solid var(--line);border-radius:13px;background:#fff}.classrow h3{font-size:11px;margin:7px 0 4px}.classrow p{font-size:10px;line-height:1.6;color:var(--muted);margin:0}.rowaction{flex-shrink:0}
+.calendar-layout{display:grid;grid-template-columns:1fr 330px;gap:13px}.calendar-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:13px}.calendar-head strong{font-size:14px}.cal-controls{display:flex;gap:5px}.cal-controls button{padding:7px 10px;border:1px solid var(--line);border-radius:9px;background:#fff;color:var(--dark)}.calendar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}.dayname{text-align:center;padding:8px 2px;font-size:9px;font-weight:800;color:var(--muted)}.day{min-height:62px;text-align:left;padding:6px;border:1px solid var(--line);border-radius:9px;background:#fff;color:var(--ink)}.day:hover{border-color:var(--blue)}.day b{font-size:10px}.day.other{opacity:.35}.day.today{background:var(--pale);border-color:var(--blue)}.day.selected{border:2px solid var(--blue)}.dots{display:flex;gap:3px;margin-top:7px}.dots i{width:6px;height:6px;border-radius:50%;background:var(--blue)}.dots i.live{background:var(--red)}.dots i.recorded{background:var(--green)}.dots i.done{background:#8793a4}.daylist{display:grid;gap:8px;margin-top:12px}.dayevent{padding:11px;border:1px solid var(--line);border-radius:11px}.dayevent b{display:block;font-size:11px;margin:7px 0 4px}.dayevent small{font-size:9px;color:var(--muted)}
+.state{max-width:430px;margin:55px auto;padding:26px;text-align:center;background:#fff;border:1px solid var(--line);border-radius:17px;box-shadow:var(--shadow)}.spinner{width:30px;height:30px;margin:auto;border:3px solid var(--pale);border-top-color:var(--blue);border-radius:50%;animation:spin .8s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}.state p{font-size:11px;line-height:1.7;color:var(--muted);margin-top:12px}.bottom{display:none;position:fixed;bottom:0;left:0;right:0;z-index:40;background:#fffffff5;border-top:1px solid var(--line);padding:7px 8px}.bottominner{max-width:520px;margin:auto;display:grid;grid-template-columns:repeat(5,1fr)}.bottom a{display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px;color:#8491a3;font-size:9px;font-weight:700}.bottom a i{font-size:18px}.bottom a.active{color:var(--dark);background:var(--pale);border-radius:10px}.toast{position:fixed;bottom:95px;left:50%;transform:translateX(-50%);padding:11px 15px;background:var(--ink);color:#fff;border-radius:10px;font-size:10px;z-index:80;opacity:0;pointer-events:none;transition:.2s;max-width:90vw}.toast.show{opacity:1}
+@media(max-width:850px){.calendar-layout{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.feature{grid-template-columns:1fr}.feature-image{min-height:210px}}
+@media(max-width:680px){.wrap{padding:0 12px}.topinner{padding:10px 12px}.nav{display:none}main{padding-top:15px}.hero{padding:20px}.hero h1{font-size:25px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.bottom{display:block}.classrow{align-items:flex-start}.rowaction{align-self:center}.day{min-height:48px;padding:5px}.dayname{font-size:8px}}
+@media(max-width:390px){.grid{grid-template-columns:1fr}.classrow{flex-direction:column}.rowaction{align-self:flex-end}}
+</style>
+</head>
+<body>
+<header class="topbar"><div class="topinner">
+ <a class="brand" href="../"><span class="logo">Z</span><span><b>ZENOVA</b><small>Educations</small></span></a>
+ <nav class="nav"><a href="../">Home</a><a href="../courses/">Courses</a><a class="active" href="./">Live</a><a href="../revision/">Revision</a><a href="../profile/">Profile</a></nav>
+ <a class="profile" href="../profile/" aria-label="Profile"><img id="profilePhoto" class="hidden" alt=""><i id="profileIcon" class="ri-user-line"></i></a>
+</div></header>
+<main class="wrap">
+ <section id="loading" class="state"><div class="spinner"></div><p>Connecting to your Zenova classroom…</p></section>
+ <section id="error" class="state hidden"><i class="ri-error-warning-line" style="font-size:30px;color:var(--red)"></i><h3 style="margin-top:9px">Unable to load Live Classes</h3><p id="errorText"></p><button class="btn" id="retry" style="margin-top:14px">Try again</button></section>
+ <div id="app" class="hidden">
+  <section class="hero"><span class="eyebrow">YOUR CLASSROOM</span><h1>Live Classes</h1><p>Join your scheduled lessons, keep track of upcoming sessions and watch recordings of completed classes.</p></section>
+  <section class="section">
+   <div class="heading"><div><span class="eyebrow">LIVE CLASSROOM</span><h2>Happening Now</h2><p>Join an ongoing lesson.</p></div><span id="liveCount" class="status live">NO LIVE CLASS</span></div>
+   <div id="liveNow"></div>
+  </section>
+  <section class="section"><div class="heading"><div><span class="eyebrow">NEXT IN YOUR TIMETABLE</span><h2>Upcoming Classes</h2><p>Your next scheduled lessons.</p></div></div><div id="upcoming" class="grid"></div><div id="upcomingEmpty" class="empty hidden"><i class="ri-calendar-check-line"></i>No upcoming classes scheduled.</div></section>
+  <section class="section"><div class="heading"><div><span class="eyebrow">YOUR SCHEDULE</span><h2>Class Calendar</h2><p>Choose a date to view your sessions.</p></div></div>
+   <div class="calendar-layout">
+    <div class="panel"><div class="calendar-head"><strong id="monthTitle"></strong><div class="cal-controls"><button id="prevMonth">‹</button><button id="todayBtn">Today</button><button id="nextMonth">›</button></div></div><div id="calendar" class="calendar"></div></div>
+    <div class="panel"><div class="heading"><div><h2 id="selectedTitle" style="font-size:14px">Today's Classes</h2><p id="selectedSub">Select a date on the calendar.</p></div></div><input id="datePicker" type="date" class="select" style="width:100%"><div id="dayClasses" class="daylist"></div><div id="dayEmpty" class="empty hidden" style="margin-top:10px">No classes on this date.</div></div>
+   </div>
+  </section>
+  <section class="section"><div class="heading"><div><span class="eyebrow">LEARN AGAIN</span><h2>Class Recordings</h2><p>Watch recordings after your live session has ended.</p></div></div>
+   <div class="toolbar"><input id="recordingSearch" class="search" placeholder="Search recordings by title, subject or faculty…"><select id="subjectFilter" class="select"><option value="">All subjects</option></select></div>
+   <div id="recordings" class="grid"></div><div id="recordingsEmpty" class="empty hidden"><i class="ri-video-line"></i>No class recordings are available yet.</div>
+  </section>
+  <section class="section"><div class="heading"><div><span class="eyebrow">TODAY</span><h2>Today's Classes</h2><p id="todayLabel"></p></div></div><div id="todayRows" class="rows"></div><div id="todayEmpty" class="empty hidden">No classes scheduled for today.</div></section>
+ </div>
+</main>
+<nav class="bottom"><div class="bottominner"><a href="../"><i class="ri-home-5-line"></i>Home</a><a href="../courses/"><i class="ri-book-2-line"></i>Courses</a><a class="active" href="./"><i class="ri-live-line"></i>Live</a><a href="../revision/"><i class="ri-book-open-line"></i>Revision</a><a href="../profile/"><i class="ri-user-3-line"></i>Profile</a></div></nav>
+<div id="toast" class="toast"></div>
+<script type="module">
+import {auth,db} from "../../firebase/firebase-config.js";
+import {onAuthStateChanged} from "https://www.gstatic.com/firebasejs/12.1.0/firebase-auth.js";
+import {collection,doc,getDoc,getDocs,onSnapshot,query,where} from "https://www.gstatic.com/firebasejs/12.1.0/firebase-firestore.js";
+
+const $=id=>document.getElementById(id);
+const TZ="Asia/Kolkata";
+const state={user:null,student:null,course:null,enrollments:[],courses:[],classes:[],unsubs:[],clock:null,month:new Date(),selected:todayISO()};
+const allowedEnrollment=["approved","active","paid","enrolled","success","completed"];
+
+function norm(v){return String(v??"").trim().toLowerCase().replace(/[^a-z0-9]+/g," ").trim()}
+function normClass(v){const n=norm(v).replace(/\s/g,"");if(["10","10th","class10","10thstandard"].includes(n))return"10th";if(["9","9th","class9","9thstandard"].includes(n))return"9th";if(n.includes("1stpuc")||n.includes("puc1"))return"1stpuc";if(n.includes("2ndpuc")||n.includes("puc2"))return"2ndpuc";return n}
+function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function todayISO(){return new Intl.DateTimeFormat("en-CA",{timeZone:TZ,year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date())}
+function localISO(y,m,d){const x=new Date(y,m,d);return `${x.getFullYear()}-${String(x.getMonth()+1).padStart(2,"0")}-${String(x.getDate()).padStart(2,"0")}`}
+function millis(v){if(!v)return 0;if(typeof v.toMillis==="function")return v.toMillis();if(typeof v.toDate==="function")return v.toDate().getTime();if(typeof v.seconds==="number")return v.seconds*1000;if(typeof v==="number")return v>1e12?v:v*1000;const n=Date.parse(v);return Number.isFinite(n)?n:0}
+function parseLocal(date,time){if(!date)return 0;const t=String(time||"00:00").slice(0,5);const n=Date.parse(`${String(date).slice(0,10)}T${t}:00+05:30`);return Number.isFinite(n)?n:0}
+function startMs(c){return millis(c.startDateTime||c.scheduledStartAt||c.startAt||c.startTimestamp)||parseLocal(c.scheduledDate||c.date||c.classDate||c.startDate,c.scheduledTime||c.startTime||c.time)}
+function endMs(c){const direct=millis(c.endDateTime||c.scheduledEndAt||c.endAt||c.endTimestamp);if(direct)return direct;const explicit=parseLocal(c.endDate||c.scheduledDate||c.date||c.classDate,c.endTime||c.scheduledEndTime);if(explicit)return explicit;const start=startMs(c);return start+(Number(c.durationMinutes||c.duration||c.classDurationMinutes)||60)*60000}
+function phase(c){const s=norm(c.status||c.classStatus);if(c.cancelled===true||["cancelled","canceled"].includes(s))return"cancelled";if(c.archived===true||c.isDeleted===true)return"hidden";if(c.manualEnded===true||c.ended===true||s==="ended"||s==="archived")return"ended";const now=Date.now(),a=startMs(c),b=endMs(c);if(a&&now<a)return"upcoming";if(a&&now>=a&&now<b)return"live";if(a&&now>=b)return"ended";if(s==="live"||c.isLive===true)return"live";if(s==="recorded")return"ended";return"upcoming"}
+function hasRecording(c){return !!(c.recordingUrl||c.recordedUrl||c.replayUrl||c.recordedVideoUrl||c.recordingVideoUrl||c.recordingPlaybackUrl)}
+function classTitle(c){return c.title||c.classTitle||c.name||"Live Class"}
+function subject(c){return c.subjectName||c.subjectTitle||c.subject||"General"}
+function faculty(c){return c.teacherName||c.facultyName||c.faculty||c.teacher||"Zenova Faculty"}
+function thumbnail(c){return c.thumbnailUrl||c.thumbnail||"https://placehold.co/640x360/EAF2FF/3978E8?text=Zenova+Class"}
+function formatTime(ms){return ms?new Intl.DateTimeFormat("en-IN",{timeZone:TZ,hour:"numeric",minute:"2-digit",hour12:true}).format(new Date(ms)):"Time not set"}
+function formatDate(ms){return ms?new Intl.DateTimeFormat("en-IN",{timeZone:TZ,day:"2-digit",month:"short",year:"numeric"}).format(new Date(ms)):""}
+function formatLong(iso){const d=new Date(`${iso}T12:00:00+05:30`);return new Intl.DateTimeFormat("en-IN",{timeZone:TZ,weekday:"long",day:"numeric",month:"long",year:"numeric"}).format(d)}
+function dateKey(c){const n=startMs(c);return n?new Intl.DateTimeFormat("en-CA",{timeZone:TZ,year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date(n)):""}
+function courseIdFromStudent(s){return String(s.courseId||s.crmCourseId||s.batchId||s.courseID||"")}
+function enrollmentCourseId(e){return String(e.crmCourseId||e.courseId||e.courseID||e.batchId||"")}
+function studentHasAccess(course){
+ if(!course)return false;
+ if(state.enrollments.some(e=>enrollmentCourseId(e)===String(course.id)&&(!norm(e.status||e.enrollmentStatus)||allowedEnrollment.includes(norm(e.status||e.enrollmentStatus)))))return true;
+ for(const list of [state.student.purchasedCourseIds,state.student.enrolledCourseIds,state.student.courseIds,state.student.purchasedCourses,state.student.enrolledCourses]){
+  if(Array.isArray(list)&&list.some(x=>String(typeof x==="object"?(x.courseId||x.id||x.crmCourseId):x)===String(course.id)))return true;
+ }
+ const uid=state.user.uid,cs=norm(course.studentAccess?.[uid]||course.enrollments?.[uid]?.status||"");
+ if(allowedEnrollment.includes(cs))return true;
+ return courseIdFromStudent(state.student)===String(course.id);
+}
+function courseMatches(c){
+ const ids=[c.courseId,c.crmCourseId,c.courseID,c.batchId,c.course_id].filter(v=>v!==undefined&&v!==null&&String(v)!=="").map(String);
+ if(ids.length)return ids.includes(String(state.course?.id));
+ const ca=normClass(c.courseClass||c.className||c.standard||c.targetClass||""),cb=normClass(state.course?.className||state.course?.courseClass||state.course?.targetClass||state.course?.standard||state.course?.grade||"");
+ const na=norm(c.courseName||c.batchName||c.courseTitle||""),nb=norm(state.course?.courseName||state.course?.name||state.course?.title||"");
+ return !!((ca&&cb&&ca===cb)||(na&&nb&&na===nb));
+}
+function accessAllowed(c){const type=String(c.accessType||"PAID").toUpperCase();if(type==="FREE")return true;return studentHasAccess(state.course)}
+function classVisible(c){return c.active!==false&&c.isDeleted!==true&&c.archived!==true&&c.published!==false&&norm(c.publicationStatus||"published")!=="draft"&&courseMatches(c)}
+function showToast(msg){const el=$("toast");el.textContent=msg;el.classList.add("show");clearTimeout(showToast.timer);showToast.timer=setTimeout(()=>el.classList.remove("show"),2800)}
+function showError(msg){$("loading").classList.add("hidden");$("app").classList.add("hidden");$("error").classList.remove("hidden");$("errorText").textContent=msg}
+function showApp(){$("loading").classList.add("hidden");$("error").classList.add("hidden");$("app").classList.remove("hidden")}
+function clean(){state.unsubs.forEach(fn=>{try{fn()}catch{}});state.unsubs=[];if(state.clock)clearInterval(state.clock);state.clock=null}
+function renderProfile(){const url=state.student.photoURL||state.student.photoUrl||state.student.profilePhotoUrl||state.user.photoURL;if(url){$("profilePhoto").src=url;$("profilePhoto").classList.remove("hidden");$("profileIcon").classList.add("hidden")}}
+async function initialize(user){
+ clean();state.user=user;$("loading").classList.remove("hidden");$("error").classList.add("hidden");
+ const snap=await getDoc(doc(db,"zen2Students",user.uid));if(!snap.exists())throw new Error("Your Zenova student profile was not found. Please contact your academy.");
+ state.student={id:snap.id,...snap.data()};if(state.student.onboardingComplete===false){location.href="../../account/onboarding/";return}
+ renderProfile();
+ // Keep the existing studentEnrollments and zen2Courses lookup used by the current Live page.
+ const [enrollSnap,courseSnap]=await Promise.all([
+  getDocs(query(collection(db,"studentEnrollments"),where("studentUid","==",user.uid))),
+  getDocs(collection(db,"zen2Courses"))
+ ]);
+ state.enrollments=enrollSnap.docs.map(d=>({id:d.id,...d.data()}));
+ state.courses=courseSnap.docs.map(d=>({id:d.id,...d.data()})).filter(c=>c.active!==false&&c.isPublished!==false&&c.published!==false&&!["inactive","draft","archived","deleted"].includes(norm(c.status)));
+ const direct=courseIdFromStudent(state.student);
+ state.course=state.courses.find(c=>c.id===direct)||null;
+ if(!state.course){
+  const sc=normClass(state.student.className||state.student.class||state.student.standard||state.student.grade||state.student.targetClass||"");
+  const sm=norm(state.student.medium||state.student.languageMedium||state.student.studyMedium||"");
+  state.course=state.courses.find(c=>normClass(c.className||c.courseClass||c.targetClass||c.standard||c.grade||c.crmClass||"")===sc&&(!sm||!norm(c.medium||c.languageMedium)||norm(c.medium||c.languageMedium)===sm))||null;
+ }
+ if(!state.course){
+  const e=state.enrollments.find(x=>{const st=norm(x.status||x.enrollmentStatus);return !st||allowedEnrollment.includes(st)});
+  const id=e&&enrollmentCourseId(e);if(id)state.course=state.courses.find(c=>c.id===id)||{id,courseName:e.courseName||e.batchName||"My Batch"};
+ }
+ if(!state.course)throw new Error("Your course or batch is not linked to your student profile. Please contact your academy administrator.");
+ if(!studentHasAccess(state.course)&&!state.classes.some(c=>String(c.accessType).toUpperCase()==="FREE")){/* Access will be checked per class. */}
+ state.selected=todayISO();state.month=new Date();
+ $("datePicker").value=state.selected;
+ state.unsubs.push(onSnapshot(collection(db,"liveClasses"),ss=>{
+  state.classes=ss.docs.map(d=>({id:d.id,...d.data()})).filter(classVisible).sort((a,b)=>startMs(a)-startMs(b));
+  renderAll();
+ },err=>{console.error("liveClasses listener",err);showToast("Unable to sync classes. Check liveClasses Firestore read permission.")}));
+ renderAll();showApp();
+ state.clock=setInterval(()=>{renderLive();renderUpcoming();renderCalendar();renderDay();renderToday()},15000);
+}
+function statusMarkup(c){const p=phase(c);if(p==="live")return'<span class="status live"><span class="pulse"></span> LIVE NOW</span>';if(p==="upcoming")return'<span class="status scheduled">SCHEDULED</span>';if(p==="cancelled")return'<span class="status cancelled">CANCELLED</span>';return hasRecording(c)?'<span class="status recorded">RECORDING AVAILABLE</span>':'<span class="status completed">COMPLETED</span>'}
+function timeRange(c){return `${formatTime(startMs(c))} – ${formatTime(endMs(c))}`}
+function renderAll(){renderLive();renderUpcoming();renderCalendar();renderDay();renderToday();renderRecordings();populateSubjects()}
+function renderLive(){
+ const list=state.classes.filter(c=>phase(c)==="live"&&accessAllowed(c)).sort((a,b)=>startMs(a)-startMs(b));
+ $("liveCount").innerHTML=list.length?`<span class="pulse"></span> ${list.length} LIVE`:"NO LIVE CLASS";
+ if(!list.length){$("liveNow").innerHTML='<div class="empty"><i class="ri-calendar-check-line"></i><b>No live classes at the moment</b><br>Your next scheduled class will appear in Upcoming Classes.</div>';return}
+ const c=list[0];
+ $("liveNow").innerHTML=`<article class="feature"><div class="feature-image"><img src="${esc(thumbnail(c))}" alt=""><span class="status live"><span class="pulse"></span> LIVE NOW</span></div><div class="feature-copy"><span class="eyebrow">${esc(subject(c))}</span><h3>${esc(classTitle(c))}</h3><p>${esc(c.chapterName||"")} · ${esc(faculty(c))}</p><div class="meta"><span><i class="ri-time-line"></i> ${esc(timeRange(c))}</span><span><i class="ri-video-line"></i> ${esc(provider(c))}</span></div><button class="btn" id="joinFeatured"><i class="ri-play-fill"></i> Join Live Class</button></div></article>`;
+ $("joinFeatured").onclick=()=>joinClass(c);
+}
+function renderUpcoming(){
+ const list=state.classes.filter(c=>phase(c)==="upcoming"&&startMs(c)>Date.now()&&accessAllowed(c)).sort((a,b)=>startMs(a)-startMs(b)).slice(0,6);
+ $("upcomingEmpty").classList.toggle("hidden",list.length>0);
+ $("upcoming").innerHTML=list.map(c=>`<article class="classcard"><img class="thumb" src="${esc(thumbnail(c))}" alt=""><div class="cardbody">${statusMarkup(c)}<h3>${esc(classTitle(c))}</h3><p>${esc(subject(c))} · ${esc(c.chapterName||"")}</p><p>${esc(faculty(c))}</p><div class="cardfoot"><span style="font-size:9px;color:var(--muted)">${esc(formatDate(startMs(c)))} · ${esc(formatTime(startMs(c)))}</span><span style="font-size:9px;font-weight:800;color:var(--dark)">UP NEXT</span></div></div></article>`).join("");
+}
+function classRow(c){
+ const p=phase(c);let action="";
+ if(p==="live")action=`<button class="btn" data-join="${esc(c.id)}">JOIN LIVE</button>`;
+ else if(p==="upcoming")action='<button class="btn white" disabled>UPCOMING</button>';
+ else if(p==="ended"&&hasRecording(c))action=`<button class="btn light" data-record="${esc(c.id)}">WATCH RECORDING</button>`;
+ else if(p==="cancelled")action='<span class="status cancelled">CANCELLED</span>';
+ else action='<span class="status completed">COMPLETED</span>';
+ return `<article class="classrow"><div>${statusMarkup(c)}<h3>${esc(classTitle(c))}</h3><p>${esc(subject(c))} · ${esc(c.chapterName||"")}<br>${esc(faculty(c))} · ${esc(timeRange(c))}</p></div><div class="rowaction">${action}</div></article>`;
+}
+function bindRows(root){root.querySelectorAll("[data-join]").forEach(b=>b.onclick=()=>{const c=state.classes.find(x=>x.id===b.dataset.join);if(c)joinClass(c)});root.querySelectorAll("[data-record]").forEach(b=>b.onclick=()=>{const c=state.classes.find(x=>x.id===b.dataset.record);if(c)watchRecording(c)})}
+function renderToday(){const iso=todayISO(),list=state.classes.filter(c=>dateKey(c)===iso&&accessAllowed(c));$("todayLabel").textContent=formatLong(iso);$("todayEmpty").classList.toggle("hidden",list.length>0);$("todayRows").innerHTML=list.map(classRow).join("");bindRows($("todayRows"))}
+function renderCalendar(){
+ const y=state.month.getFullYear(),m=state.month.getMonth(),first=new Date(y,m,1),offset=first.getDay(),days=new Date(y,m+1,0).getDate(),prev=new Date(y,m,0).getDate();
+ $("monthTitle").textContent=state.month.toLocaleDateString("en-IN",{month:"long",year:"numeric"});
+ let out=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].map(x=>`<div class="dayname">${x}</div>`).join("");
+ for(let i=0;i<42;i++){
+  let d,iso,other=false;if(i<offset){d=prev-offset+i+1;iso=localISO(y,m-1,d);other=true}else if(i>=offset+days){d=i-offset-days+1;iso=localISO(y,m+1,d);other=true}else{d=i-offset+1;iso=localISO(y,m,d)}
+  const items=state.classes.filter(c=>dateKey(c)===iso&&accessAllowed(c));
+  out+=`<button class="day ${other?"other":""} ${iso===todayISO()?"today":""} ${iso===state.selected?"selected":""}" data-day="${iso}"><b>${d}</b><span class="dots">${items.slice(0,4).map(c=>`<i class="${phase(c)==="live"?"live":phase(c)==="ended"?(hasRecording(c)?"recorded":"done"):""}"></i>`).join("")}</span></button>`;
+ }
+ $("calendar").innerHTML=out;
+ $("calendar").querySelectorAll("[data-day]").forEach(b=>b.onclick=()=>selectDate(b.dataset.day));
+}
+function selectDate(iso){state.selected=iso;$("datePicker").value=iso;renderCalendar();renderDay()}
+function renderDay(){const iso=state.selected,list=state.classes.filter(c=>dateKey(c)===iso&&accessAllowed(c));$("selectedTitle").textContent=formatLong(iso);$("selectedSub").textContent=`${list.length} class${list.length===1?"":"es"} scheduled`; $("dayEmpty").classList.toggle("hidden",list.length>0);$("dayClasses").innerHTML=list.map(c=>`<article class="dayevent">${statusMarkup(c)}<b>${esc(classTitle(c))}</b><small>${esc(subject(c))} · ${esc(timeRange(c))}</small><div style="margin-top:8px">${phase(c)==="live"?`<button class="btn" data-join="${esc(c.id)}">Join class</button>`:phase(c)==="ended"&&hasRecording(c)?`<button class="btn light" data-record="${esc(c.id)}">Watch recording</button>`:""}</div></article>`).join("");bindRows($("dayClasses"))}
+function populateSubjects(){const values=[...new Set(state.classes.map(subject).filter(x=>x&&x!=="General"))].sort();const current=$("subjectFilter").value;$("subjectFilter").innerHTML='<option value="">All subjects</option>'+values.map(v=>`<option value="${esc(v)}">${esc(v)}</option>`).join("");$("subjectFilter").value=values.includes(current)?current:""}
+function renderRecordings(){
+ const q=norm($("recordingSearch").value),sub=$("subjectFilter").value;
+ const list=state.classes.filter(c=>phase(c)==="ended"&&hasRecording(c)&&accessAllowed(c)&&(!sub||subject(c)===sub)&&(!q||norm([classTitle(c),subject(c),faculty(c),c.chapterName].join(" ")).includes(q))).sort((a,b)=>startMs(b)-startMs(a));
+ $("recordingsEmpty").classList.toggle("hidden",list.length>0);
+ $("recordings").innerHTML=list.map(c=>`<article class="classcard"><img class="thumb" src="${esc(c.recordingThumbnailUrl||thumbnail(c))}" alt=""><div class="cardbody"><span class="status recorded">RECORDING AVAILABLE</span><h3>${esc(classTitle(c))}</h3><p>${esc(subject(c))} · ${esc(c.chapterName||"")}</p><p>${esc(faculty(c))} · ${esc(formatDate(startMs(c)))}</p><div class="cardfoot"><span style="font-size:9px;color:var(--muted)">Recorded class</span><button class="btn light" data-record="${esc(c.id)}">Watch</button></div></div></article>`).join("");
+ $("recordings").querySelectorAll("[data-record]").forEach(b=>b.onclick=()=>{const c=state.classes.find(x=>x.id===b.dataset.record);if(c)watchRecording(c)});
+}
+function provider(c){const t=String(c.sourceType||c.liveType||c.mode||"").toUpperCase();if(t.includes("ZOOM"))return"ZOOM CLASSROOM";if(t.includes("YOUTUBE"))return"YOUTUBE LIVE";if(c.recordedAsLive||c.playAsLive||t==="EXTERNAL_VIDEO")return"VIDEO STREAM";return"ZENOVA LIVE"}
+function joinClass(c){
+ if(phase(c)!=="live"){showToast("This class is not live right now.");return}
+ if(!accessAllowed(c)){showToast("Your account does not have access to this class.");return}
+ const type=String(c.sourceType||c.liveType||c.mode||"").toUpperCase();
+ if(type==="ZOOM"||type.includes("ZOOM")){location.href=`../liveclass/?liveClassId=${encodeURIComponent(c.id)}`;return}
+ location.href=`../livevideoplayer/?liveClassId=${encodeURIComponent(c.id)}`;
+}
+function watchRecording(c){if(!hasRecording(c)){showToast("Recording is not available yet.");return}if(!accessAllowed(c)){showToast("Your account does not have access to this recording.");return}location.href=`../videoplayer/?liveClassId=${encodeURIComponent(c.id)}`}
+onAuthStateChanged(auth,async user=>{
+ clean();
+ if(!user){const url=new URL("../../login/",location.href);url.searchParams.set("redirect",location.href);location.href=url.toString();return}
+ try{await initialize(user)}catch(e){console.error("Zenova Live1 initialization",e);showError(e.message||"Unable to load your classes.")}
+});
+$("retry").onclick=()=>location.reload();
+$("prevMonth").onclick=()=>{state.month=new Date(state.month.getFullYear(),state.month.getMonth()-1,1);renderCalendar()};
+$("nextMonth").onclick=()=>{state.month=new Date(state.month.getFullYear(),state.month.getMonth()+1,1);renderCalendar()};
+$("todayBtn").onclick=()=>{state.month=new Date();selectDate(todayISO())};
+$("datePicker").onchange=e=>{if(!e.target.value)return;const [y,m]=e.target.value.split("-").map(Number);state.month=new Date(y,m-1,1);selectDate(e.target.value)};
+$("recordingSearch").oninput=renderRecordings;$("subjectFilter").onchange=renderRecordings;
+window.addEventListener("beforeunload",clean);
+</script>
+</body></html>
