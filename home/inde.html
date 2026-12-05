@@ -1,202 +1,47 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#3978e8">
-<title>Zenova | Home</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6f8fc"><title>Zenova | Student Home</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Kannada:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link href="https://cdn.jsdelivr.net/npm/remixicon@4.6.0/fonts/remixicon.css" rel="stylesheet">
 <style>
-:root{--bg:#f7f9fc;--surface:#fff;--soft:#f0f5fb;--ink:#172338;--muted:#7b8799;--line:#e7edf5;--blue:#3978e8;--blue-dark:#245fc9;--blue-soft:#eaf2ff;--green:#159b78;--green-soft:#e8f8f2;--orange:#b87921;--orange-soft:#fff4e7;--red:#d94c59;--radius:18px}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;padding-bottom:92px}a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}.hidden{display:none!important}.wrap{width:min(100%,1080px);margin:auto}.topbar{position:sticky;top:0;z-index:20;background:#ffffffed;backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}.topinner{width:min(100%,1080px);margin:auto;min-height:68px;padding:10px 18px;display:flex;align-items:center;justify-content:space-between;gap:14px}.brand{display:flex;align-items:center;gap:10px}.logo{width:40px;height:40px;border-radius:13px;background:var(--blue);display:grid;place-items:center;color:#fff;font-weight:800;font-size:21px}.brand strong{font-size:15px;letter-spacing:-.4px}.brand small{display:block;color:var(--muted);font-size:10px;margin-top:3px}.desktopnav{display:flex;gap:4px}.desktopnav a{padding:10px 12px;border-radius:10px;color:#69778b;font-size:12px;font-weight:650}.desktopnav a.active,.desktopnav a:hover{background:var(--blue-soft);color:var(--blue-dark)}.avatar{width:40px;height:40px;border-radius:50%;overflow:hidden;border:1px solid var(--line);background:var(--soft);display:grid;place-items:center;color:var(--blue-dark)}.avatar img{width:100%;height:100%;object-fit:cover}.page{padding:24px 18px 35px}.greeting{display:flex;justify-content:space-between;align-items:center;gap:15px;margin:8px 0 22px}.eyebrow{font-size:10px;font-weight:800;letter-spacing:1.2px;color:var(--blue);text-transform:uppercase}.greeting h1{font-size:clamp(24px,4vw,32px);letter-spacing:-1px;margin:7px 0}.greeting p{margin:0;color:var(--muted);font-size:12px;line-height:1.6}.codepill{padding:8px 11px;border-radius:10px;background:#fff;border:1px solid var(--line);font-size:10px;color:var(--muted);white-space:nowrap}.section{margin-top:25px}.heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:13px}.heading h2{font-size:17px;letter-spacing:-.4px;margin:0}.heading p{font-size:11px;color:var(--muted);margin:5px 0 0}.link{border:0;background:none;color:var(--blue-dark);font-size:11px;font-weight:750}.dashboard{background:linear-gradient(135deg,#edf4ff,#f7faff);border:1px solid #dce8fb;border-radius:20px;padding:19px}.dash-top{display:flex;justify-content:space-between;gap:12px;align-items:center}.dash-top strong{font-size:13px}.date{font-size:10px;color:#6f8099}.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:17px}.stat{background:#fff;border:1px solid #e5edf9;border-radius:13px;padding:13px}.stat b{display:block;font-size:25px;letter-spacing:-.7px;color:var(--blue-dark);font-variant-numeric:tabular-nums}.stat span{font-size:10px;color:var(--muted);display:block;margin-top:5px}.stat.done b{color:var(--green)}.stat.pending b{color:var(--orange)}.progressline{display:flex;justify-content:space-between;margin:15px 0 8px;font-size:11px;font-weight:700}.track{height:8px;background:#dfe9f8;border-radius:99px;overflow:hidden}.fill{height:100%;width:0;background:var(--green);border-radius:inherit;transition:width .25s}.primary{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;background:var(--blue);color:#fff;padding:11px 15px;border-radius:10px;font-size:11px;font-weight:750}.dash-action{margin-top:15px}.classlist{display:grid;gap:10px}.classcard{display:grid;grid-template-columns:76px minmax(0,1fr) auto;align-items:center;gap:13px;background:#fff;border:1px solid var(--line);border-radius:15px;padding:12px}.thumb{width:76px;aspect-ratio:16/10;border-radius:10px;overflow:hidden;background:var(--blue-soft);display:grid;place-items:center;color:var(--blue);font-size:23px}.thumb img{width:100%;height:100%;object-fit:cover}.classinfo{min-width:0}.classinfo h3{font-size:12px;margin:0;line-height:1.5}.classinfo p{font-size:10px;color:var(--muted);margin:5px 0 0;line-height:1.5}.classmeta{display:flex;gap:6px;flex-wrap:wrap;margin-top:7px}.tag{font-size:9px;padding:5px 7px;border-radius:7px;background:#f1f5fa;color:#65758a}.status{font-size:9px;font-weight:800;padding:5px 8px;border-radius:7px;white-space:nowrap}.status.complete{background:var(--green-soft);color:var(--green)}.status.pending{background:var(--orange-soft);color:var(--orange)}.status.upcoming{background:var(--blue-soft);color:var(--blue-dark)}.status.live{background:#fff0f0;color:var(--red)}.empty{padding:22px 15px;background:#fff;border:1px dashed #dce4ef;border-radius:15px;text-align:center;color:var(--muted);font-size:11px;line-height:1.7}.empty i{font-size:24px;color:#94a9c6;display:block;margin-bottom:7px}.livebox{border:1px solid #f2d8dc;background:#fffafa;border-radius:16px;padding:16px;display:flex;align-items:center;gap:13px}.liveicon{width:48px;height:48px;border-radius:14px;background:#ffeded;color:var(--red);display:grid;place-items:center;font-size:23px;flex:0 0 48px}.livecopy{flex:1;min-width:0}.livecopy strong{font-size:12px}.livecopy p{font-size:10px;color:var(--muted);margin:5px 0 0}.continue{display:flex;align-items:center;gap:13px;background:#fff;border:1px solid var(--line);border-radius:15px;padding:14px}.continueicon{width:48px;height:48px;border-radius:13px;background:var(--green-soft);color:var(--green);display:grid;place-items:center;font-size:23px}.continuecopy{flex:1;min-width:0}.continuecopy strong{font-size:12px}.continuecopy p{font-size:10px;color:var(--muted);margin:5px 0 0}.quickgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.quick{padding:16px 12px;border:1px solid var(--line);border-radius:14px;background:#fff;display:flex;align-items:center;gap:10px}.quick i{font-size:21px;color:var(--blue)}.quick span{font-size:11px;font-weight:700}.bottom{position:fixed;z-index:30;bottom:0;left:0;right:0;background:#ffffffed;backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:8px 10px calc(8px + env(safe-area-inset-bottom))}.bottominner{width:min(100%,520px);margin:auto;display:grid;grid-template-columns:repeat(5,1fr);gap:3px}.navitem{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:49px;border-radius:11px;color:#8995a7;font-size:9px;font-weight:700}.navitem i{font-size:20px}.navitem.active{background:var(--blue-soft);color:var(--blue-dark)}.loader{position:fixed;inset:0;z-index:100;background:var(--bg);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:12px;color:var(--muted);font-size:12px}.loader .logo{width:52px;height:52px}.error{max-width:400px;padding:28px;text-align:center}.error h2{font-size:19px}.error p{font-size:12px;color:var(--muted);line-height:1.6}.access{padding:24px;background:#fff;border:1px solid var(--line);border-radius:18px;text-align:center}.access i{font-size:34px;color:var(--blue)}.access h2{font-size:18px;margin:10px 0}.access p{font-size:12px;color:var(--muted);line-height:1.7}.toast{position:fixed;bottom:95px;left:50%;transform:translateX(-50%);background:#172338;color:#fff;padding:10px 15px;border-radius:10px;font-size:11px;z-index:80}
-@media(max-width:640px){.desktopnav{display:none}.page{padding:20px 14px 28px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.classcard{grid-template-columns:65px minmax(0,1fr);}.thumb{width:65px}.classcard>.status{grid-column:2;justify-self:start}.livebox{align-items:flex-start}.livebox .primary{padding:10px}.quickgrid{gap:7px}.quick{padding:12px 8px;flex-direction:column;align-items:flex-start}.quick span{font-size:10px}.codepill{display:none}}
-</style>
-</head>
+:root{--bg:#f5f7fb;--surface:#fff;--ink:#172338;--muted:#78869a;--line:#e7ecf3;--blue:#356fdb;--blue-soft:#eaf1ff;--green:#159b78;--green-soft:#e8f7f1;--orange:#bd7b28;--orange-soft:#fff4e7;--purple:#7656c9;--purple-soft:#f1edff;--shadow:0 8px 28px rgba(24,43,76,.055);--radius:19px}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,"Noto Sans Kannada",system-ui,sans-serif;padding-bottom:88px}a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}.wrap{width:min(100%,1120px);margin:auto}.topbar{position:sticky;top:0;z-index:20;background:#ffffffed;backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}.topinner{min-height:70px;padding:11px 20px;display:flex;align-items:center;justify-content:space-between;gap:15px}.brand{display:flex;align-items:center;gap:10px}.logo{width:41px;height:41px;border-radius:13px;background:linear-gradient(145deg,#4a86ef,#245bc1);display:grid;place-items:center;color:#fff;font-weight:800;font-size:21px;box-shadow:0 5px 12px #356fdb30}.brand strong{font-size:15px;letter-spacing:-.4px}.brand small{display:block;color:var(--muted);font-size:10px;margin-top:3px}.topactions{display:flex;align-items:center;gap:9px}.langbtn,.iconbtn{border:1px solid var(--line);background:#fff;border-radius:11px;padding:9px 12px;color:#53647c;font-size:11px;font-weight:750}.iconbtn{width:39px;height:39px;padding:0;font-size:18px;display:grid;place-items:center}.page{padding:25px 20px 35px}.welcome{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;margin:5px 0 20px}.eyebrow{font-size:10px;font-weight:800;letter-spacing:1.2px;color:var(--blue);text-transform:uppercase}.welcome h1{font-size:clamp(25px,4vw,34px);letter-spacing:-1.2px;margin:7px 0}.welcome p{font-size:12px;color:var(--muted);margin:0;line-height:1.6}.studentcode{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 13px;color:#64748b;font-size:10px;font-weight:700;white-space:nowrap}.overview{background:linear-gradient(125deg,#eaf2ff,#f7f9ff 72%);border:1px solid #dce7fa;border-radius:22px;padding:19px;box-shadow:var(--shadow)}.overviewtop{display:flex;justify-content:space-between;align-items:center;gap:10px}.overviewtop strong{font-size:13px}.overviewtop span{font-size:10px;color:#72829a}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:16px}.stat{background:#fff;border:1px solid #e7edf7;border-radius:14px;padding:13px}.stat b{display:block;font-size:25px;letter-spacing:-.7px;color:var(--blue);font-variant-numeric:tabular-nums}.stat span{display:block;font-size:10px;color:var(--muted);margin-top:5px;line-height:1.4}.stat.good b{color:var(--green)}.stat.wait b{color:var(--orange)}.overviewfoot{display:flex;justify-content:space-between;gap:10px;margin-top:13px;color:#61728b;font-size:10px}.section{margin-top:29px}.sectionhead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:13px}.sectiontitle{display:flex;align-items:center;gap:10px}.subjecticon{width:39px;height:39px;border-radius:12px;display:grid;place-items:center;font-size:20px;flex:0 0 auto}.mathicon{background:var(--blue-soft);color:var(--blue)}.scienceicon{background:var(--green-soft);color:var(--green)}.eveningicon{background:var(--orange-soft);color:var(--orange)}.sectionhead h2{font-size:17px;letter-spacing:-.4px;margin:0}.sectionhead p{font-size:10px;color:var(--muted);margin:4px 0 0}.textlink{border:0;background:none;color:var(--blue);font-size:11px;font-weight:800;padding:8px 0;white-space:nowrap}.lessonrow{display:grid;grid-template-columns: minmax(0,1.35fr) minmax(260px,.8fr);gap:13px}.feature{background:#fff;border:1px solid var(--line);border-radius:17px;overflow:hidden;box-shadow:var(--shadow);display:grid;grid-template-columns:42% 1fr;min-height:174px}.featureart{min-height:174px;background:linear-gradient(135deg,#dce9ff,#f0f5ff);display:grid;place-items:center;color:#477bd2;position:relative;overflow:hidden}.featureart.science{background:linear-gradient(135deg,#dff5eb,#f1fbf6);color:#23956f}.featureart.evening{background:linear-gradient(135deg,#fff0dc,#fff8ef);color:#c18332}.featureart i{font-size:55px;opacity:.9}.featureart .artlabel{position:absolute;left:12px;bottom:11px;background:#ffffffd9;border-radius:7px;padding:5px 7px;color:#465875;font-size:9px;font-weight:800}.featurecopy{padding:16px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;min-width:0}.pill{display:inline-flex;align-items:center;gap:5px;padding:5px 8px;border-radius:7px;background:#f0f4fa;color:#68788e;font-size:9px;font-weight:800}.pill.ready{background:var(--green-soft);color:var(--green)}.pill.scheduled{background:var(--blue-soft);color:var(--blue)}.featurecopy h3{font-size:14px;line-height:1.45;margin:10px 0 5px}.featurecopy p{font-size:10px;color:var(--muted);line-height:1.6;margin:0}.featuremeta{font-size:9px;color:#718097;margin-top:8px}.featurebtn{margin-top:12px;border:0;background:var(--blue);color:#fff;border-radius:9px;padding:9px 12px;font-size:10px;font-weight:800}.featurebtn.green{background:var(--green)}.featurebtn.orange{background:#bd7b28}.sideitems{display:grid;gap:9px}.miniitem{display:flex;align-items:center;gap:11px;background:#fff;border:1px solid var(--line);border-radius:13px;padding:11px;min-width:0}.miniart{width:53px;height:47px;border-radius:9px;background:#edf3ff;display:grid;place-items:center;color:var(--blue);font-size:20px;flex:0 0 auto}.miniart.green{background:var(--green-soft);color:var(--green)}.miniart.orange{background:var(--orange-soft);color:var(--orange)}.minicopy{min-width:0;flex:1}.minicopy strong{display:block;font-size:10px;line-height:1.5}.minicopy span{display:block;color:var(--muted);font-size:9px;margin-top:4px}.emptycard{background:#fff;border:1px dashed #d8e1ee;border-radius:15px;padding:18px;text-align:center;color:var(--muted);font-size:11px;line-height:1.7}.emptycard i{display:block;font-size:24px;color:#9aabc1;margin-bottom:5px}.emptycard strong{display:block;color:#53647c;font-size:11px;margin-bottom:3px}.continuebox{display:flex;align-items:center;gap:13px;background:#fff;border:1px solid var(--line);border-radius:15px;padding:13px}.continueart{width:57px;height:52px;border-radius:11px;background:var(--purple-soft);color:var(--purple);display:grid;place-items:center;font-size:24px}.continuecopy{flex:1;min-width:0}.continuecopy strong{font-size:11px}.continuecopy p{font-size:9px;color:var(--muted);margin:4px 0 0}.upcominglist{display:grid;gap:8px}.upcomingitem{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--line);border-radius:13px;padding:11px}.datebox{width:47px;height:48px;border-radius:10px;background:#eff4fc;display:grid;place-items:center;align-content:center;color:var(--blue);flex:0 0 auto}.datebox b{font-size:16px}.datebox span{font-size:8px;text-transform:uppercase;font-weight:800}.upcomingcopy{flex:1;min-width:0}.upcomingcopy strong{font-size:10px}.upcomingcopy p{font-size:9px;color:var(--muted);margin:4px 0 0}.quickgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.quick{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;align-items:center;gap:10px;font-size:11px;font-weight:750}.quick i{font-size:20px;color:var(--blue)}.bottom{position:fixed;z-index:30;bottom:0;left:0;right:0;background:#ffffffed;backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:8px 10px calc(8px + env(safe-area-inset-bottom))}.bottominner{width:min(100%,560px);margin:auto;display:grid;grid-template-columns:repeat(5,1fr);gap:3px}.navitem{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:48px;border-radius:11px;color:#8995a7;font-size:9px;font-weight:700}.navitem i{font-size:20px}.navitem.active{background:var(--blue-soft);color:var(--blue)}.loader{position:fixed;inset:0;z-index:100;background:var(--bg);display:grid;place-items:center;color:var(--muted);font-size:12px}.loader.hidden{display:none}.error{max-width:420px;padding:25px;text-align:center}.error h2{color:var(--ink)}.error p{line-height:1.6}.primary{border:0;background:var(--blue);color:white;border-radius:9px;padding:10px 14px;font-size:11px;font-weight:800}.toast{position:fixed;z-index:80;bottom:94px;left:50%;transform:translateX(-50%);background:#172338;color:#fff;padding:10px 14px;border-radius:10px;font-size:11px}
+@media(max-width:760px){.lessonrow{grid-template-columns:1fr}.sideitems{grid-template-columns:repeat(2,minmax(0,1fr))}.stats{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.topinner{padding:10px 14px}.page{padding:19px 13px 28px}.welcome{align-items:flex-start}.studentcode{display:none}.feature{grid-template-columns:38% 1fr;min-height:157px}.featureart{min-height:157px}.featureart i{font-size:42px}.featurecopy{padding:12px}.featurecopy h3{font-size:12px}.sideitems{grid-template-columns:1fr}.quickgrid{grid-template-columns:1fr}.quick{padding:12px}.overview{padding:15px}.overviewfoot{flex-direction:column;gap:4px}}
+</style></head>
 <body>
-<div class="loader" id="loader"><div class="logo">Z</div><strong>ZENOVA</strong><span>Loading your learning dashboard...</span></div>
-<div id="errorScreen" class="loader hidden"><div class="error"><div class="logo" style="margin:auto">Z</div><h2>Unable to load Zenova</h2><p id="errorMessage">Please try again.</p><button class="primary" id="retryButton">Try again</button></div></div>
+<div class="loader" id="loader"><div style="text-align:center"><div class="logo" style="margin:0 auto 12px">Z</div><strong>ZENOVA</strong><div data-i18n="loading">Loading your learning space...</div></div></div>
+<div id="errorScreen" class="loader hidden"><div class="error"><div class="logo" style="margin:auto">Z</div><h2 data-i18n="errorTitle">Unable to load Zenova</h2><p id="errorMessage">Please try again.</p><button class="primary" onclick="location.reload()" data-i18n="retry">Try again</button></div></div>
 <div id="app" class="hidden">
-<header class="topbar"><div class="topinner">
-<a class="brand" href="./"><span class="logo">Z</span><span><strong>ZENOVA</strong><small>Educations</small></span></a>
-<nav class="desktopnav"><a href="./" class="active">Home</a><a href="../watchclass/">WatchClass</a><a href="./live/">Live</a><a href="./performance/">Performance</a></nav>
-<a class="avatar" id="profileShortcut" href="./profile/" aria-label="Profile"><i class="ri-user-3-line"></i></a>
-</div></header>
+<header class="topbar"><div class="topinner wrap"><a class="brand" href="./"><span class="logo">Z</span><span><strong>ZENOVA</strong><small>EDUCATIONS</small></span></a><div class="topactions"><button class="langbtn" id="languageToggle" type="button">ಕನ್ನಡ</button><button class="iconbtn" id="notificationButton" type="button" aria-label="Notifications"><i class="ri-notification-3-line"></i></button><a class="iconbtn" href="./profile/" aria-label="Profile"><i class="ri-user-3-line"></i></a></div></div></header>
 <main class="page wrap">
-<section class="greeting">
-<div><span class="eyebrow">YOUR LEARNING SPACE</span><h1>Hello, <span id="studentName">Student</span></h1><p>Your learning journey continues today.</p></div>
-<div class="codepill" id="studentCode">ZENOVA STUDENT</div>
-</section>
-<section class="dashboard">
-<div class="dash-top"><strong>Today's WatchClass</strong><span class="date" id="todayDate">Loading date</span></div>
-<div class="stats">
-<div class="stat"><b id="totalClasses">—</b><span>Total classes</span></div>
-<div class="stat done"><b id="completedClasses">—</b><span>Completed</span></div>
-<div class="stat pending"><b id="pendingClasses">—</b><span>Pending</span></div>
-<div class="stat"><b id="completionRate">—</b><span>Completion</span></div>
-</div>
-<div class="progressline"><span>Today's progress</span><span id="progressLabel">0 of 0 completed</span></div>
-<div class="track"><div class="fill" id="progressFill"></div></div>
-<a class="primary dash-action" href="../watchclass/"><i class="ri-play-circle-line"></i> Open WatchClass</a>
-</section>
-<section class="section">
-<div class="heading"><div><h2>Today's classes</h2><p>Your scheduled lessons and pending work</p></div><a class="link" href="../watchclass/">View all</a></div>
-<div class="classlist" id="todayClasses"><div class="skeleton"></div></div>
-</section>
-<section class="section hidden" id="liveSection">
-<div class="heading"><div><h2>Emergency live class</h2><p>Important session from your academic team</p></div><span class="status live">LIVE NOW</span></div>
-<div id="liveCard"></div>
-</section>
-<section class="section">
-<div class="heading"><div><h2>Continue watching</h2><p>Pick up where you left off</p></div></div>
-<div id="continueCard"><div class="empty"><i class="ri-play-circle-line"></i>No unfinished lesson right now.</div></div>
-</section>
-<section class="section">
-<div class="heading"><div><h2>Upcoming classes</h2><p>What's coming next</p></div><a class="link" href="../watchclass/">WatchClass</a></div>
-<div class="classlist" id="upcomingClasses"><div class="empty">Loading upcoming lessons...</div></div>
-</section>
-<section class="section">
-<div class="heading"><div><h2>My learning</h2><p>Quick access to your learning tools</p></div></div>
-<div class="quickgrid">
-<a class="quick" href="../watchclass/"><i class="ri-play-circle-line"></i><span>WatchClass</span></a>
-<a class="quick" href="./performance/"><i class="ri-bar-chart-box-line"></i><span>Performance</span></a>
-<a class="quick" href="./profile/"><i class="ri-user-3-line"></i><span>Profile</span></a>
-</div>
-</section>
+<section class="welcome"><div><span class="eyebrow" data-i18n="eyebrow">YOUR LEARNING SPACE</span><h1><span data-i18n="hello">Hello</span>, <span id="studentName">Student</span>!</h1><p data-i18n="welcomeText">Your 100-day learning journey continues today.</p></div><div class="studentcode" id="studentCode">ZENOVA STUDENT</div></section>
+<section class="overview"><div class="overviewtop"><strong data-i18n="overview">Your Learning Overview</strong><span id="todayDate">—</span></div><div class="stats"><div class="stat"><b id="scheduledCount">—</b><span data-i18n="scheduled">Scheduled classes</span></div><div class="stat"><b id="publishedCount">—</b><span data-i18n="published">Published videos</span></div><div class="stat good"><b id="completedCount">—</b><span data-i18n="completed">Completed classes</span></div><div class="stat wait"><b id="pendingCount">—</b><span data-i18n="pending">Pending classes</span></div></div><div class="overviewfoot"><span data-i18n="overviewHint">Your academic progress will appear here as classes are scheduled.</span><span id="overallProgress">—</span></div></section>
+<section class="section" id="mathSection"><div class="sectionhead"><div class="sectiontitle"><span class="subjecticon mathicon"><i class="ri-calculator-line"></i></span><div><h2 data-i18n="math">Mathematics</h2><p data-i18n="morningClass">Morning learning · Daily class</p></div></div><a class="textlink" href="./mathematics/" data-i18n="viewAllMath">View all Mathematics →</a></div><div class="lessonrow"><div id="mathFeature" class="emptycard"><i class="ri-calculator-line"></i><strong data-i18n="noMath">Mathematics schedule not published yet</strong><span data-i18n="noMathHint">Your scheduled lessons and videos will appear here.</span></div><div class="sideitems" id="mathUpcoming"><div class="emptycard" data-i18n="moreMath">More Mathematics lessons will appear here.</div></div></div></section>
+<section class="section" id="scienceSection"><div class="sectionhead"><div class="sectiontitle"><span class="subjecticon scienceicon"><i class="ri-flask-line"></i></span><div><h2 data-i18n="science">Science</h2><p data-i18n="morningClass">Morning learning · Daily class</p></div></div><a class="textlink" href="./science/" data-i18n="viewAllScience">View all Science →</a></div><div class="lessonrow"><div id="scienceFeature" class="emptycard"><i class="ri-flask-line"></i><strong data-i18n="noScience">Science schedule not published yet</strong><span data-i18n="noScienceHint">Your scheduled lessons and videos will appear here.</span></div><div class="sideitems" id="scienceUpcoming"><div class="emptycard" data-i18n="moreScience">More Science lessons will appear here.</div></div></div></section>
+<section class="section" id="eveningSection"><div class="sectionhead"><div class="sectiontitle"><span class="subjecticon eveningicon"><i class="ri-moon-line"></i></span><div><h2 data-i18n="evening">Evening Videos</h2><p data-i18n="eveningSub">Live sessions · Recorded classes · Revision</p></div></div><a class="textlink" href="./evening/" data-i18n="exploreEvening">Explore all →</a></div><div id="eveningFeature" class="emptycard"><i class="ri-moon-stars-line"></i><strong data-i18n="noEvening">No evening classes published yet</strong><span data-i18n="noEveningHint">Live and recorded evening lessons will appear here.</span></div></section>
+<section class="section"><div class="sectionhead"><div><h2 data-i18n="continueTitle">Continue Learning</h2><p data-i18n="continueSub">Resume your recently opened lesson</p></div></div><div id="continueLearning" class="emptycard"><i class="ri-play-circle-line"></i><strong data-i18n="nothingContinue">Your learning history will appear here</strong></div></section>
+<section class="section"><div class="sectionhead"><div><h2 data-i18n="upcomingTitle">Upcoming Classes</h2><p data-i18n="upcomingSub">Your next scheduled learning sessions</p></div><a class="textlink" href="./timetable/" data-i18n="fullTimetable">Full timetable →</a></div><div id="upcomingList" class="upcominglist"><div class="emptycard" data-i18n="noUpcoming">Schedule not updated yet.</div></div></section>
+<section class="section"><div class="sectionhead"><div><h2 data-i18n="quickAccess">Quick Access</h2><p data-i18n="quickSub">Your learning tools</p></div></div><div class="quickgrid"><a class="quick" href="./timetable/"><i class="ri-calendar-2-line"></i><span data-i18n="timetable">Timetable</span></a><a class="quick" href="./tests/"><i class="ri-file-list-3-line"></i><span data-i18n="tests">Tests</span></a><a class="quick" href="./profile/"><i class="ri-user-settings-line"></i><span data-i18n="profile">Profile & Settings</span></a></div></section>
 </main>
-<nav class="bottom"><div class="bottominner">
-<a class="navitem active" href="./"><i class="ri-home-5-line"></i>Home</a>
-<a class="navitem" href="../watchclass/"><i class="ri-play-circle-line"></i>WatchClass</a>
-<a class="navitem" href="./live/"><i class="ri-live-line"></i>Live</a>
-<a class="navitem" href="./performance/"><i class="ri-bar-chart-line"></i>Performance</a>
-<a class="navitem" href="./profile/"><i class="ri-user-3-line"></i>Profile</a>
-</div></nav>
+<nav class="bottom"><div class="bottominner"><a class="navitem active" href="./"><i class="ri-home-5-line"></i><span data-i18n="home">Home</span></a><a class="navitem" href="./mathematics/"><i class="ri-book-open-line"></i><span data-i18n="learning">Learning</span></a><a class="navitem" href="./timetable/"><i class="ri-calendar-line"></i><span data-i18n="timetable">Timetable</span></a><a class="navitem" href="./progress/"><i class="ri-bar-chart-line"></i><span data-i18n="progress">Progress</span></a><a class="navitem" href="./profile/"><i class="ri-user-3-line"></i><span data-i18n="profile">Profile</span></a></div></nav>
 </div>
 <script type="module">
 import { auth, db } from "../firebase/firebase-config.js";
 import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/12.1.0/firebase-auth.js";
-import { collection, doc, getDoc, getDocs, query, where } from "https://www.gstatic.com/firebasejs/12.1.0/firebase-firestore.js";
-
-const $ = id => document.getElementById(id);
-const state = { user:null, student:{}, videos:[], progress:[], live:[], access:null };
-const esc = value => String(value ?? "").replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
-const now = () => Date.now();
-function millis(v){ if(!v)return 0; if(typeof v==="number")return v<1e12?v*1000:v; if(typeof v.toDate==="function")return v.toDate().getTime(); const d=new Date(v); return Number.isNaN(d.getTime())?0:d.getTime(); }
-function localDateKey(d=new Date()){return new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Kolkata",year:"numeric",month:"2-digit",day:"2-digit"}).format(d);}
-function localTime(d=new Date()){return new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Kolkata",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).format(d);}
-function dateAtTime(date,time){ if(!date)return 0; const t=String(time||"00:00").slice(0,5); const x=new Date(`${date}T${t}:00+05:30`); return Number.isNaN(x.getTime())?0:x.getTime(); }
-function videoOccurrence(video){
-  const mode=String(video.scheduleMode||"fixed").toLowerCase();
-  if(mode==="daily"){
-    const key=localDateKey();
-    const days=Array.isArray(video.weekdays)?video.weekdays:null;
-    const day=new Date().getDay();
-    if(days && !days.includes(day))return 0;
-    const start=video.startDate?String(video.startDate).slice(0,10):"";
-    const end=video.endDate?String(video.endDate).slice(0,10):"";
-    if(start&&key<start||end&&key>end)return 0;
-    return dateAtTime(key,video.releaseTime||video.scheduledTime);
-  }
-  if(video.scheduledAt)return millis(video.scheduledAt);
-  return dateAtTime(video.scheduledDate||video.date,video.scheduledTime||video.time);
-}
-function isVisibleVideo(v){return v.published===true && v.active!==false && !["draft","deleted","archived"].includes(String(v.status||"").toLowerCase());}
-function progressFor(video, occurrence){
-  const dayKey=localDateKey(new Date(occurrence||now()));
-  return state.progress.find(p=>p.videoId===video.id && (!p.occurrenceId || p.occurrenceId===dayKey)) ||
-         state.progress.find(p=>p.videoId===video.id) || null;
-}
-function isCompleted(video,p){
-  if(!p)return false;
-  const videoDone=p.completed===true || p.status==="video_completed" || p.status==="completed";
-  const testRequired=Boolean(video.testId);
-  const testDone=p.testSubmitted===true || p.testCompleted===true || p.status==="completed";
-  return videoDone && (!testRequired || testDone);
-}
-function videoStatus(video, occurrence, p){
-  if(occurrence && occurrence>now())return "upcoming";
-  if(isCompleted(video,p))return "complete";
-  return "pending";
-}
-function title(v){return v.title||v.videoTitle||v.name||"Untitled lesson";}
-function lessonLink(v){return `../watchclass/?videoId=${encodeURIComponent(v.id)}`;}
-function renderClass(v,occ,p){
- const status=videoStatus(v,occ,p), time=occ?new Date(occ).toLocaleTimeString("en-IN",{timeZone:"Asia/Kolkata",hour:"numeric",minute:"2-digit"}):"Time not set";
- const image=v.thumbnailUrl||v.thumbnail||v.imageUrl||"";
- const badge=status==="complete"?'<span class="status complete">COMPLETED</span>':status==="upcoming"?'<span class="status upcoming">UPCOMING</span>':'<span class="status pending">PENDING</span>';
- return `<article class="classcard"><div class="thumb">${image?`<img src="${esc(image)}" alt="" loading="lazy">`:'<i class="ri-play-circle-line"></i>'}</div><div class="classinfo"><h3>${esc(title(v))}</h3><p>${esc([v.subjectName,v.chapterName].filter(Boolean).join(" · "))}</p><div class="classmeta"><span class="tag">${esc(time)}</span>${v.testId?'<span class="tag">MCQ test</span>':''}</div></div>${badge}</article>`;
-}
-function renderLive(){
- const active=state.live.find(x=>x.status==="live"||x.isLive===true||x.emergency===true&&x.active===true);
- if(!active)return;
- $("liveSection").classList.remove("hidden");
- const url=active.liveUrl||active.joinUrl||active.meetingUrl||active.streamUrl||active.youtubeLiveUrl||"";
- $("liveCard").innerHTML=`<div class="livebox"><div class="liveicon"><i class="ri-radio-line"></i></div><div class="livecopy"><strong>${esc(active.title||active.classTitle||"Emergency live class")}</strong><p>${esc(active.description||"Your teacher has started a live session.")}</p></div>${url?`<a class="primary" target="_blank" rel="noopener" href="${esc(url)}">Join</a>`:'<span class="status live">LIVE</span>'}</div>`;
-}
-function renderDashboard(){
- const today=localDateKey();
- $("todayDate").textContent=new Date().toLocaleDateString("en-IN",{timeZone:"Asia/Kolkata",weekday:"long",day:"numeric",month:"short"});
- const list=state.videos.map(v=>({v,occ:videoOccurrence(v)})).filter(x=>x.occ && localDateKey(new Date(x.occ))===today).sort((a,b)=>a.occ-b.occ);
- const done=list.filter(x=>isCompleted(x.v,progressFor(x.v,x.occ))).length;
- const pending=list.length-done;
- const pct=list.length?Math.round(done/list.length*100):0;
- $("totalClasses").textContent=list.length;
- $("completedClasses").textContent=done;
- $("pendingClasses").textContent=pending;
- $("completionRate").textContent=pct+"%";
- $("progressLabel").textContent=`${done} of ${list.length} completed`;
- $("progressFill").style.width=pct+"%";
- $("todayClasses").innerHTML=list.length?list.map(x=>renderClass(x.v,x.occ,progressFor(x.v,x.occ))).join(""):'<div class="empty"><i class="ri-calendar-check-line"></i>No lessons scheduled for today.</div>';
- const future=state.videos.map(v=>({v,occ:videoOccurrence(v)})).filter(x=>x.occ>now()).sort((a,b)=>a.occ-b.occ).slice(0,4);
- $("upcomingClasses").innerHTML=future.length?future.map(x=>renderClass(x.v,x.occ,progressFor(x.v,x.occ))).join(""):'<div class="empty"><i class="ri-calendar-line"></i>No upcoming lessons scheduled.</div>';
- const unfinished=state.videos.map(v=>({v,p:progressFor(v,videoOccurrence(v))})).filter(x=>x.p&&!isCompleted(x.v,x.p)).sort((a,b)=>millis(b.p.lastWatchedAt||b.p.updatedAt)-millis(a.p.lastWatchedAt||a.p.updatedAt))[0];
- $("continueCard").innerHTML=unfinished?`<div class="continue"><div class="continueicon"><i class="ri-play-circle-line"></i></div><div class="continuecopy"><strong>${esc(title(unfinished.v))}</strong><p>${esc([unfinished.v.subjectName,unfinished.v.chapterName].filter(Boolean).join(" · "))} · ${Math.round(Number(unfinished.p.positionSeconds||0)/60)} min watched</p><a class="link" href="${lessonLink(unfinished.v)}">Resume lesson →</a></div></div>`:'<div class="empty"><i class="ri-check-double-line"></i>No unfinished lesson right now.</div>';
- renderLive();
-}
-function showApp(){$("loader").classList.add("hidden");$("app").classList.remove("hidden");}
-function showError(message){$("loader").classList.add("hidden");$("errorScreen").classList.remove("hidden");$("errorMessage").textContent=message;$("retryButton").onclick=()=>location.reload();}
-async function loadData(){
- const uid=state.user.uid;
- // Read separately so the console identifies the exact collection denied by Firestore rules.
- const read = async (label, operation) => {
-  try { return await operation(); }
-  catch (error) {
-   console.error(`ZENOVA FIRESTORE READ FAILED [${label}]`, error);
-   error.zenovaRead = label;
-   throw error;
-  }
- };
- const studentSnap = await read("zen2Students/{uid}", () => getDoc(doc(db,"zen2Students",uid)));
- const accessSnap = await read("watchClassAccess/{uid}", () => getDoc(doc(db,"watchClassAccess",uid)));
- const videosSnap = await read("watchClassVideos", () => getDocs(collection(db,"watchClassVideos")));
- const progressSnap = await read("watchClassProgress (studentUid filter)", () => getDocs(query(collection(db,"watchClassProgress"),where("studentUid","==",uid))));
- const liveSnap = await read(
-  "liveClasses",
-  () => getDocs(collection(db, "liveClasses"))
-);state.student=studentSnap.exists()?studentSnap.data():{};
- state.access=accessSnap.exists()?accessSnap.data():null;
- state.videos=videosSnap.docs.map(d=>({id:d.id,...d.data()})).filter(isVisibleVideo);
- state.progress=progressSnap.docs.map(d=>({id:d.id,...d.data()}));
- state.live=liveSnap.docs.map(d=>({id:d.id,...d.data()}));
- const name=state.student.name||state.student.studentName||state.student.fullName||state.user.displayName||"Student";
- $("studentName").textContent=name.split(" ")[0];
- $("studentCode").textContent=state.student.znvCode||state.student.studentCode||state.student.code||"ZENOVA STUDENT";
- const photo=state.student.photoURL||state.student.profileImage||state.user.photoURL;
- if(photo)$("profileShortcut").innerHTML=`<img src="${esc(photo)}" alt="Profile">`;
- const allowed=state.access?.contentAccess===true && state.access?.status==="approved";
- if(!allowed){
-  $("app").innerHTML=`<main class="page wrap"><section class="greeting"><div><span class="eyebrow">WELCOME TO ZENOVA</span><h1>Hello, ${esc(name.split(" ")[0])}</h1><p>Your student account is signed in.</p></div></section><section class="access"><i class="ri-lock-2-line"></i><h2>WatchClass access is not enabled yet</h2><p>Your Zenova account is active, but learning content has not been assigned to your account. Please contact the academic administration team. Students cannot request access from this page.</p></section></main>`;
-  showApp();return;
- }
- renderDashboard();showApp();
-}
-onAuthStateChanged(auth,async user=>{
- if(!user){location.replace("../login/");return;}
- state.user=user;
- try{await loadData();}catch(error){console.error("ZENOVA HOME:",error);showError(error.code==="permission-denied"?`Firestore permission denied: ${error.zenovaRead||"unknown read"}. Open Console for details.`:error.message||"We couldn't load your learning dashboard.");}
-});
-</script>
-</body>
-</html>
+import { doc, getDoc } from "https://www.gstatic.com/firebasejs/12.1.0/firebase-firestore.js";
+const $=id=>document.getElementById(id);
+const translations={en:{loading:"Loading your learning space...",errorTitle:"Unable to load Zenova",retry:"Try again",eyebrow:"YOUR LEARNING SPACE",hello:"Hello",welcomeText:"Your 100-day learning journey continues today.",overview:"Your Learning Overview",scheduled:"Scheduled classes",published:"Published videos",completed:"Completed classes",pending:"Pending classes",overviewHint:"Your academic progress will appear here as classes are scheduled.",math:"Mathematics",science:"Science",morningClass:"Morning learning · Daily class",viewAllMath:"View all Mathematics →",viewAllScience:"View all Science →",noMath:"Mathematics schedule not published yet",noMathHint:"Your scheduled lessons and videos will appear here.",moreMath:"More Mathematics lessons will appear here.",noScience:"Science schedule not published yet",noScienceHint:"Your scheduled lessons and videos will appear here.",moreScience:"More Science lessons will appear here.",evening:"Evening Videos",eveningSub:"Live sessions · Recorded classes · Revision",exploreEvening:"Explore all →",noEvening:"No evening classes published yet",noEveningHint:"Live and recorded evening lessons will appear here.",continueTitle:"Continue Learning",continueSub:"Resume your recently opened lesson",nothingContinue:"Your learning history will appear here",upcomingTitle:"Upcoming Classes",upcomingSub:"Your next scheduled learning sessions",fullTimetable:"Full timetable →",noUpcoming:"Schedule not updated yet.",quickAccess:"Quick Access",quickSub:"Your learning tools",timetable:"Timetable",tests:"Tests",profile:"Profile",home:"Home",learning:"Learning",progress:"Progress",notificationsUnavailable:"Notifications will appear here when enabled."},kn:{loading:"ನಿಮ್ಮ ಕಲಿಕಾ ಸ್ಥಳವನ್ನು ತೆರೆಯಲಾಗುತ್ತಿದೆ...",errorTitle:"ಝೆನೋವಾ ತೆರೆಯಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ",retry:"ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ",eyebrow:"ನಿಮ್ಮ ಕಲಿಕಾ ಸ್ಥಳ",hello:"ನಮಸ್ಕಾರ",welcomeText:"ನಿಮ್ಮ 100 ದಿನಗಳ ಕಲಿಕಾ ಪ್ರಯಾಣ ಇಂದೂ ಮುಂದುವರಿಯುತ್ತದೆ.",overview:"ನಿಮ್ಮ ಕಲಿಕಾ ಪ್ರಗತಿ",scheduled:"ನಿಗದಿಪಡಿಸಿದ ತರಗತಿಗಳು",published:"ಪ್ರಕಟಿಸಿದ ವೀಡಿಯೊಗಳು",completed:"ಪೂರ್ಣಗೊಳಿಸಿದ ತರಗತಿಗಳು",pending:"ಬಾಕಿ ಇರುವ ತರಗತಿಗಳು",overviewHint:"ತರಗತಿಗಳನ್ನು ನಿಗದಿಪಡಿಸಿದಂತೆ ನಿಮ್ಮ ಶೈಕ್ಷಣಿಕ ಪ್ರಗತಿ ಇಲ್ಲಿ ಕಾಣಿಸುತ್ತದೆ.",math:"ಗಣಿತ",science:"ವಿಜ್ಞಾನ",morningClass:"ಬೆಳಗಿನ ಕಲಿಕೆ · ಪ್ರತಿದಿನದ ತರಗತಿ",viewAllMath:"ಎಲ್ಲಾ ಗಣಿತ ತರಗತಿಗಳು →",viewAllScience:"ಎಲ್ಲಾ ವಿಜ್ಞಾನ ತರಗತಿಗಳು →",noMath:"ಗಣಿತದ ವೇಳಾಪಟ್ಟಿ ಇನ್ನೂ ಪ್ರಕಟವಾಗಿಲ್ಲ",noMathHint:"ನಿಮ್ಮ ನಿಗದಿತ ಪಾಠಗಳು ಮತ್ತು ವೀಡಿಯೊಗಳು ಇಲ್ಲಿ ಕಾಣಿಸುತ್ತವೆ.",moreMath:"ಇನ್ನಷ್ಟು ಗಣಿತ ಪಾಠಗಳು ಇಲ್ಲಿ ಕಾಣಿಸುತ್ತವೆ.",noScience:"ವಿಜ್ಞಾನದ ವೇಳಾಪಟ್ಟಿ ಇನ್ನೂ ಪ್ರಕಟವಾಗಿಲ್ಲ",noScienceHint:"ನಿಮ್ಮ ನಿಗದಿತ ಪಾಠಗಳು ಮತ್ತು ವೀಡಿಯೊಗಳು ಇಲ್ಲಿ ಕಾಣಿಸುತ್ತವೆ.",moreScience:"ಇನ್ನಷ್ಟು ವಿಜ್ಞಾನ ಪಾಠಗಳು ಇಲ್ಲಿ ಕಾಣಿಸುತ್ತವೆ.",evening:"ಸಂಜೆಯ ವೀಡಿಯೊಗಳು",eveningSub:"ನೇರ ತರಗತಿಗಳು · ರೆಕಾರ್ಡ್ ಮಾಡಿದ ತರಗತಿಗಳು · ಪುನರಾವರ್ತನೆ",exploreEvening:"ಎಲ್ಲವನ್ನೂ ನೋಡಿ →",noEvening:"ಸಂಜೆಯ ತರಗತಿಗಳು ಇನ್ನೂ ಪ್ರಕಟವಾಗಿಲ್ಲ",noEveningHint:"ನೇರ ಮತ್ತು ರೆಕಾರ್ಡ್ ಮಾಡಿದ ಸಂಜೆಯ ಪಾಠಗಳು ಇಲ್ಲಿ ಕಾಣಿಸುತ್ತವೆ.",continueTitle:"ಕಲಿಕೆಯನ್ನು ಮುಂದುವರಿಸಿ",continueSub:"ನೀವು ಕೊನೆಯದಾಗಿ ತೆರೆದ ಪಾಠವನ್ನು ಮುಂದುವರಿಸಿ",nothingContinue:"ನಿಮ್ಮ ಕಲಿಕಾ ಇತಿಹಾಸ ಇಲ್ಲಿ ಕಾಣಿಸುತ್ತದೆ",upcomingTitle:"ಮುಂದಿನ ತರಗತಿಗಳು",upcomingSub:"ನಿಮ್ಮ ಮುಂದಿನ ನಿಗದಿತ ಕಲಿಕಾ ತರಗತಿಗಳು",fullTimetable:"ಪೂರ್ಣ ವೇಳಾಪಟ್ಟಿ →",noUpcoming:"ವೇಳಾಪಟ್ಟಿ ಇನ್ನೂ ನವೀಕರಿಸಲಾಗಿಲ್ಲ.",quickAccess:"ತ್ವರಿತ ಪ್ರವೇಶ",quickSub:"ನಿಮ್ಮ ಕಲಿಕಾ ಸಾಧನಗಳು",timetable:"ವೇಳಾಪಟ್ಟಿ",tests:"ಪರೀಕ್ಷೆಗಳು",profile:"ಪ್ರೊಫೈಲ್",home:"ಮುಖಪುಟ",learning:"ಕಲಿಕೆ",progress:"ಪ್ರಗತಿ",notificationsUnavailable:"ಸೂಚನೆಗಳನ್ನು ಸಕ್ರಿಯಗೊಳಿಸಿದಾಗ ಇಲ್ಲಿ ಕಾಣಿಸುತ್ತವೆ."}};
+let language=localStorage.getItem('zenovaLanguage')||'en';
+function applyLanguage(){const t=translations[language]||translations.en;document.documentElement.lang=language==='kn'?'kn':'en';document.querySelectorAll('[data-i18n]').forEach(el=>{const k=el.dataset.i18n;if(t[k])el.textContent=t[k]});$('languageToggle').textContent=language==='en'?'ಕನ್ನಡ':'English';}
+$('languageToggle').addEventListener('click',()=>{language=language==='en'?'kn':'en';localStorage.setItem('zenovaLanguage',language);applyLanguage();});
+$('notificationButton').addEventListener('click',()=>alert(translations[language].notificationsUnavailable));
+applyLanguage();
+function showApp(){$('loader').classList.add('hidden');$('app').classList.remove('hidden')}
+function showError(message){$('loader').classList.add('hidden');$('errorScreen').classList.remove('hidden');$('errorMessage').textContent=message}
+function dateLabel(){return new Intl.DateTimeFormat(language==='kn'?'kn-IN':'en-IN',{timeZone:'Asia/Kolkata',weekday:'long',day:'numeric',month:'short'}).format(new Date())}
+onAuthStateChanged(auth,async user=>{if(!user){location.replace('../login/');return;}try{const snap=await getDoc(doc(db,'zen2Students',user.uid));const student=snap.exists()?snap.data():{};const name=student.name||student.studentName||student.fullName||user.displayName||'Student';$('studentName').textContent=name.split(' ')[0];$('studentCode').textContent=student.znvCode||student.studentCode||student.code||'ZENOVA STUDENT';$('todayDate').textContent=dateLabel();showApp();}catch(err){console.error('Zenova student home profile read failed:',err);showError(err.code==='permission-denied'?'Your profile could not be read. Please check your account access.':(err.message||'Please try again.'));}});
+</script></body></html>
