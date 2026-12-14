@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zenova | Student Visit Report</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f6fb;--card:#fff;--ink:#17243a;--muted:#6e7b90;--line:#e2e8f0;--blue:#315ee8;--green:#16845e;--red:#bd3e4b;--amber:#9a6412}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px 'DM Sans',sans-serif}.wrap{max-width:850px;margin:30px auto;padding:0 16px}.head{display:flex;align-items:center;gap:13px;margin:0 0 20px}.logo{width:46px;height:46px;border-radius:14px;background:var(--blue);color:#fff;display:grid;place-items:center;font-size:22px;font-weight:800}.head h1{font-size:19px;margin:0}.head p{margin:4px 0 0;color:var(--muted);font-size:12px}.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 12px 32px #2538580b;margin-bottom:16px}.card h2{font-size:15px;margin:0 0 4px}.desc{font-size:11px;color:var(--muted);margin:0 0 17px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}.field{margin:0 0 14px}.field.full{grid-column:1/-1}.field label{display:block;font-size:11px;font-weight:700;margin:0 0 6px}.field input,.field select,.field textarea{width:100%;padding:12px;border:1px solid #dbe2ec;border-radius:10px;background:#fff;font:12px 'DM Sans',sans-serif;color:var(--ink);outline:none}.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px #315ee815}.field textarea{min-height:82px;resize:vertical}.readonly{background:#f5f7fa!important;color:#667085!important}.choices{display:flex;gap:10px;flex-wrap:wrap}.choice{display:flex;align-items:center;gap:7px;border:1px solid var(--line);padding:10px 12px;border-radius:10px;font-size:12px;font-weight:600}.choice input{accent-color:var(--blue)}.photoBox{border:1px dashed #b8c5d8;padding:13px;border-radius:12px;background:#fafcff}.photoBox input{border:0;padding:6px 0}.preview{display:none;max-width:180px;max-height:150px;object-fit:cover;border-radius:9px;margin-top:8px}.uploadState{font-size:11px;color:var(--muted);margin-top:6px}.btn{border:0;border-radius:11px;background:var(--blue);color:#fff;padding:13px 20px;font:700 13px 'DM Sans',sans-serif;cursor:pointer}.btn:disabled{opacity:.55;cursor:not-allowed}.btnrow{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.msg{display:none;padding:12px;border-radius:10px;font-size:12px;line-height:1.5;margin:12px 0}.msg.show{display:block}.msg.ok{background:#e8f7ef;color:var(--green)}.msg.err{background:#fff0f0;color:var(--red)}.msg.info{background:#eef4ff;color:#34518e}.required{color:var(--red)}.foot{font-size:10px;color:var(--muted);text-align:center;margin:18px 0 28px}.autoNote{font-size:10px;color:var(--muted);margin-top:5px}@media(max-width:620px){.grid{grid-template-columns:1fr}.field.full{grid-column:auto}.card{padding:16px}.wrap{margin:18px auto}.head h1{font-size:17px}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<header class="head"><div class="logo">Z</div><div><h1>ZENOVA — Student Visit Report</h1><p>School outreach · Executive field entry</p></div></header>
+<form id="visitForm">
+<section class="card">
+<h2>Visit details</h2><p class="desc">Date and time are captured automatically when the form is opened.</p>
+<div class="grid">
+<div class="field"><label for="executive">Executive name <span class="required">*</span></label><input id="executive" name="executiveName" required placeholder="Enter your full name" autocomplete="name"></div>
+<div class="field"><label for="visitDate">Visit date</label><input id="visitDate" class="readonly" readonly></div>
+<div class="field"><label for="visitTime">Visit time</label><input id="visitTime" class="readonly" readonly></div>
+<div class="field"><label for="village">Village visited <span class="required">*</span></label><input id="village" name="village" required placeholder="Village name"></div>
+</div></section>
+<section class="card">
+<h2>Student and family details</h2><p class="desc">Enter the student's details as shared during the visit.</p>
+<div class="grid">
+<div class="field"><label for="studentName">Student name <span class="required">*</span></label><input id="studentName" name="studentName" required placeholder="Student full name"></div>
+<div class="field"><label for="fatherName">Father's name</label><input id="fatherName" name="fatherName" placeholder="Father's name"></div>
+<div class="field"><label for="motherName">Mother's name</label><input id="motherName" name="motherName" placeholder="Mother's name"></div>
+<div class="field"><label for="schoolName">School name <span class="required">*</span></label><input id="schoolName" name="schoolName" required placeholder="School name"></div>
+<div class="field"><label for="expectedPercentage">Expected SSLC percentage</label><input id="expectedPercentage" name="expectedPercentage" type="number" min="0" max="100" step="0.1" placeholder="e.g. 85"></div>
+</div></section>
+<section class="card">
+<h2>Student response and follow-up</h2><p class="desc">Record the executive's assessment and the family's response.</p>
+<div class="field"><label>How was the student's response? <span class="required">*</span></label><div class="choices">
+<label class="choice"><input type="radio" name="responseRating" value="Good" required> Good</label>
+<label class="choice"><input type="radio" name="responseRating" value="Better"> Better</label>
+<label class="choice"><input type="radio" name="responseRating" value="Best"> Best</label>
+</div></div>
+<div class="field"><label>Will they send the student on coming Sunday? <span class="required">*</span></label><div class="choices">
+<label class="choice"><input type="radio" name="comingSunday" value="Yes" required> Yes</label>
+<label class="choice"><input type="radio" name="comingSunday" value="No"> No</label>
+</div></div>
+<div class="field"><label for="bookPurchaseResponse">What did they say about purchasing the book?</label><textarea id="bookPurchaseResponse" name="bookPurchaseResponse" placeholder="e.g. Interested, needs to discuss with parents, asked about price, will purchase on Sunday..."></textarea></div>
+<div class="field"><label for="remarks">Additional remarks</label><textarea id="remarks" name="remarks" placeholder="Any other important information from the visit"></textarea></div>
+</section>
+<section class="card">
+<h2>Photo uploads</h2><p class="desc">Photos are uploaded to ImgBB and their URLs are saved with the report.</p>
+<div class="field"><label for="studentPhoto">Student / visit photo</label><div class="photoBox"><input id="studentPhoto" type="file" accept="image/*"><img id="studentPreview" class="preview" alt="Student photo preview"><div id="studentUploadState" class="uploadState">Optional · JPG, PNG or WEBP</div></div></div>
+<div class="field"><label for="bookPhoto">Book-related photo (optional)</label><div class="photoBox"><input id="bookPhoto" type="file" accept="image/*"><img id="bookPreview" class="preview" alt="Book photo preview"><div id="bookUploadState" class="uploadState">Optional · Book image, brochure or related photo</div></div></div>
+<div class="field"><label for="imgbbKey">ImgBB API key</label><input id="imgbbKey" type="password" autocomplete="off" placeholder="Paste your ImgBB API key here"><div class="autoNote">Used only in this browser session for photo uploads. It is not saved in Firestore.</div></div>
+</section>
+<div id="message" class="msg" role="status" aria-live="polite"></div>
+<div class="btnrow"><button class="btn" id="saveBtn" type="submit">Save visit report</button><span class="autoNote">No login required · Please check details before saving</span></div>
+</form>
+<div class="foot">Zenova Educations · Field Visit Reporting</div>
+</main>
+<script type="module">
+import { db } from '../firebase/firebase-config.js';
+import { collection, addDoc, serverTimestamp } from 'https://www.gstatic.com/firebasejs/12.1.0/firebase-firestore.js';
+
+const $ = id => document.getElementById(id);
+const form = $('visitForm');
+const saveBtn = $('saveBtn');
+const message = $('message');
+const openedAt = new Date();
+$('visitDate').value = openedAt.toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric'});
+$('visitTime').value = openedAt.toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit',second:'2-digit'});
+
+function showMessage(text,type='info'){message.textContent=text;message.className='msg show '+type;}
+function previewFile(inputId,previewId,stateId){
+  $(inputId).addEventListener('change',()=>{
+    const file=$(inputId).files?.[0], preview=$(previewId), state=$(stateId);
+    if(!file){preview.style.display='none';state.textContent='Optional image';return;}
+    if(!file.type.startsWith('image/')){showMessage('Please choose an image file.', 'err');$(inputId).value='';return;}
+    if(file.size>10*1024*1024){showMessage('Each image must be 10 MB or smaller.', 'err');$(inputId).value='';return;}
+    preview.src=URL.createObjectURL(file);preview.style.display='block';state.textContent=file.name+' · '+(file.size/1024/1024).toFixed(2)+' MB';
+  });
+}
+previewFile('studentPhoto','studentPreview','studentUploadState');
+previewFile('bookPhoto','bookPreview','bookUploadState');
+
+async function uploadToImgBB(file,key,label){
+  if(!file)return '';
+  if(!key)throw new Error('4f7dccfee75e17a570a261e6d5d872db '+label+'.');
+  const body=new FormData();body.append('image',file);
+  const response=await fetch('https://api.imgbb.com/1/upload?key='+encodeURIComponent(key),{method:'POST',body});
+  const data=await response.json().catch(()=>null);
+  if(!response.ok||!data?.success||!data?.data?.url)throw new Error(data?.error?.message||('Could not upload '+label+' to ImgBB.'));
+  return data.data.url;
+}
+
+form.addEventListener('submit',async event=>{
+  event.preventDefault();
+  if(!form.reportValidity())return;
+  const studentFile=$('studentPhoto').files[0]||null;
+  const bookFile=$('bookPhoto').files[0]||null;
+  const apiKey=$('imgbbKey').value.trim();
+  if((studentFile||bookFile)&&!apiKey){showMessage('4f7dccfee75e17a570a261e6d5d872db','err');$('imgbbKey').focus();return;}
+  saveBtn.disabled=true;saveBtn.textContent='Uploading photos and saving…';
+  try{
+    let studentPhotoUrl='',bookPhotoUrl='';
+    if(studentFile){$('studentUploadState').textContent='Uploading…';studentPhotoUrl=await uploadToImgBB(studentFile,apiKey,'student / visit photo');$('studentUploadState').textContent='Uploaded successfully';}
+    if(bookFile){$('bookUploadState').textContent='Uploading…';bookPhotoUrl=await uploadToImgBB(bookFile,apiKey,'book-related photo');$('bookUploadState').textContent='Uploaded successfully';}
+    const report={
+      executiveName:$('executive').value.trim(),
+      visitDate:openedAt.toISOString().slice(0,10),
+      visitTime:openedAt.toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit',second:'2-digit'}),
+      visitTimestamp:openedAt.toISOString(),
+      village:$('village').value.trim(),
+      studentName:$('studentName').value.trim(),
+      fatherName:$('fatherName').value.trim(),
+      motherName:$('motherName').value.trim(),
+      schoolName:$('schoolName').value.trim(),
+      expectedPercentage:$('expectedPercentage').value===''?null:Number($('expectedPercentage').value),
+      responseRating:form.querySelector('input[name="responseRating"]:checked')?.value||'',
+      comingSunday:form.querySelector('input[name="comingSunday"]:checked')?.value||'',
+      bookPurchaseResponse:$('bookPurchaseResponse').value.trim(),
+      remarks:$('remarks').value.trim(),
+      studentPhotoUrl,bookPhotoUrl,
+      createdAt:serverTimestamp(),
+      source:'executive-field-visit-form',
+      formVersion:1
+    };
+    const ref=await addDoc(collection(db,'fieldVisitReports'),report);
+    showMessage('Visit report saved successfully. Reference: '+ref.id,'ok');
+    form.reset();
+    $('visitDate').value=openedAt.toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric'});
+    $('visitTime').value=openedAt.toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit',second:'2-digit'});
+    ['studentPreview','bookPreview'].forEach(id=>$(id).style.display='none');
+    $('studentUploadState').textContent='Optional · JPG, PNG or WEBP';$('bookUploadState').textContent='Optional · Book image, brochure or related photo';
+    window.scrollTo({top:0,behavior:'smooth'});
+  }catch(error){console.error('Field visit report save failed:',error);showMessage(error.message||'Could not save the report. Check your internet connection and Firestore rules.','err');}
+  finally{saveBtn.disabled=false;saveBtn.textContent='Save visit report';}
+});
+</script>
+</body></html>
