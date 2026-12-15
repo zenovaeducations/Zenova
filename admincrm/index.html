@@ -33,5 +33,124 @@
 <!-- Follow-up modal -->
 <div class="modalback" id="followModal"><div class="modal" style="max-width:520px"><div class="modalhead"><div><h2>Record follow-up</h2><p>Every call, meeting and parent conversation is recorded.</p></div><button class="close" data-close="followModal">×</button></div><form id="followForm"><div class="modalbody"><div class="formgrid"><div class="field full"><label>Follow-up summary *</label><textarea id="followNote" required placeholder="Who did you speak to? What did they say? What is the next step?"></textarea></div><div class="field"><label>Contact status after follow-up</label><select id="followStatus"><option>Not contacted</option><option>Contacted – no proper response</option><option>All set – follow up</option></select></div><div class="field"><label>Lead condition</label><select id="followLead"><option>Keep hold</option><option>Hot lead</option><option>Rejected</option></select></div><div class="field"><label>Next follow-up date</label><input id="nextFollowDate" type="date"></div></div></div><div class="modalfoot"><button type="button" class="btn secondary" data-close="followModal">Cancel</button><button class="btn" id="saveFollowBtn">Save follow-up</button></div></form></div></div>
 <div class="toast" id="toast"></div>
-<script type="module" src="./admissions.js"></script>
+<script type="module">
+import { auth, db } from '../firebase/firebase-config.js';
+import { GoogleAuthProvider, signInWithPopup, onAuthStateChanged, signOut } from 'https://www.gstatic.com/firebasejs/12.1.0/firebase-auth.js';
+import { collection, doc, addDoc, setDoc, getDoc, updateDoc, deleteDoc, onSnapshot, serverTimestamp, arrayUnion } from 'https://www.gstatic.com/firebasejs/12.1.0/firebase-firestore.js';
+
+// This is the same ImgBB key already used by the existing Zenova public visit form.
+// ImgBB browser keys are visible to visitors; rotate/manage it in ImgBB if necessary.
+const IMGBB_API_KEY = '4f7dccfee75e17a570a261e6d5d872db';
+const $ = id => document.getElementById(id);
+const state = { user:null, leads:[], schools:[], taluks:[], villages:[], selected:null, editingId:null, photoUrl:'', unsub:[], submissionsSeen:new Set() };
+const CONTACT = ['Not contacted','Contacted – no proper response','All set – follow up'];
+const LEADS = ['Keep hold','Hot lead','Rejected'];
+const COURSES = ['Science PCMC','Science PCMB','Commerce CEBA'];
+const money = n => new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR',maximumFractionDigits:0}).format(Number(n)||0);
+const esc = v => String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function toast(message){$('toast').textContent=message;$('toast').style.display='block';clearTimeout(toast.timer);toast.timer=setTimeout(()=>$('toast').style.display='none',3200)}
+function showModal(id){$(id).classList.add('show')}
+function hideModal(id){$(id).classList.remove('show')}
+function getName(o){return o.crmSchoolName||o.schoolName||o.name||o.crmTalukName||o.talukName||o.crmVillageName||o.villageName||o.title||'Unnamed'}
+function fmtDate(v){if(!v)return '—';const d=typeof v==='string'?new Date(v):v?.toDate?v.toDate():new Date(v);return Number.isNaN(d.getTime())?'—':d.toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric'})}
+function leadName(s){return s.crmStudentName||s.studentName||s.name||'Unnamed student'}
+function contact(s){return s.crmContactStatus||s.crmLeadStatus||'Not contacted'}
+function condition(s){return s.crmLeadCondition||s.crmLeadTemperature||'Keep hold'}
+function payable(s){return Number(s.crmParentPaying??s.parentPaying??0)+Number(s.crmScholarship??s.scholarship??0)}
+function activeLeads(){return state.leads.filter(x=>x.crmAdmissionCRM===true)}
+function statusClass(v){if(v==='Hot lead')return 'hot';if(v==='Rejected')return 'rejected';if(v==='Keep hold')return 'hold';if(v==='All set – follow up')return 'follow';return 'contacted'}
+
+onAuthStateChanged(auth, async user=>{
+  if(!user){$('loginGate').classList.remove('hidden');$('app').classList.add('hidden');return;}
+  state.user=user;
+  try{
+    const admin=await getDoc(doc(db,'admins',user.uid));
+    if(!admin.exists()||admin.data()?.active!==true||admin.data()?.role!=='admin'){$('loginMessage').textContent='This account does not have an active Zenova admin record. Contact the administrator.';$('loginBtn').classList.add('hidden');$('loginGate').classList.remove('hidden');return;}
+    $('adminLabel').textContent=admin.data()?.name||user.displayName||user.email||'Admissions Team';
+    $('adminAvatar').textContent=($('adminLabel').textContent||'A').slice(0,1).toUpperCase();
+    $('app').classList.remove('hidden');$('loginGate').classList.add('hidden');startListeners();
+  }catch(e){console.error(e);$('loginMessage').textContent='Could not verify administrator: '+e.message;$('loginGate').classList.remove('hidden');}
+});
+$('loginBtn').onclick=async()=>{try{await signInWithPopup(auth,new GoogleAuthProvider())}catch(e){toast(e.message)}};
+$('signOutBtn').onclick=()=>signOut(auth);
+
+function listen(col,cb){const unsub=onSnapshot(collection(db,col),snap=>cb(snap.docs.map(d=>({id:d.id,...d.data()}))),err=>{console.error(col,err);toast('Could not load '+col+': '+err.message)});state.unsub.push(unsub)}
+function startListeners(){
+  listen('crmStudents',rows=>{state.leads=rows;render();});
+  listen('crmSchools',rows=>{state.schools=rows.filter(x=>x.crmActive!==false).sort((a,b)=>getName(a).localeCompare(getName(b)));populateSchool();});
+  listen('crmTaluks',rows=>{state.taluks=rows.filter(x=>x.crmActive!==false).sort((a,b)=>getName(a).localeCompare(getName(b)));populateTaluk();});
+  listen('crmVillages',rows=>{state.villages=rows.filter(x=>x.crmActive!==false).sort((a,b)=>getName(a).localeCompare(getName(b)));populateVillage();});
+  listen('crmAdmissionSubmissions',rows=>{rows.forEach(async sub=>{if(state.submissionsSeen.has(sub.id))return;state.submissionsSeen.add(sub.id);await applySubmission(sub)});});
+}
+function populateSchool(selected=''){const el=$('schoolSelect');el.innerHTML='<option value="">Select school from CRM Schools</option>'+state.schools.map(s=>`<option value="${esc(s.id)}">${esc(getName(s))}</option>`).join('');el.value=selected;}
+function populateTaluk(selected=''){const el=$('talukSelect');el.innerHTML='<option value="">Select taluk</option>'+state.taluks.map(t=>`<option value="${esc(t.id)}">${esc(getName(t))}</option>`).join('');el.value=selected;}
+function populateVillage(selected=''){const el=$('villageSelect');el.innerHTML='<option value="">Select village</option>'+state.villages.map(v=>`<option value="${esc(v.id)}">${esc(getName(v))}</option>`).join('');el.value=selected;}
+function schoolById(id){return state.schools.find(x=>x.id===id)}
+function talukById(id){return state.taluks.find(x=>x.id===id)}
+function villageById(id){return state.villages.find(x=>x.id===id)}
+
+function render(){
+  const leads=activeLeads();
+  const due=leads.filter(s=>{const d=s.crmNextFollowUp?new Date(s.crmNextFollowUp):null;return d&&!Number.isNaN(d.getTime())&&d<=new Date()&&condition(s)!=='Rejected'}).length;
+  $('statTotal').textContent=leads.length;$('statHot').textContent=leads.filter(s=>condition(s)==='Hot lead').length;$('statFollow').textContent=due;$('statNew').textContent=leads.filter(s=>contact(s)==='Not contacted').length;$('statEnrolled').textContent=leads.filter(s=>contact(s)==='All set – follow up').length;
+  const q=$('searchInput').value.trim().toLowerCase(),cf=$('contactFilter').value,lf=$('leadFilter').value,course=$('courseFilter').value;
+  const rows=leads.filter(s=>{const hay=[leadName(s),s.crmStudentPhone,s.crmFatherName,s.crmMotherName,s.crmSchoolName,s.crmVillageName,s.crmTalukName,s.crmCourseName].join(' ').toLowerCase();return(!q||hay.includes(q))&&(!cf||contact(s)===cf)&&(!lf||condition(s)===lf)&&(!course||(s.crmAdmissionCourse||s.crmCourseName)===course)}).sort((a,b)=>String(b.updatedAt||'').localeCompare(String(a.updatedAt||'')));
+  $('resultCount').textContent=`${rows.length} ${rows.length===1?'lead':'leads'}`;
+  $('leadRows').innerHTML=rows.length?rows.map(s=>`<tr>
+    <td><div style="display:flex;align-items:center;gap:8px"><span style="width:31px;height:31px;border-radius:9px;overflow:hidden;background:#eff3fa;display:grid;place-items:center;color:#8b9bb0;flex:0 0 31px">${s.crmStudentPhotoUrl?`<img src="${esc(s.crmStudentPhotoUrl)}" style="width:100%;height:100%;object-fit:cover">`:'<i class="ri-user-3-line"></i>'}</span><span><button class="studentbtn" data-profile="${esc(s.id)}">${esc(leadName(s))}</button><div class="subline">${esc(s.crmGrade||'Grade not assigned')} · ${s.crmPercentage!==undefined&&s.crmPercentage!==''?esc(s.crmPercentage)+'%':'Percentage —'}</div></span></div></td>
+    <td>${esc(s.crmStudentPhone||'—')}<div class="subline">${esc(s.crmFatherName||'Parent name —')}</div></td>
+    <td>${esc(s.crmSchoolName||'—')}<div class="subline">${esc([s.crmTalukName,s.crmVillageName].filter(Boolean).join(' · ')||'Location —')}</div></td>
+    <td>${esc(s.crmGrade||'—')}</td><td>${esc(s.crmAdmissionCourse||s.crmCourseName||'—')}</td>
+    <td><span class="pill ${statusClass(contact(s))}">${esc(contact(s))}</span></td><td><span class="pill ${statusClass(condition(s))}">${esc(condition(s))}</span></td>
+    <td><b>${money(payable(s))}</b><div class="subline">Total ${money(s.crmTotalFee||0)}</div></td>
+    <td><div class="rowactions"><button class="iconbtn" title="Log follow-up" data-follow="${esc(s.id)}"><i class="ri-phone-line"></i></button><button class="iconbtn" title="Edit" data-edit="${esc(s.id)}"><i class="ri-edit-line"></i></button><button class="iconbtn" title="Student form link" data-share="${esc(s.id)}"><i class="ri-links-line"></i></button></div></td></tr>`).join(''):'<tr><td colspan="9" class="empty">No admission leads match these filters. Click “Add admission lead” to create the first record.</td></tr>';
+}
+['searchInput','contactFilter','leadFilter','courseFilter'].forEach(id=>$(id).addEventListener('input',render));
+$('addLeadBtn').onclick=()=>openLeadForm();
+$('leadRows').addEventListener('click',e=>{const p=e.target.closest('[data-profile]'),ed=e.target.closest('[data-edit]'),fo=e.target.closest('[data-follow]'),sh=e.target.closest('[data-share]');if(p)openProfile(p.dataset.profile);if(ed)openLeadForm(ed.dataset.edit);if(fo)openFollow(fo.dataset.follow);if(sh)createShareLink(sh.dataset.share)});
+document.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',()=>hideModal(b.dataset.close)));
+document.querySelectorAll('.modalback').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)m.classList.remove('show')}));
+
+function setVal(id,v){$(id).value=v??''}
+function val(id){return $(id).value.trim()}
+function num(id){return Number($(id).value)||0}
+function clearForm(){ $('leadForm').reset();state.photoUrl='';$('photoPreview').innerHTML='<i class="ri-user-3-line"></i>';$('photoStatus').textContent='Upload a clear student photo (JPG, PNG or WebP; max 10 MB).';populateSchool();populateTaluk();populateVillage();updateFeePreview(); }
+function openLeadForm(id=''){
+  clearForm();state.editingId=id||null;
+  if(id){const s=state.leads.find(x=>x.id===id);if(!s)return;setVal('studentName',s.crmStudentName);setVal('studentPhone',s.crmStudentPhone);setVal('fatherName',s.crmFatherName);setVal('motherName',s.crmMotherName);setVal('percentage',s.crmPercentage);setVal('grade',s.crmGrade);populateSchool(s.crmSchoolId||'');populateTaluk(s.crmTalukId||'');populateVillage(s.crmVillageId||'');setVal('contactStatus',contact(s));setVal('leadCondition',condition(s));setVal('feeCapacity',s.crmFeePayingCapacity);setVal('course',s.crmAdmissionCourse||s.crmCourseName);setVal('totalFee',s.crmTotalFee);setVal('parentPaying',s.crmParentPaying);setVal('scholarship',s.crmScholarship);setVal('notes',s.crmCounsellorNotes);state.photoUrl=s.crmStudentPhotoUrl||'';if(state.photoUrl)$('photoPreview').innerHTML=`<img src="${esc(state.photoUrl)}" alt="Student photo">`;$('photoStatus').textContent=state.photoUrl?'Existing photo saved. Choose a new file to replace it.':'No photo uploaded.';$('leadModalTitle').textContent='Edit admission lead';$('saveLeadBtn').textContent='Save changes';}
+  else{$('leadModalTitle').textContent='Add admission lead';$('saveLeadBtn').textContent='Save admission lead';}
+  updateFeePreview();showModal('leadModal');
+}
+function updateFeePreview(){$('collegePayablePreview').textContent=money(num('parentPaying')+num('scholarship'));}
+['parentPaying','scholarship'].forEach(id=>$(id).addEventListener('input',updateFeePreview));
+$('photoFile').addEventListener('change',()=>{const f=$('photoFile').files?.[0];if(!f)return;if(!f.type.startsWith('image/')){toast('Choose an image file.');return;}if(f.size>10*1024*1024){toast('Photo must be 10 MB or smaller.');$('photoFile').value='';return;}const url=URL.createObjectURL(f);$('photoPreview').innerHTML=`<img src="${url}" alt="Photo preview">`;$('photoStatus').textContent='Ready to upload when you save the lead.';});
+async function uploadPhoto(file){if(!file)return state.photoUrl;if(!IMGBB_API_KEY)throw new Error('ImgBB API key is not configured.');const form=new FormData();form.append('image',file);const response=await fetch(`https://api.imgbb.com/1/upload?key=${encodeURIComponent(IMGBB_API_KEY)}`,{method:'POST',body:form});const data=await response.json().catch(()=>null);if(!response.ok||!data?.success||!data?.data?.url)throw new Error(data?.error?.message||'ImgBB upload failed.');return data.data.url;}
+$('leadForm').addEventListener('submit',async e=>{
+  e.preventDefault();if(!state.user)return;
+  const phone=val('studentPhone');if(!/^[6-9][0-9]{9}$/.test(phone)){toast('Enter a valid 10-digit Indian mobile number.');return;}
+  const school=schoolById(val('schoolSelect')),taluk=talukById(val('talukSelect')),village=villageById(val('villageSelect'));
+  const btn=$('saveLeadBtn');btn.disabled=true;btn.textContent='Saving…';
+  try{
+    if($('photoFile').files?.[0]){$('photoStatus').textContent='Uploading photo to ImgBB…';state.photoUrl=await uploadPhoto($('photoFile').files[0]);}
+    const data={crmAdmissionCRM:true,crmStudentName:val('studentName'),crmStudentPhone:phone,crmFatherName:val('fatherName'),crmMotherName:val('motherName'),crmPercentage:val('percentage')===''?'':num('percentage'),crmGrade:val('grade'),crmSchoolId:school?.id||'',crmSchoolName:school?getName(school):'',crmTalukId:taluk?.id||'',crmTalukName:taluk?getName(taluk):'',crmVillageId:village?.id||'',crmVillageName:village?getName(village):'',crmContactStatus:val('contactStatus'),crmLeadCondition:val('leadCondition'),crmFeePayingCapacity:num('feeCapacity'),crmAdmissionCourse:val('course'),crmTotalFee:num('totalFee'),crmParentPaying:num('parentPaying'),crmScholarship:num('scholarship'),crmCollegePayable:num('parentPaying')+num('scholarship'),crmStudentPhotoUrl:state.photoUrl||'',crmCounsellorNotes:val('notes'),crmUpdatedAt:new Date().toISOString(),updatedBy:state.user.uid,updatedAt:serverTimestamp()};
+    if(state.editingId){await updateDoc(doc(db,'crmStudents',state.editingId),data);toast('Admission lead updated.');}
+    else{data.crmCreatedAt=new Date().toISOString();data.createdBy=state.user.uid;data.createdAt=serverTimestamp();data.crmFollowUps=[];await addDoc(collection(db,'crmStudents'),data);toast('Admission lead saved.');}
+    hideModal('leadModal');
+  }catch(err){console.error(err);toast('Save failed: '+err.message);}finally{btn.disabled=false;btn.textContent=state.editingId?'Save changes':'Save admission lead';}
+});
+
+function openProfile(id){const s=state.leads.find(x=>x.id===id);if(!s)return;state.selected=s;
+  const followUps=Array.isArray(s.crmFollowUps)?[...s.crmFollowUps].sort((a,b)=>String(b.createdAt||'').localeCompare(String(a.createdAt||''))):[];
+  const details=[['Student phone',s.crmStudentPhone],['Father name',s.crmFatherName],['Mother name',s.crmMotherName],['Percentage',s.crmPercentage!==''&&s.crmPercentage!==undefined?`${s.crmPercentage}%`:'' ],['Grade',s.crmGrade],['School',s.crmSchoolName],['Taluk',s.crmTalukName],['Village',s.crmVillageName],['Contact status',contact(s)],['Lead condition',condition(s)],['Fee paying capacity',money(s.crmFeePayingCapacity)],['Course',s.crmAdmissionCourse],['Total fee',money(s.crmTotalFee)],['Parent paying',money(s.crmParentPaying)],['Scholarship',money(s.crmScholarship)],['College payable',money(payable(s))],['Next follow-up',fmtDate(s.crmNextFollowUp)],['Counsellor notes',s.crmCounsellorNotes]];
+  $('profileContent').innerHTML=`<div class="profiletop"><div class="profilepic">${s.crmStudentPhotoUrl?`<img src="${esc(s.crmStudentPhotoUrl)}" alt="Student photo">`:'<i class="ri-user-3-line"></i>'}</div><div><h3>${esc(leadName(s))}</h3><p>${esc(s.crmAdmissionCourse||'Course not selected')} · ${esc(s.crmGrade||'Grade not assigned')} · ${esc(s.crmStudentPhone||'No phone')}</p><span class="pill ${statusClass(condition(s))}">${esc(condition(s))}</span></div></div><div class="detailgrid">${details.map(([k,v])=>`<div class="detail"><label>${esc(k)}</label><strong>${esc(v??'—')||'—'}</strong></div>`).join('')}</div><div class="formsection" style="margin-top:22px"><h3>Follow-up history (${followUps.length})</h3><div class="history">${followUps.length?followUps.map(f=>`<div class="historyitem"><strong>${esc(f.status||'Follow-up logged')} · ${esc(fmtDate(f.createdAt))}</strong><p>${esc(f.note||'')}</p><small>Next follow-up: ${esc(fmtDate(f.nextDate))} · Lead: ${esc(f.leadCondition||'—')}</small></div>`).join(''):'<div class="muted" style="font-size:11px">No follow-up recorded yet.</div>'}</div></div>`;
+  $('profileEditBtn').onclick=()=>{hideModal('profileModal');openLeadForm(id)};$('profileFollowBtn').onclick=()=>{hideModal('profileModal');openFollow(id)};$('profileShareBtn').onclick=()=>createShareLink(id);$('profileDeleteBtn').onclick=()=>deleteLead(id);showModal('profileModal');
+}
+function openFollow(id){const s=state.leads.find(x=>x.id===id);if(!s)return;state.selected=s;setVal('followNote','');setVal('followStatus',contact(s));setVal('followLead',condition(s));setVal('nextFollowDate','');showModal('followModal');}
+$('followForm').addEventListener('submit',async e=>{e.preventDefault();const s=state.selected;if(!s)return;const btn=$('saveFollowBtn');btn.disabled=true;try{const entry={id:crypto.randomUUID(),note:val('followNote'),status:val('followStatus'),leadCondition:val('followLead'),nextDate:val('nextFollowDate'),createdAt:new Date().toISOString(),createdBy:state.user.uid,createdByEmail:state.user.email||''};await updateDoc(doc(db,'crmStudents',s.id),{crmFollowUps:arrayUnion(entry),crmContactStatus:entry.status,crmLeadCondition:entry.leadCondition,crmNextFollowUp:entry.nextDate||'',crmLastFollowUpAt:entry.createdAt,crmUpdatedAt:new Date().toISOString(),updatedAt:serverTimestamp(),updatedBy:state.user.uid});hideModal('followModal');toast('Follow-up recorded successfully.');}catch(err){console.error(err);toast('Could not save follow-up: '+err.message)}finally{btn.disabled=false;}});
+async function deleteLead(id){const s=state.leads.find(x=>x.id===id);if(!s)return;if(!confirm(`Delete the admission record for ${leadName(s)}? This cannot be undone.`))return;try{await deleteDoc(doc(db,'crmStudents',id));if(s.crmAdmissionLinkToken)await updateDoc(doc(db,'crmAdmissionLinks',s.crmAdmissionLinkToken),{active:false,updatedAt:serverTimestamp()}).catch(()=>{});hideModal('profileModal');toast('Admission record deleted.');}catch(e){toast('Delete failed: '+e.message)}}
+async function createShareLink(id){const s=state.leads.find(x=>x.id===id);if(!s)return;try{if(s.crmAdmissionLinkToken)await updateDoc(doc(db,'crmAdmissionLinks',s.crmAdmissionLinkToken),{active:false,updatedAt:serverTimestamp()}).catch(()=>{});const token=crypto.randomUUID().replaceAll('-','');await setDoc(doc(db,'crmAdmissionLinks',token),{leadId:id,active:true,createdAt:serverTimestamp(),createdBy:state.user.uid});await updateDoc(doc(db,'crmStudents',id),{crmAdmissionLinkToken:token,crmAdmissionFormStatus:'Link sent',updatedAt:serverTimestamp()});const url=new URL('apply.html',location.href);url.searchParams.set('token',token);await navigator.clipboard.writeText(url.toString());toast('Student form link copied. Share it on WhatsApp.');}catch(e){console.error(e);toast('Could not create link: '+e.message)}}
+async function applySubmission(sub){try{const link=await getDoc(doc(db,'crmAdmissionLinks',sub.id));if(!link.exists()||link.data()?.active!==true)return;const leadId=link.data().leadId;if(!leadId)return;const patch={crmAdmissionFormStatus:'Submitted',crmAdmissionSubmittedAt:sub.submittedAt||new Date().toISOString(),crmStudentName:sub.studentName||'',crmStudentPhone:sub.studentPhone||'',crmFatherName:sub.fatherName||'',crmMotherName:sub.motherName||'',crmPercentage:sub.percentage??'',crmGrade:sub.grade||'',crmSchoolId:sub.schoolId||'',crmSchoolName:sub.schoolName||'',crmTalukId:sub.talukId||'',crmTalukName:sub.talukName||'',crmVillageId:sub.villageId||'',crmVillageName:sub.villageName||'',updatedAt:serverTimestamp()};await updateDoc(doc(db,'crmStudents',leadId),patch);await updateDoc(doc(db,'crmAdmissionLinks',sub.id),{active:false,submittedAt:serverTimestamp()});toast('Student details received from online form.');}catch(e){console.error('Applying student form',e);}}
+$('exportBtn').onclick=()=>{const rows=activeLeads();const headers=['Student name','Phone','Father','Mother','Percentage','Grade','School','Taluk','Village','Contact status','Lead condition','Fee capacity','Course','Total fee','Parent paying','Scholarship','College payable','Next follow-up'];const data=rows.map(s=>[leadName(s),s.crmStudentPhone,s.crmFatherName,s.crmMotherName,s.crmPercentage,s.crmGrade,s.crmSchoolName,s.crmTalukName,s.crmVillageName,contact(s),condition(s),s.crmFeePayingCapacity,s.crmAdmissionCourse,s.crmTotalFee,s.crmParentPaying,s.crmScholarship,payable(s),s.crmNextFollowUp]);const csv=[headers,...data].map(row=>row.map(v=>'"'+String(v??'').replaceAll('"','""')+'"').join(',')).join('\r\n');const blob=new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='zenova-integrated-admissions.csv';a.click();URL.revokeObjectURL(a.href);};
+
+</script>
 </body></html>
