@@ -61,6 +61,9 @@ function renderUpcoming(items){const host=$('upcomingList');host.innerHTML=items
 async function loadAcademicLessons(){const snap=await getDocs(collection(db,'zen2AcademicLessons'));const lessons=snap.docs.map(d=>({id:d.id,...d.data()})).filter(l=>['mathematics','science','evening'].includes(String(l.section||'').toLowerCase()));lessons.sort((a,b)=>(a.scheduleDate||'9999-12-31').localeCompare(b.scheduleDate||'9999-12-31')||(a.scheduleTime||'').localeCompare(b.scheduleTime||'')||Number(a.dayNumber||0)-Number(b.dayNumber||0));const math=lessons.filter(l=>l.section==='mathematics'),science=lessons.filter(l=>l.section==='science'),evening=lessons.filter(l=>l.section==='evening');renderFeature('mathFeature',math,'math');renderMini('mathUpcoming',math.slice(1,4),'math');renderFeature('scienceFeature',science,'science');renderMini('scienceUpcoming',science.slice(1,4),'science');renderFeature('eveningFeature',evening,'evening');const total=lessons.length,ready=lessons.filter(l=>l.published===true&&!!l.videoUrl).length;$('scheduledCount').textContent=total;$('publishedCount').textContent=ready;$('completedCount').textContent='—';$('pendingCount').textContent=total-ready;$('overallProgress').textContent=total?`${ready} of ${total} videos available`:'No classes added yet';renderUpcoming(lessons.filter(l=>l.scheduleDate).slice(0,8));}
 let currentStudentUser=null,currentStudentProfile={},scholarsCourse=null,accessRequest=null;
 const SCHOLARS_BATCH_NAME='Zenova Scholars';
+// Existing Zenova Scholars / SSLC Master Plus 2027 course document in zen2Courses.
+// Use the real Firestore document ID; do not search by the display name.
+const SCHOLARS_COURSE_DOCUMENT_ID='3jjjgafbZNlfxrQy4nCC';
 function normalized(value){return String(value??'').trim().toLowerCase().replace(/\s+/g,' ')}
 function courseTitle(course){return course.batchName||course.title||course.courseName||course.name||course.courseTitle||'Zenova Course'}
 function courseIsPublished(course){const st=normalized(course.status);return course.active!==false&&course.published!==false&&course.isPublished!==false&&!['draft','archived','deleted','inactive'].includes(st)}
@@ -73,7 +76,7 @@ function setAccessPanel(state,message=''){
   }else if(state==='rejected'){
     title.textContent='Your request was not approved';description.textContent=message||'Your previous request was not approved. You can submit a new request or contact the Zenova team for clarification.';button.textContent='Request Access Again';symbol.innerHTML='<i class="ri-information-line"></i>';
   }else if(state==='unavailable'){
-    title.textContent='Zenova Scholars is temporarily unavailable';description.textContent='We could not find the active Zenova Scholars batch. Please contact the Zenova team. Your account and existing data have not been changed.';button.disabled=true;button.classList.add('hidden');symbol.innerHTML='<i class="ri-error-warning-line"></i>';
+    title.textContent='Zenova Scholars is temporarily unavailable';description.textContent='The existing Zenova Scholars batch could not be loaded. Please contact the Zenova team. Your account and existing data have not been changed.';button.disabled=true;button.classList.add('hidden');symbol.innerHTML='<i class="ri-error-warning-line"></i>';
   }else if(state==='profile-missing'){
     title.textContent='Student profile not found';description.textContent='Please contact Zenova to complete your student registration before requesting batch access.';button.disabled=true;button.classList.add('hidden');symbol.innerHTML='<i class="ri-user-search-line"></i>';
   }else{
@@ -82,10 +85,21 @@ function setAccessPanel(state,message=''){
   $('accessRequestStatus').textContent=message&&state!=='rejected'?message:'';
 }
 async function findScholarsCourse(){
-  const snap=await getDocs(collection(db,'zen2Courses'));
-  const matches=snap.docs.map(d=>({id:d.id,...d.data()})).filter(c=>normalized(courseTitle(c))===normalized(SCHOLARS_BATCH_NAME)&&courseIsPublished(c));
-  if(matches.length!==1){console.error('Expected exactly one published Zenova Scholars course; found:',matches.length,matches.map(c=>c.id));return null;}
-  return matches[0];
+  // The Firestore document is named Zenova SSLC Master Plus 2027 internally,
+  // while students see the programme label Zenova Scholars. These are the
+  // same existing batch, so resolve it by its verified document ID.
+  const courseRef=doc(db,'zen2Courses',SCHOLARS_COURSE_DOCUMENT_ID);
+  const snap=await getDoc(courseRef);
+  if(!snap.exists()){
+    console.error('Configured Zenova Scholars course document does not exist:',SCHOLARS_COURSE_DOCUMENT_ID);
+    return null;
+  }
+  const course={id:snap.id,...snap.data()};
+  if(course.active===false || !courseIsPublished(course)){
+    console.error('Configured Zenova Scholars course is inactive or unpublished:',course.id,course);
+    return null;
+  }
+  return course;
 }
 async function loadStudentAccess(uid){
   const [enrollmentsSnap,requestsSnap]=await Promise.all([
@@ -124,6 +138,7 @@ $('requestAccessBtn').addEventListener('click',async()=>{
       studentUid:currentStudentUser.uid,uid:currentStudentUser.uid,
       studentName:name,name,studentCode:code,phone,email:currentStudentUser.email||currentStudentProfile.email||'',
       crmCourseId:scholarsCourse.id,courseId:scholarsCourse.id,courseName:SCHOLARS_BATCH_NAME,batchName:SCHOLARS_BATCH_NAME,
+      sourceCourseName:courseTitle(scholarsCourse),
       courseCode:scholarsCourse.courseCode||scholarsCourse.code||'',
       courseClass:scholarsCourse.className||scholarsCourse.classDisplayName||scholarsCourse.class||scholarsCourse.standard||'',
       courseMedium:scholarsCourse.medium||scholarsCourse.languageMedium||'',
