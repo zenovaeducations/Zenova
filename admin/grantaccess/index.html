@@ -39,10 +39,11 @@
 <script type="module">
 import {auth,db} from "../../firebase/firebase-config.js";
 import {onAuthStateChanged} from "https://www.gstatic.com/firebasejs/12.1.0/firebase-auth.js";
-import {collection,doc,getDocs,onSnapshot,query,where,writeBatch,serverTimestamp} from "https://www.gstatic.com/firebasejs/12.1.0/firebase-firestore.js";
+import {collection,doc,getDoc,getDocs,onSnapshot,query,where,writeBatch,serverTimestamp} from "https://www.gstatic.com/firebasejs/12.1.0/firebase-firestore.js";
 
 const $=id=>document.getElementById(id);
 const BATCH_NAME="Zenova Scholars";
+const COURSE_ID="3jjjgafbZNlfxrQy4nCC";
 let admin=null,requests=[],selected=null,unsubscribe=null;
 const clean=v=>String(v??"").trim();
 const upper=v=>clean(v).toUpperCase();
@@ -56,20 +57,33 @@ function badge(s){const cls=s==="PENDING"?"pending":s==="APPROVED"?"approved":s=
 function toast(message){const el=$("toast");el.textContent=message;el.classList.remove("hidden");clearTimeout(el._timer);el._timer=setTimeout(()=>el.classList.add("hidden"),4500)}
 function showDenied(message){$("loader").classList.add("hidden");$("app").classList.add("hidden");$("denied").classList.remove("hidden");$("deniedMsg").textContent=message}
 function isScholarsRequest(r){
-  const name=normalize(r.courseName||r.batchName||r.courseTitle||"");
-  return name===normalize(BATCH_NAME);
+  // Match the actual existing Firestore course document. The internal
+  // courseName may be "Zenova SSLC Master Plus 2027".
+  return courseIdOf(r)===COURSE_ID;
 }
 function courseIdOf(r){return clean(r.crmCourseId||r.courseId||r.courseID||r.batchId)}
 function studentUidOf(r){return clean(r.studentUid||r.uid)}
 function feeOf(r){return r.finalPrice??r.amount??r.coursePrice??r.price??null}
 
-onAuthStateChanged(auth,user=>{
+onAuthStateChanged(auth,async user=>{
   if(!user){location.replace("../../login/");return}
-  admin=user;
-  $("adminName").textContent=user.displayName||"CRM Admin";
-  $("adminEmail").textContent=user.email||user.uid;
-  $("avatar").textContent=(user.displayName||user.email||"Z").trim().charAt(0).toUpperCase()||"Z";
-  subscribe();
+  try {
+    // Match the Firestore isCrmAdmin() rule: active admin role required.
+    const adminSnap=await getDoc(doc(db,"admins",user.uid));
+    const adminData=adminSnap.exists()?adminSnap.data():null;
+    if(!adminData || adminData.active!==true || adminData.role!=="admin") {
+      showDenied("This account is not an active CRM administrator. Please sign in with an authorized admin account.");
+      return;
+    }
+    admin=user;
+    $("adminName").textContent=user.displayName||"CRM Admin";
+    $("adminEmail").textContent=user.email||user.uid;
+    $("avatar").textContent=(user.displayName||user.email||"Z").trim().charAt(0).toUpperCase()||"Z";
+    subscribe();
+  } catch(error) {
+    console.error("Admin verification failed:",error);
+    showDenied("Could not verify CRM administrator permissions: "+(error.message||error.code));
+  }
 });
 
 function subscribe(){
@@ -148,7 +162,8 @@ async function approveRequest(){
     const batch=writeBatch(db);
     const now=serverTimestamp();
     const enrollmentData={
-      studentUid:uid,crmCourseId:courseId,courseId,courseName:BATCH_NAME,
+      studentUid:uid,crmCourseId:courseId,courseId,courseName:BATCH_NAME,batchName:BATCH_NAME,
+      sourceCourseName:r.sourceCourseName||"Zenova SSLC Master Plus 2027",
       courseCode:r.courseCode||"",batchMode:r.batchMode||"ONLINE",
       selectedLanguage:r.selectedLanguage||r.courseMedium||r.medium||"",
       amountPaid:Number(r.finalPrice??r.coursePrice??r.price??r.amount??0),
@@ -159,6 +174,18 @@ async function approveRequest(){
     };
     if(!match){enrollmentData.createdAt=now;enrollmentData.accessStartDate=now;enrollmentData.purchasedAt=r.createdAt||r.requestedAt||now}
     batch.set(enrollmentRef,enrollmentData,{merge:true});
+    // This per-student access gate is what permits reading academic lessons.
+    const accessRef=doc(db,"studentCourseAccess",uid);
+    batch.set(accessRef,{
+      studentUid:uid,
+      courseId:COURSE_ID,
+      batchName:BATCH_NAME,
+      active:true,
+      enrollmentId:enrollmentRef.id,
+      approvedAt:now,
+      approvedBy:admin.uid,
+      updatedAt:now
+    },{merge:true});
     batch.update(doc(db,"courseEnrollmentRequests",r.id),{
       status:"APPROVED",accessGranted:true,enrollmentId:enrollmentRef.id,
       approvedAt:now,approvedBy:admin.uid,updatedAt:now,updatedBy:admin.uid,
