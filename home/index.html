@@ -18,7 +18,7 @@
 <body>
 <div class="loader" id="loader"><div style="text-align:center"><div class="logo" style="margin:0 auto 12px">Z</div><strong>ZENOVA</strong><div data-i18n="loading">Loading your learning space...</div></div></div>
 <div id="errorScreen" class="loader hidden"><div class="error"><div class="logo" style="margin:auto">Z</div><h2 data-i18n="errorTitle">Unable to load Zenova</h2><p id="errorMessage">Please try again.</p><button class="primary" onclick="location.reload()" data-i18n="retry">Try again</button></div></div>
-<div class="access-overlay" id="accessOverlay" role="dialog" aria-modal="true" aria-labelledby="accessTitle"><div class="access-dialog"><div class="access-symbol"><i class="ri-lock-2-line"></i></div><h2 id="accessTitle">You don't have access to Zenova yet</h2><p>Your student profile is registered, but learning access has not been granted. Send an access request to the Zenova team. We will review your request.</p><div class="access-actions"><button class="request-btn" id="requestAccessBtn">Request Access</button><button class="signout-btn" id="accessSignOutBtn">Sign out</button></div><div class="access-status" id="accessRequestStatus"></div></div></div>
+<div class="access-overlay" id="accessOverlay" role="dialog" aria-modal="true" aria-labelledby="accessTitle"><div class="access-dialog"><div class="access-symbol" id="accessSymbol"><i class="ri-lock-2-line"></i></div><div class="eyebrow" style="margin-bottom:8px">ZENOVA SCHOLARS</div><h2 id="accessTitle">Your learning access is not active yet</h2><p id="accessDescription">Your student account is registered. Request access to the Zenova Scholars batch. The Zenova team will review your request.</p><div class="access-actions"><button class="request-btn" id="requestAccessBtn">Request Access</button><button class="signout-btn" id="accessSignOutBtn">Sign out</button></div><div class="access-status" id="accessRequestStatus"></div></div></div>
 <div id="app" class="hidden">
 <header class="topbar"><div class="topinner wrap"><a class="brand" href="./"><span class="logo">Z</span><span><strong>ZENOVA</strong><small>EDUCATIONS</small></span></a><div class="topactions"><button class="langbtn" id="languageToggle" type="button">ಕನ್ನಡ</button><button class="iconbtn" id="notificationButton" type="button" aria-label="Notifications"><i class="ri-notification-3-line"></i></button><a class="iconbtn" href="./profile/" aria-label="Profile"><i class="ri-user-3-line"></i></a></div></div></header>
 <main class="page wrap">
@@ -36,7 +36,7 @@
 <script type="module">
 import { auth, db } from "../firebase/firebase-config.js";
 import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/12.1.0/firebase-auth.js";
-import { doc, getDoc, collection, getDocs, setDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/12.1.0/firebase-firestore.js";
+import { doc, getDoc, collection, getDocs, addDoc, query, where, serverTimestamp } from "https://www.gstatic.com/firebasejs/12.1.0/firebase-firestore.js";
 import { signOut } from "https://www.gstatic.com/firebasejs/12.1.0/firebase-auth.js";
 const $=id=>document.getElementById(id);
 const translations={en:{loading:"Loading your learning space...",errorTitle:"Unable to load Zenova",retry:"Try again",eyebrow:"YOUR LEARNING SPACE",hello:"Hello",welcomeText:"Your 100-day learning journey continues today.",overview:"Your Learning Overview",scheduled:"Scheduled classes",published:"Published videos",completed:"Completed classes",pending:"Pending classes",overviewHint:"Your academic progress will appear here as classes are scheduled.",math:"Mathematics",science:"Science",morningClass:"Morning learning · Daily class",viewAllMath:"View all Mathematics →",viewAllScience:"View all Science →",noMath:"Mathematics schedule not published yet",noMathHint:"Your scheduled lessons and videos will appear here.",moreMath:"More Mathematics lessons will appear here.",noScience:"Science schedule not published yet",noScienceHint:"Your scheduled lessons and videos will appear here.",moreScience:"More Science lessons will appear here.",evening:"Evening Videos",eveningSub:"Live sessions · Recorded classes · Revision",exploreEvening:"Explore all →",noEvening:"No evening classes published yet",noEveningHint:"Live and recorded evening lessons will appear here.",continueTitle:"Continue Learning",continueSub:"Resume your recently opened lesson",nothingContinue:"Your learning history will appear here",upcomingTitle:"Upcoming Classes",upcomingSub:"Your next scheduled learning sessions",fullTimetable:"Full timetable →",noUpcoming:"Schedule not updated yet.",quickAccess:"Quick Access",quickSub:"Your learning tools",timetable:"Timetable",tests:"Tests",profile:"Profile",home:"Home",learning:"Learning",progress:"Progress",notificationsUnavailable:"Notifications will appear here when enabled."},kn:{loading:"ನಿಮ್ಮ ಕಲಿಕಾ ಸ್ಥಳವನ್ನು ತೆರೆಯಲಾಗುತ್ತಿದೆ...",errorTitle:"ಝೆನೋವಾ ತೆರೆಯಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ",retry:"ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ",eyebrow:"ನಿಮ್ಮ ಕಲಿಕಾ ಸ್ಥಳ",hello:"ನಮಸ್ಕಾರ",welcomeText:"ನಿಮ್ಮ 100 ದಿನಗಳ ಕಲಿಕಾ ಪ್ರಯಾಣ ಇಂದೂ ಮುಂದುವರಿಯುತ್ತದೆ.",overview:"ನಿಮ್ಮ ಕಲಿಕಾ ಪ್ರಗತಿ",scheduled:"ನಿಗದಿಪಡಿಸಿದ ತರಗತಿಗಳು",published:"ಪ್ರಕಟಿಸಿದ ವೀಡಿಯೊಗಳು",completed:"ಪೂರ್ಣಗೊಳಿಸಿದ ತರಗತಿಗಳು",pending:"ಬಾಕಿ ಇರುವ ತರಗತಿಗಳು",overviewHint:"ತರಗತಿಗಳನ್ನು ನಿಗದಿಪಡಿಸಿದಂತೆ ನಿಮ್ಮ ಶೈಕ್ಷಣಿಕ ಪ್ರಗತಿ ಇಲ್ಲಿ ಕಾಣಿಸುತ್ತದೆ.",math:"ಗಣಿತ",science:"ವಿಜ್ಞಾನ",morningClass:"ಬೆಳಗಿನ ಕಲಿಕೆ · ಪ್ರತಿದಿನದ ತರಗತಿ",viewAllMath:"ಎಲ್ಲಾ ಗಣಿತ ತರಗತಿಗಳು →",viewAllScience:"ಎಲ್ಲಾ ವಿಜ್ಞಾನ ತರಗತಿಗಳು →",noMath:"ಗಣಿತದ ವೇಳಾಪಟ್ಟಿ ಇನ್ನೂ ಪ್ರಕಟವಾಗಿಲ್ಲ",noMathHint:"ನಿಮ್ಮ ನಿಗದಿತ ಪಾಠಗಳು ಮತ್ತು ವೀಡಿಯೊಗಳು ಇಲ್ಲಿ ಕಾಣಿಸುತ್ತವೆ.",moreMath:"ಇನ್ನಷ್ಟು ಗಣಿತ ಪಾಠಗಳು ಇಲ್ಲಿ ಕಾಣಿಸುತ್ತವೆ.",noScience:"ವಿಜ್ಞಾನದ ವೇಳಾಪಟ್ಟಿ ಇನ್ನೂ ಪ್ರಕಟವಾಗಿಲ್ಲ",noScienceHint:"ನಿಮ್ಮ ನಿಗದಿತ ಪಾಠಗಳು ಮತ್ತು ವೀಡಿಯೊಗಳು ಇಲ್ಲಿ ಕಾಣಿಸುತ್ತವೆ.",moreScience:"ಇನ್ನಷ್ಟು ವಿಜ್ಞಾನ ಪಾಠಗಳು ಇಲ್ಲಿ ಕಾಣಿಸುತ್ತವೆ.",evening:"ಸಂಜೆಯ ವೀಡಿಯೊಗಳು",eveningSub:"ನೇರ ತರಗತಿಗಳು · ರೆಕಾರ್ಡ್ ಮಾಡಿದ ತರಗತಿಗಳು · ಪುನರಾವರ್ತನೆ",exploreEvening:"ಎಲ್ಲವನ್ನೂ ನೋಡಿ →",noEvening:"ಸಂಜೆಯ ತರಗತಿಗಳು ಇನ್ನೂ ಪ್ರಕಟವಾಗಿಲ್ಲ",noEveningHint:"ನೇರ ಮತ್ತು ರೆಕಾರ್ಡ್ ಮಾಡಿದ ಸಂಜೆಯ ಪಾಠಗಳು ಇಲ್ಲಿ ಕಾಣಿಸುತ್ತವೆ.",continueTitle:"ಕಲಿಕೆಯನ್ನು ಮುಂದುವರಿಸಿ",continueSub:"ನೀವು ಕೊನೆಯದಾಗಿ ತೆರೆದ ಪಾಠವನ್ನು ಮುಂದುವರಿಸಿ",nothingContinue:"ನಿಮ್ಮ ಕಲಿಕಾ ಇತಿಹಾಸ ಇಲ್ಲಿ ಕಾಣಿಸುತ್ತದೆ",upcomingTitle:"ಮುಂದಿನ ತರಗತಿಗಳು",upcomingSub:"ನಿಮ್ಮ ಮುಂದಿನ ನಿಗದಿತ ಕಲಿಕಾ ತರಗತಿಗಳು",fullTimetable:"ಪೂರ್ಣ ವೇಳಾಪಟ್ಟಿ →",noUpcoming:"ವೇಳಾಪಟ್ಟಿ ಇನ್ನೂ ನವೀಕರಿಸಲಾಗಿಲ್ಲ.",quickAccess:"ತ್ವರಿತ ಪ್ರವೇಶ",quickSub:"ನಿಮ್ಮ ಕಲಿಕಾ ಸಾಧನಗಳು",timetable:"ವೇಳಾಪಟ್ಟಿ",tests:"ಪರೀಕ್ಷೆಗಳು",profile:"ಪ್ರೊಫೈಲ್",home:"ಮುಖಪುಟ",learning:"ಕಲಿಕೆ",progress:"ಪ್ರಗತಿ",notificationsUnavailable:"ಸೂಚನೆಗಳನ್ನು ಸಕ್ರಿಯಗೊಳಿಸಿದಾಗ ಇಲ್ಲಿ ಕಾಣಿಸುತ್ತವೆ."}};
@@ -59,8 +59,118 @@ function renderFeature(id,items,kind){const host=$(id);if(!items.length){host.cl
 function renderMini(id,items,kind){const host=$(id);const icon=kind==='math'?'ri-calculator-line':kind==='science'?'ri-flask-line':'ri-moon-line';const color=kind==='science'?'green':kind==='evening'?'orange':'';host.innerHTML=items.length?items.map(l=>{const src=thumbFor(l);return `<div class="miniitem"><div class="miniart ${color}">${src?`<img src="${esc(src)}" alt="" loading="lazy" onerror="this.remove()">`:`<i class="${icon}"></i>`}</div><div class="minicopy"><strong>${esc(l.title||l.chapterName||l.subjectName||'Scheduled class')}</strong><span>Day ${esc(String(l.dayNumber||'—').padStart(2,'0'))} · ${esc(classState(l))}</span></div></div>`}).join(''):'<div class="emptycard">No other scheduled classes yet.</div>'}
 function renderUpcoming(items){const host=$('upcomingList');host.innerHTML=items.length?items.slice(0,6).map(l=>{const d=l.scheduleDate?new Date(l.scheduleDate+'T00:00:00+05:30'):null;const day=d?new Intl.DateTimeFormat('en-IN',{day:'2-digit',timeZone:'Asia/Kolkata'}).format(d):'—';const month=d?new Intl.DateTimeFormat('en-IN',{month:'short',timeZone:'Asia/Kolkata'}).format(d):'TBD';return `<div class="upcomingitem">${thumbFor(l)?`<div class="miniart"><img src="${esc(thumbFor(l))}" alt="" loading="lazy" onerror="this.remove()"></div>`:''}<div class="datebox"><b>${day}</b><span>${month}</span></div><div class="upcomingcopy"><strong>${esc(l.title||l.chapterName||l.subjectName||'Scheduled class')}</strong><p>${esc(l.sectionLabel||l.section||'Class')} · Day ${esc(l.dayNumber||'—')} · ${esc(classState(l))}${l.scheduleTime?' · '+esc(l.scheduleTime):''}</p></div></div>`}).join(''):'<div class="emptycard">No upcoming classes scheduled yet.</div>'}
 async function loadAcademicLessons(){const snap=await getDocs(collection(db,'zen2AcademicLessons'));const lessons=snap.docs.map(d=>({id:d.id,...d.data()})).filter(l=>['mathematics','science','evening'].includes(String(l.section||'').toLowerCase()));lessons.sort((a,b)=>(a.scheduleDate||'9999-12-31').localeCompare(b.scheduleDate||'9999-12-31')||(a.scheduleTime||'').localeCompare(b.scheduleTime||'')||Number(a.dayNumber||0)-Number(b.dayNumber||0));const math=lessons.filter(l=>l.section==='mathematics'),science=lessons.filter(l=>l.section==='science'),evening=lessons.filter(l=>l.section==='evening');renderFeature('mathFeature',math,'math');renderMini('mathUpcoming',math.slice(1,4),'math');renderFeature('scienceFeature',science,'science');renderMini('scienceUpcoming',science.slice(1,4),'science');renderFeature('eveningFeature',evening,'evening');const total=lessons.length,ready=lessons.filter(l=>l.published===true&&!!l.videoUrl).length;$('scheduledCount').textContent=total;$('publishedCount').textContent=ready;$('completedCount').textContent='—';$('pendingCount').textContent=total-ready;$('overallProgress').textContent=total?`${ready} of ${total} videos available`:'No classes added yet';renderUpcoming(lessons.filter(l=>l.scheduleDate).slice(0,8));}
-let currentStudentUser=null,currentStudentProfile={};
-$('requestAccessBtn').addEventListener('click',async()=>{if(!currentStudentUser)return;const btn=$('requestAccessBtn');btn.disabled=true;$('accessRequestStatus').textContent='Sending your request...';try{await setDoc(doc(db,'studentAccessRequests',currentStudentUser.uid),{studentUid:currentStudentUser.uid,studentName:currentStudentProfile.name||currentStudentProfile.studentName||currentStudentUser.displayName||'Student',studentCode:currentStudentProfile.znvCode||currentStudentProfile.studentCode||'',email:currentStudentUser.email||'',phone:currentStudentProfile.phone||'',status:'pending',requestedAt:serverTimestamp()},{merge:true});$('accessRequestStatus').textContent='Request sent. The Zenova team will review it.';btn.textContent='Request Sent';}catch(e){console.error('Access request failed:',e);$('accessRequestStatus').textContent='Could not send request. Please contact the Zenova team.';btn.disabled=false;}});
+let currentStudentUser=null,currentStudentProfile={},scholarsCourse=null,accessRequest=null;
+const SCHOLARS_BATCH_NAME='Zenova Scholars';
+function normalized(value){return String(value??'').trim().toLowerCase().replace(/\s+/g,' ')}
+function courseTitle(course){return course.batchName||course.title||course.courseName||course.name||course.courseTitle||'Zenova Course'}
+function courseIsPublished(course){const st=normalized(course.status);return course.active!==false&&course.published!==false&&course.isPublished!==false&&!['draft','archived','deleted','inactive'].includes(st)}
+function enrollmentIsActive(enrollment){const st=normalized(enrollment.status||enrollment.enrollmentStatus||'');return enrollment.accessGranted===true&&['active','approved','paid','enrolled','success','completed'].includes(st)}
+function setAccessPanel(state,message=''){
+  const title=$('accessTitle'),description=$('accessDescription'),button=$('requestAccessBtn'),symbol=$('accessSymbol');
+  button.disabled=false;button.classList.remove('hidden');symbol.innerHTML='<i class="ri-lock-2-line"></i>';
+  if(state==='pending'){
+    title.textContent='Your request is under review';description.textContent='Your request for Zenova Scholars has been submitted. The Zenova team will review it.';button.textContent='Request Submitted';button.disabled=true;symbol.innerHTML='<i class="ri-time-line"></i>';
+  }else if(state==='rejected'){
+    title.textContent='Your request was not approved';description.textContent=message||'Your previous request was not approved. You can submit a new request or contact the Zenova team for clarification.';button.textContent='Request Access Again';symbol.innerHTML='<i class="ri-information-line"></i>';
+  }else if(state==='unavailable'){
+    title.textContent='Zenova Scholars is temporarily unavailable';description.textContent='We could not find the active Zenova Scholars batch. Please contact the Zenova team. Your account and existing data have not been changed.';button.disabled=true;button.classList.add('hidden');symbol.innerHTML='<i class="ri-error-warning-line"></i>';
+  }else if(state==='profile-missing'){
+    title.textContent='Student profile not found';description.textContent='Please contact Zenova to complete your student registration before requesting batch access.';button.disabled=true;button.classList.add('hidden');symbol.innerHTML='<i class="ri-user-search-line"></i>';
+  }else{
+    title.textContent='Your learning access is not active yet';description.textContent='Your student account is registered. Request access to the Zenova Scholars batch. The Zenova team will review your request.';button.textContent='Request Access';
+  }
+  $('accessRequestStatus').textContent=message&&state!=='rejected'?message:'';
+}
+async function findScholarsCourse(){
+  const snap=await getDocs(collection(db,'zen2Courses'));
+  const matches=snap.docs.map(d=>({id:d.id,...d.data()})).filter(c=>normalized(courseTitle(c))===normalized(SCHOLARS_BATCH_NAME)&&courseIsPublished(c));
+  if(matches.length!==1){console.error('Expected exactly one published Zenova Scholars course; found:',matches.length,matches.map(c=>c.id));return null;}
+  return matches[0];
+}
+async function loadStudentAccess(uid){
+  const [enrollmentsSnap,requestsSnap]=await Promise.all([
+    getDocs(query(collection(db,'studentEnrollments'),where('studentUid','==',uid))),
+    getDocs(query(collection(db,'courseEnrollmentRequests'),where('studentUid','==',uid)))
+  ]);
+  const enrollments=enrollmentsSnap.docs.map(d=>({id:d.id,...d.data()}));
+  const requests=requestsSnap.docs.map(d=>({id:d.id,...d.data()}));
+  const active=enrollments.find(e=>String(e.crmCourseId||e.courseId||e.courseID||e.batchId||'')===scholarsCourse.id&&enrollmentIsActive(e));
+  if(active)return {hasAccess:true,enrollment:active};
+  const related=requests.filter(r=>String(r.crmCourseId||r.courseId||r.courseID||'')===scholarsCourse.id).sort((a,b)=>{
+    const av=a.createdAt?.toMillis?a.createdAt.toMillis():0,bv=b.createdAt?.toMillis?b.createdAt.toMillis():0;return bv-av;
+  });
+  return {hasAccess:false,request:related[0]||null};
+}
+$('requestAccessBtn').addEventListener('click',async()=>{
+  if(!currentStudentUser||!currentStudentProfile||!scholarsCourse)return;
+  const btn=$('requestAccessBtn');btn.disabled=true;$('accessRequestStatus').textContent='Submitting your request…';
+  try{
+    // Recheck immediately before writing to avoid duplicate pending requests or requests after approval.
+    const latest=await loadStudentAccess(currentStudentUser.uid);
+    if(latest.hasAccess){location.reload();return;}
+    const existing=latest.request;
+    const existingStatus=String(existing?.status||'').toUpperCase();
+    if(existingStatus==='PENDING'){
+      accessRequest=existing;setAccessPanel('pending');return;
+    }
+    if(existingStatus==='APPROVED'){
+      location.reload();return;
+    }
+    const name=currentStudentProfile.name||currentStudentProfile.studentName||currentStudentProfile.fullName||currentStudentUser.displayName||'Student';
+    const code=currentStudentProfile.znvCode||currentStudentProfile.studentCode||currentStudentProfile.code||'';
+    const phone=currentStudentProfile.phone||currentStudentProfile.mobile||currentStudentProfile.whatsappNumber||'';
+    const fee=scholarsCourse.discountedPrice??scholarsCourse.discountPrice??scholarsCourse.salePrice??scholarsCourse.price??scholarsCourse.courseFee??scholarsCourse.fee??null;
+    const requestData={
+      studentUid:currentStudentUser.uid,uid:currentStudentUser.uid,
+      studentName:name,name,studentCode:code,phone,email:currentStudentUser.email||currentStudentProfile.email||'',
+      crmCourseId:scholarsCourse.id,courseId:scholarsCourse.id,courseName:SCHOLARS_BATCH_NAME,batchName:SCHOLARS_BATCH_NAME,
+      courseCode:scholarsCourse.courseCode||scholarsCourse.code||'',
+      courseClass:scholarsCourse.className||scholarsCourse.classDisplayName||scholarsCourse.class||scholarsCourse.standard||'',
+      courseMedium:scholarsCourse.medium||scholarsCourse.languageMedium||'',
+      selectedLanguage:currentStudentProfile.medium||currentStudentProfile.languageMedium||scholarsCourse.medium||'',
+      batchMode:scholarsCourse.batchMode||scholarsCourse.mode||'ONLINE',
+      finalPrice:fee===null?null:Number(fee),paymentStatus:'NOT_VERIFIED',
+      status:'PENDING',accessGranted:false,source:'STUDENT_HOME',
+      createdAt:serverTimestamp(),requestedAt:serverTimestamp(),updatedAt:serverTimestamp()
+    };
+    const created=await addDoc(collection(db,'courseEnrollmentRequests'),requestData);
+    accessRequest={id:created.id,...requestData,status:'PENDING'};
+    setAccessPanel('pending');
+  }catch(e){
+    console.error('Zenova Scholars access request failed:',e);
+    $('accessRequestStatus').textContent=e.code==='permission-denied'?'Firestore rules blocked this request. Please allow signed-in students to create their own courseEnrollmentRequests without allowing them to approve access.':'Could not submit your request. Please try again or contact the Zenova team.';
+    btn.disabled=false;btn.textContent='Try Request Again';
+  }
+});
 $('accessSignOutBtn').addEventListener('click',()=>signOut(auth));
-onAuthStateChanged(auth,async user=>{if(!user){location.replace('../login/');return;}currentStudentUser=user;try{const snap=await getDoc(doc(db,'zen2Students',user.uid));if(!snap.exists()){currentStudentProfile={};$('accessTitle').textContent='Student profile not found';$('accessOverlay').classList.add('show');$('requestAccessBtn').disabled=true;$('accessRequestStatus').textContent='Please contact Zenova to complete your student registration.';$('loader').classList.add('hidden');return;}const student=snap.data();currentStudentProfile=student;const hasAccess=student.contentAccess===true;const name=student.name||student.studentName||student.fullName||user.displayName||'Student';$('studentName').textContent=name.split(' ')[0];$('studentCode').textContent=student.znvCode||student.studentCode||student.code||'ZENOVA STUDENT';$('todayDate').textContent=dateLabel();if(!hasAccess){$('loader').classList.add('hidden');$('accessOverlay').classList.add('show');try{const req=await getDoc(doc(db,'studentAccessRequests',user.uid));if(req.exists()&&req.data().status==='pending'){$('requestAccessBtn').textContent='Request Sent';$('requestAccessBtn').disabled=true;$('accessRequestStatus').textContent='Your access request is already pending review.';}}catch(e){console.warn('Could not check existing access request',e);}return;}showApp();try{await loadAcademicLessons()}catch(lessonErr){console.error('Academic schedule could not be loaded:',lessonErr);$('overallProgress').textContent='Schedule unavailable';$('upcomingList').innerHTML='<div class="emptycard">Unable to load the class schedule. Please check Firestore permissions.</div>';}}catch(err){console.error('Zenova student home profile read failed:',err);showError(err.code==='permission-denied'?'Your profile could not be read. Please check Firestore rules for zen2Students.':(err.message||'Please try again.'));}});
+onAuthStateChanged(auth,async user=>{
+  if(!user){location.replace('../login/');return;}
+  currentStudentUser=user;
+  try{
+    const snap=await getDoc(doc(db,'zen2Students',user.uid));
+    if(!snap.exists()){
+      currentStudentProfile={};setAccessPanel('profile-missing');$('loader').classList.add('hidden');$('accessOverlay').classList.add('show');return;
+    }
+    const student=snap.data();currentStudentProfile=student;
+    const name=student.name||student.studentName||student.fullName||user.displayName||'Student';
+    $('studentName').textContent=name.split(' ')[0];$('studentCode').textContent=student.znvCode||student.studentCode||student.code||'ZENOVA STUDENT';$('todayDate').textContent=dateLabel();
+    scholarsCourse=await findScholarsCourse();
+    if(!scholarsCourse){setAccessPanel('unavailable');$('loader').classList.add('hidden');$('accessOverlay').classList.add('show');return;}
+    const access=await loadStudentAccess(user.uid);
+    if(!access.hasAccess){
+      const request=access.request;accessRequest=request;
+      const requestStatus=String(request?.status||'').toUpperCase();
+      if(requestStatus==='PENDING')setAccessPanel('pending');
+      else if(requestStatus==='REJECTED')setAccessPanel('rejected',request.rejectionReason||request.adminNotes||'Your request was not approved. You may submit another request.');
+      else setAccessPanel('none');
+      $('loader').classList.add('hidden');$('accessOverlay').classList.add('show');return;
+    }
+    showApp();
+    try{await loadAcademicLessons();}
+    catch(lessonErr){console.error('Academic schedule could not be loaded:',lessonErr);$('overallProgress').textContent='Schedule unavailable';$('upcomingList').innerHTML='<div class="emptycard">Unable to load the class schedule. Please check Firestore permissions.</div>';}
+  }catch(err){
+    console.error('Zenova student home access check failed:',err);
+    showError(err.code==='permission-denied'?'Zenova could not verify your batch access. Check Firestore read permissions for zen2Students, zen2Courses, studentEnrollments and your own courseEnrollmentRequests.':(err.message||'Please try again.'));
+  }
+});
 </script></body></html>
