@@ -10,465 +10,474 @@
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
-:root{
-  --navy:#071329;
-  --navy2:#0d2040;
-  --navy3:#142d54;
-  --gold:#d8b45b;
-  --gold-light:#f5dfa0;
-  --white:#ffffff;
-  --muted:#aab5c9;
+:root {
+  --navy: #071329;
+  --navy2: #102544;
+  --gold: #d8b45b;
+  --gold-light: #f5dfa0;
+  --white: #fff;
 }
 
-*{box-sizing:border-box}
+* {
+  box-sizing: border-box;
+}
 
-body{
-  margin:0;
-  min-height:100vh;
+body {
+  margin: 0;
+  min-height: 100vh;
   background:
-    radial-gradient(ellipse at 10% 10%,#17335c 0%,transparent 35%),
-    radial-gradient(ellipse at 90% 80%,#14294b 0%,transparent 35%),
+    radial-gradient(ellipse at 10% 10%, #17335c 0%, transparent 35%),
+    radial-gradient(ellipse at 90% 80%, #14294b 0%, transparent 35%),
     var(--navy);
-  color:white;
-  font-family:'DM Sans',sans-serif;
-  overflow-x:hidden;
+  color: white;
+  font-family: 'DM Sans', sans-serif;
+  overflow-x: hidden;
 }
 
-/* Animated background */
-
-.background-glow{
-  position:fixed;
-  width:450px;
-  height:450px;
-  border-radius:50%;
-  background:#d8b45b;
-  filter:blur(170px);
-  opacity:.09;
-  pointer-events:none;
-  animation:glowMove 12s ease-in-out infinite alternate;
+.background-glow {
+  position: fixed;
+  width: 450px;
+  height: 450px;
+  border-radius: 50%;
+  background: var(--gold);
+  filter: blur(170px);
+  opacity: .09;
+  pointer-events: none;
+  animation: glowMove 12s ease-in-out infinite alternate;
 }
 
-.glow-one{top:-200px;left:-150px}
-.glow-two{bottom:-220px;right:-130px;animation-delay:3s}
-
-@keyframes glowMove{
-  from{transform:translate(0,0) scale(.8)}
-  to{transform:translate(100px,80px) scale(1.2)}
+.glow-one {
+  top: -200px;
+  left: -150px;
 }
 
-.particle{
-  position:fixed;
-  width:4px;
-  height:4px;
-  background:var(--gold-light);
-  border-radius:50%;
-  opacity:.5;
-  pointer-events:none;
-  animation:float 8s linear infinite;
+.glow-two {
+  bottom: -220px;
+  right: -130px;
+  animation-delay: 3s;
 }
 
-@keyframes float{
-  0%{transform:translateY(100vh);opacity:0}
-  15%{opacity:.6}
-  85%{opacity:.4}
-  100%{transform:translateY(-100px);opacity:0}
+@keyframes glowMove {
+  from { transform: translate(0,0) scale(.8); }
+  to { transform: translate(100px,80px) scale(1.2); }
 }
 
-/* Header */
-
-header{
-  position:relative;
-  z-index:2;
-  padding:24px 6%;
-  border-bottom:1px solid #ffffff12;
-  background:#071329bb;
-  backdrop-filter:blur(15px);
+.particle {
+  position: fixed;
+  width: 4px;
+  height: 4px;
+  background: var(--gold-light);
+  border-radius: 50%;
+  opacity: .5;
+  pointer-events: none;
+  animation: float 8s linear infinite;
 }
 
-.header-inner{
-  max-width:1250px;
-  margin:auto;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
+@keyframes float {
+  0% { transform: translateY(100vh); opacity: 0; }
+  15% { opacity: .6; }
+  85% { opacity: .4; }
+  100% { transform: translateY(-100px); opacity: 0; }
 }
 
-.brand{
-  font:800 23px Manrope,sans-serif;
-  letter-spacing:1px;
+/* HEADER */
+
+header {
+  position: relative;
+  z-index: 2;
+  padding: 24px 6%;
+  border-bottom: 1px solid #ffffff12;
+  background: #071329bb;
+  backdrop-filter: blur(15px);
 }
 
-.brand span{color:var(--gold)}
-
-.brand-sub{
-  color:#aebbd0;
-  font-size:9px;
-  letter-spacing:3px;
-  margin-top:5px;
+.header-inner {
+  max-width: 1250px;
+  margin: auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
 }
 
-.header-label{
-  font-size:10px;
-  letter-spacing:2px;
-  color:var(--gold-light);
-  border:1px solid #d8b45b55;
-  padding:10px 17px;
-  border-radius:30px;
+.brand {
+  font: 800 23px Manrope, sans-serif;
+  letter-spacing: 1px;
 }
 
-/* Main layout */
-
-.main{
-  max-width:1200px;
-  margin:55px auto;
-  padding:0 22px 70px;
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:55px;
-  align-items:center;
+.brand span {
+  color: var(--gold);
 }
 
-/* Left hero */
-
-.hero{
-  animation:slideLeft 1s ease both;
+.brand-sub {
+  color: #aebbd0;
+  font-size: 9px;
+  letter-spacing: 3px;
+  margin-top: 5px;
 }
 
-@keyframes slideLeft{
-  from{opacity:0;transform:translateX(-35px)}
-  to{opacity:1;transform:translateX(0)}
+.header-label {
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: var(--gold-light);
+  border: 1px solid #d8b45b55;
+  padding: 10px 17px;
+  border-radius: 30px;
 }
 
-.hero-tag{
-  display:inline-flex;
-  align-items:center;
-  gap:9px;
-  color:var(--gold-light);
-  font-size:10px;
-  font-weight:800;
-  letter-spacing:2.5px;
-  text-transform:uppercase;
+/* MAIN */
+
+.main {
+  max-width: 1200px;
+  margin: 55px auto;
+  padding: 0 22px 70px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 55px;
+  align-items: center;
 }
 
-.hero-tag:before{
-  content:"";
-  width:25px;
-  height:1px;
-  background:var(--gold);
+.hero {
+  animation: slideLeft 1s ease both;
 }
 
-.hero h1{
-  font:800 clamp(43px,5.5vw,70px)/1.08 'Playfair Display',serif;
-  letter-spacing:-1.5px;
-  margin:25px 0 20px;
+@keyframes slideLeft {
+  from { opacity: 0; transform: translateX(-35px); }
+  to { opacity: 1; transform: translateX(0); }
 }
 
-.hero h1 span{
-  color:var(--gold);
-  display:block;
+.hero-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--gold-light);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
 }
 
-.hero-description{
-  color:#b9c4d7;
-  font-size:15px;
-  line-height:1.9;
-  max-width:450px;
+.hero-tag:before {
+  content: "";
+  width: 25px;
+  height: 1px;
+  background: var(--gold);
 }
 
-.target-card{
-  position:relative;
-  margin-top:35px;
-  padding:25px 27px;
-  max-width:410px;
-  border:1px solid #d8b45b65;
-  border-radius:17px;
-  background:linear-gradient(120deg,#d8b45b18,#ffffff04);
-  overflow:hidden;
+.hero h1 {
+  font: 800 clamp(43px,5.5vw,70px)/1.08 'Playfair Display', serif;
+  letter-spacing: -1.5px;
+  margin: 25px 0 20px;
 }
 
-.target-card:after{
-  content:"";
-  position:absolute;
-  top:0;
-  left:-100%;
-  width:70%;
-  height:100%;
-  background:linear-gradient(90deg,transparent,#ffffff12,transparent);
-  animation:shine 5s infinite;
+.hero h1 span {
+  color: var(--gold);
+  display: block;
 }
 
-@keyframes shine{
-  0%{left:-100%}
-  45%,100%{left:150%}
+.hero-description {
+  color: #b9c4d7;
+  font-size: 15px;
+  line-height: 1.9;
+  max-width: 450px;
 }
 
-.target-label{
-  color:#c7d0e1;
-  font-size:10px;
-  letter-spacing:2px;
-  font-weight:800;
+.target-card {
+  position: relative;
+  margin-top: 35px;
+  padding: 25px 27px;
+  max-width: 410px;
+  border: 1px solid #d8b45b65;
+  border-radius: 17px;
+  background: linear-gradient(120deg,#d8b45b18,#ffffff04);
+  overflow: hidden;
 }
 
-.target-number{
-  font:800 54px Manrope;
-  color:var(--gold-light);
-  margin:7px 0;
-  letter-spacing:-2px;
+.target-card:after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 70%;
+  height: 100%;
+  background: linear-gradient(90deg,transparent,#ffffff12,transparent);
+  animation: shine 5s infinite;
 }
 
-.target-caption{
-  font-size:12px;
-  color:#c4cede;
+@keyframes shine {
+  0% { left: -100%; }
+  45%,100% { left: 150%; }
 }
 
-.hero-footer{
-  margin-top:40px;
-  color:#7e8da7;
-  font-size:10px;
-  letter-spacing:2px;
+.target-label {
+  color: #c7d0e1;
+  font-size: 10px;
+  letter-spacing: 2px;
+  font-weight: 800;
 }
 
-/* Form */
-
-.form-card{
-  position:relative;
-  padding:36px;
-  border:1px solid #d8b45b55;
-  border-radius:24px;
-  background:linear-gradient(145deg,#122746ed,#09172ded);
-  box-shadow:0 25px 90px #00000045, inset 0 1px #ffffff10;
-  animation:slideUp 1s .2s ease both;
+.target-number {
+  font: 800 54px Manrope;
+  color: var(--gold-light);
+  margin: 7px 0;
+  letter-spacing: -2px;
 }
 
-@keyframes slideUp{
-  from{opacity:0;transform:translateY(35px)}
-  to{opacity:1;transform:translateY(0)}
+.target-caption {
+  font-size: 12px;
+  color: #c4cede;
 }
 
-.form-card:before{
-  content:"";
-  position:absolute;
-  inset:-1px;
-  border-radius:24px;
-  padding:1px;
-  background:linear-gradient(135deg,#e9ca7d,#ffffff10,#d8b45b);
-  -webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
-  -webkit-mask-composite:xor;
-  mask-composite:exclude;
-  pointer-events:none;
+.hero-footer {
+  margin-top: 40px;
+  color: #7e8da7;
+  font-size: 10px;
+  letter-spacing: 2px;
 }
 
-.form-eyebrow{
-  color:var(--gold);
-  font-size:10px;
-  letter-spacing:2.5px;
-  font-weight:800;
+/* FORM CARD */
+
+.form-card {
+  position: relative;
+  padding: 36px;
+  border: 1px solid #d8b45b55;
+  border-radius: 24px;
+  background: linear-gradient(145deg,#122746ed,#09172ded);
+  box-shadow: 0 25px 90px #00000045, inset 0 1px #ffffff10;
+  animation: slideUp 1s .2s ease both;
 }
 
-.form-card h2{
-  font:700 29px 'Playfair Display',serif;
-  margin:12px 0 7px;
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(35px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
-.form-sub{
-  color:#aab7cc;
-  font-size:12px;
-  margin-bottom:27px;
+.form-card:before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: 24px;
+  padding: 1px;
+  background: linear-gradient(135deg,#e9ca7d,#ffffff10,#d8b45b);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
 }
 
-.field{margin-bottom:19px}
-
-label{
-  display:block;
-  font-size:11px;
-  font-weight:700;
-  color:#e2e8f2;
-  margin-bottom:9px;
+.form-eyebrow {
+  color: var(--gold);
+  font-size: 10px;
+  letter-spacing: 2.5px;
+  font-weight: 800;
 }
 
-input,select{
-  width:100%;
-  height:49px;
-  padding:0 14px;
-  border-radius:10px;
-  border:1px solid #ffffff24;
-  outline:none;
-  background:#ffffff09;
-  color:white;
-  font:500 13px 'DM Sans';
-  transition:.3s;
+.form-card h2 {
+  font: 700 29px 'Playfair Display',serif;
+  margin: 12px 0 7px;
 }
 
-input::placeholder{color:#8290a8}
-
-input:focus,select:focus{
-  border-color:var(--gold);
-  background:#ffffff12;
-  box-shadow:0 0 0 3px #d8b45b18;
+.form-sub {
+  color: #aab7cc;
+  font-size: 12px;
+  margin-bottom: 27px;
 }
 
-select option{
-  background:#102341;
-  color:white;
+.field {
+  margin-bottom: 20px;
 }
 
-.grid{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:0 15px;
+label {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  color: #e2e8f2;
+  margin-bottom: 9px;
 }
 
-.full{grid-column:1/-1}
-
-/* Selection cards */
-
-.choices{
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:8px;
+input, select {
+  width: 100%;
+  height: 50px;
+  padding: 0 14px;
+  border-radius: 10px;
+  border: 1px solid #ffffff24;
+  outline: none;
+  background: #ffffff09;
+  color: white;
+  font: 500 13px 'DM Sans';
+  transition: .3s;
 }
 
-.choice{position:relative}
-
-.choice input{
-  position:absolute;
-  opacity:0;
-  width:1px;
-  height:1px;
+input::placeholder {
+  color: #8290a8;
 }
 
-.choice span{
-  display:flex;
-  justify-content:center;
-  align-items:center;
-  min-height:46px;
-  padding:8px 5px;
-  text-align:center;
-  border:1px solid #ffffff24;
-  border-radius:10px;
-  font-size:10px;
-  font-weight:700;
-  color:#c2ccdc;
-  cursor:pointer;
-  transition:.25s;
+input:focus, select:focus {
+  border-color: var(--gold);
+  background: #ffffff12;
+  box-shadow: 0 0 0 3px #d8b45b18;
 }
 
-.choice input:checked+span{
-  color:var(--gold-light);
-  background:#d8b45b18;
-  border-color:var(--gold);
-  box-shadow:0 0 18px #d8b45b17;
+select option {
+  background: #102341;
+  color: white;
 }
 
-.choice span:hover{
-  border-color:#d8b45b99;
+/* CHOICES */
+
+.choices {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 8px;
 }
 
-/* Button */
-
-.submit-btn{
-  width:100%;
-  height:55px;
-  border:0;
-  border-radius:11px;
-  margin-top:7px;
-  background:linear-gradient(110deg,#b88c35,#f1d58c,#c59b48);
-  color:#09162c;
-  font:800 12px Manrope;
-  letter-spacing:1.2px;
-  cursor:pointer;
-  box-shadow:0 12px 30px #d8b45b24;
-  transition:.3s;
+.choice {
+  position: relative;
 }
 
-.submit-btn:hover{
-  transform:translateY(-3px);
-  box-shadow:0 17px 35px #d8b45b45;
+.choice input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
 }
 
-.submit-btn:disabled{
-  opacity:.6;
-  cursor:wait;
+.choice span {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 48px;
+  padding: 8px 5px;
+  text-align: center;
+  border: 1px solid #ffffff24;
+  border-radius: 10px;
+  font-size: 11px;
+  font-weight: 700;
+  color: #c2ccdc;
+  cursor: pointer;
+  transition: .25s;
 }
 
-.fine-print{
-  font-size:10px;
-  color:#8290a8;
-  line-height:1.7;
-  text-align:center;
-  margin-top:14px;
+.choice input:checked + span {
+  color: var(--gold-light);
+  background: #d8b45b18;
+  border-color: var(--gold);
+  box-shadow: 0 0 18px #d8b45b17;
 }
 
-.error{
-  display:none;
-  padding:12px;
-  border-radius:9px;
-  background:#7c202c33;
-  border:1px solid #e36a7a66;
-  color:#ffb6be;
-  font-size:12px;
-  margin-bottom:15px;
+.choice span:hover {
+  border-color: #d8b45b99;
 }
 
-/* Success */
+/* BUTTON */
 
-.success{
-  display:none;
-  text-align:center;
-  padding:35px 8px;
-  animation:slideUp .7s ease both;
+.submit-btn {
+  width: 100%;
+  height: 55px;
+  border: 0;
+  border-radius: 11px;
+  margin-top: 7px;
+  background: linear-gradient(110deg,#b88c35,#f1d58c,#c59b48);
+  color: #09162c;
+  font: 800 12px Manrope;
+  letter-spacing: 1.2px;
+  cursor: pointer;
+  box-shadow: 0 12px 30px #d8b45b24;
+  transition: .3s;
 }
 
-.success-icon{
-  width:75px;
-  height:75px;
-  display:grid;
-  place-items:center;
-  margin:0 auto 22px;
-  border-radius:50%;
-  border:1px solid var(--gold);
-  color:var(--gold-light);
-  font-size:34px;
-  box-shadow:0 0 35px #d8b45b30;
-  animation:successPulse 2s infinite;
+.submit-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 17px 35px #d8b45b45;
 }
 
-@keyframes successPulse{
-  50%{box-shadow:0 0 55px #d8b45b55}
+.submit-btn:disabled {
+  opacity: .6;
+  cursor: wait;
 }
 
-.success h2{
-  font:700 31px 'Playfair Display',serif;
+.fine-print {
+  font-size: 10px;
+  color: #8290a8;
+  line-height: 1.7;
+  text-align: center;
+  margin-top: 14px;
 }
 
-.success p{
-  color:#b9c4d7;
-  font-size:13px;
-  line-height:1.9;
-  max-width:380px;
-  margin:12px auto;
+.error {
+  display: none;
+  padding: 12px;
+  border-radius: 9px;
+  background: #7c202c33;
+  border: 1px solid #e36a7a66;
+  color: #ffb6be;
+  font-size: 12px;
+  margin-bottom: 15px;
 }
 
-.success .gold-text{color:var(--gold-light)}
+/* SUCCESS */
 
-@media(max-width:850px){
-  .main{grid-template-columns:1fr;gap:35px;margin:35px auto}
-  .hero{text-align:center}
-  .hero-description{margin:auto}
-  .target-card{margin:28px auto 0;text-align:left}
-  .hero-footer{margin-top:25px}
+.success {
+  display: none;
+  text-align: center;
+  padding: 35px 8px;
+  animation: slideUp .7s ease both;
 }
 
-@media(max-width:480px){
-  header{padding:18px}
-  .header-label{font-size:8px;padding:8px}
-  .main{padding:0 12px 40px}
-  .hero h1{font-size:43px}
-  .form-card{padding:23px 18px}
-  .grid{grid-template-columns:1fr}
-  .full{grid-column:auto}
-  .choices{gap:6px}
-  .choice span{font-size:9px}
+.success-icon {
+  width: 75px;
+  height: 75px;
+  display: grid;
+  place-items: center;
+  margin: 0 auto 22px;
+  border-radius: 50%;
+  border: 1px solid var(--gold);
+  color: var(--gold-light);
+  font-size: 34px;
+  box-shadow: 0 0 35px #d8b45b30;
+  animation: successPulse 2s infinite;
+}
+
+@keyframes successPulse {
+  50% { box-shadow: 0 0 55px #d8b45b55; }
+}
+
+.success h2 {
+  font: 700 31px 'Playfair Display',serif;
+}
+
+.success p {
+  color: #b9c4d7;
+  font-size: 13px;
+  line-height: 1.9;
+  max-width: 380px;
+  margin: 12px auto;
+}
+
+.gold-text {
+  color: var(--gold-light);
+}
+
+@media(max-width:850px) {
+  .main {
+    grid-template-columns: 1fr;
+    gap: 35px;
+    margin: 35px auto;
+  }
+
+  .hero { text-align: center; }
+  .hero-description { margin: auto; }
+  .target-card { margin: 28px auto 0; text-align: left; }
+  .hero-footer { margin-top: 25px; }
+}
+
+@media(max-width:480px) {
+  header { padding: 18px; }
+  .header-label { font-size: 8px; padding: 8px; }
+  .main { padding: 0 12px 40px; }
+  .hero h1 { font-size: 43px; }
+  .form-card { padding: 23px 18px; }
+  .choices { gap: 6px; }
+  .choice span { font-size: 9px; }
 }
 </style>
 </head>
@@ -531,70 +540,59 @@ select option{
 
       <form id="applicationForm">
 
-        <div class="grid">
+        <div class="field">
+          <label for="studentName">STUDENT FULL NAME</label>
+          <input id="studentName" maxlength="100"
+            placeholder="Enter your full name" required>
+        </div>
 
-          <div class="field full">
-            <label for="studentName">STUDENT FULL NAME</label>
-            <input id="studentName" maxlength="100"
-              placeholder="Enter your full name" required>
+        <div class="field">
+          <label for="phone">MOBILE NUMBER</label>
+          <input id="phone" inputmode="numeric" maxlength="10"
+            placeholder="Enter 10-digit mobile number" required>
+        </div>
+
+        <div class="field">
+          <label>PREFERRED MEDIUM</label>
+          <div class="choices">
+            <label class="choice">
+              <input type="radio" name="medium" value="Kannada" required>
+              <span>Kannada</span>
+            </label>
+            <label class="choice">
+              <input type="radio" name="medium" value="English">
+              <span>English</span>
+            </label>
+            <label class="choice">
+              <input type="radio" name="medium" value="Other">
+              <span>Other</span>
+            </label>
           </div>
+        </div>
 
-          <div class="field full">
-            <label for="phone">MOBILE NUMBER</label>
-            <input id="phone" inputmode="numeric" maxlength="10"
-              placeholder="Enter 10-digit mobile number" required>
+        <div class="field">
+          <label for="district">DISTRICT</label>
+          <select id="district" required>
+            <option value="">Loading districts...</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label>SCHOOL CATEGORY</label>
+          <div class="choices">
+            <label class="choice">
+              <input type="radio" name="schoolType" value="Government" required>
+              <span>Government</span>
+            </label>
+            <label class="choice">
+              <input type="radio" name="schoolType" value="Private">
+              <span>Private</span>
+            </label>
+            <label class="choice">
+              <input type="radio" name="schoolType" value="Aided">
+              <span>Aided</span>
+            </label>
           </div>
-
-          <div class="field full">
-            <label>PREFERRED MEDIUM</label>
-            <div class="choices">
-              <label class="choice">
-                <input type="radio" name="medium" value="Kannada" required>
-                <span>Kannada</span>
-              </label>
-              <label class="choice">
-                <input type="radio" name="medium" value="English">
-                <span>English</span>
-              </label>
-              <label class="choice">
-                <input type="radio" name="medium" value="Other">
-                <span>Other</span>
-              </label>
-            </div>
-          </div>
-
-          <div class="field">
-            <label for="district">DISTRICT</label>
-            <select id="district" required>
-              <option value="">Loading districts...</option>
-            </select>
-          </div>
-
-          <div class="field">
-            <label for="taluk">TALUK</label>
-            <select id="taluk" required disabled>
-              <option value="">Select district first</option>
-            </select>
-          </div>
-
-          <div class="field full">
-            <label>SCHOOL CATEGORY</label>
-            <div class="choices">
-              <label class="choice">
-                <input type="radio" name="schoolType" value="Government" required>
-                <span>Government</span>
-              </label>
-              <label class="choice">
-                <input type="radio" name="schoolType" value="Private">
-                <span>Private</span>
-              </label>
-              <label class="choice">
-                <input type="radio" name="schoolType" value="Aided">
-                <span>Aided</span>
-              </label>
-            </div>
-          </div>
-
         </div>
 
         <button class="submit-btn" id="submitBtn" type="submit">
@@ -626,248 +624,191 @@ select option{
 </main>
 
 <script>
-/* Decorative floating gold particles */
-const particleArea=document.getElementById("particles");
-for(let i=0;i<22;i++){
-  const p=document.createElement("div");
-  p.className="particle";
-  p.style.left=Math.random()*100+"%";
-  p.style.animationDuration=(6+Math.random()*9)+"s";
-  p.style.animationDelay=(-Math.random()*12)+"s";
+/* Floating gold particles */
+const particleArea = document.getElementById("particles");
+
+for (let i = 0; i < 22; i++) {
+  const p = document.createElement("div");
+  p.className = "particle";
+  p.style.left = Math.random() * 100 + "%";
+  p.style.animationDuration = (6 + Math.random() * 9) + "s";
+  p.style.animationDelay = (-Math.random() * 12) + "s";
   particleArea.appendChild(p);
 }
 </script>
 
 <script type="module">
-import {db} from "../firebase/firebase-config.js";
+import { db } from "../firebase/firebase-config.js";
 
 import {
   collection,
   getDocs,
-  query,
-  where,
   addDoc,
   serverTimestamp
 } from "https://www.gstatic.com/firebasejs/12.1.0/firebase-firestore.js";
 
-const $=id=>document.getElementById(id);
+const $ = id => document.getElementById(id);
 
-const districtSelect=$("district");
-const talukSelect=$("taluk");
-const errorBox=$("errorBox");
+const districtSelect = $("district");
+const errorBox = $("errorBox");
 
-let districtRows=[];
-let talukRows=[];
+let districtRows = [];
 
-function showError(message){
-  errorBox.textContent=message;
-  errorBox.style.display="block";
+function showError(message) {
+  errorBox.textContent = message;
+  errorBox.style.display = "block";
 }
 
-function makeOption(value,label){
-  const option=document.createElement("option");
-  option.value=value;
-  option.textContent=label;
+function makeOption(value, label) {
+  const option = document.createElement("option");
+  option.value = value;
+  option.textContent = label;
   return option;
 }
 
-function isActive(data){
-  return data.crmActive!==false && data.active!==false;
+function isActive(data) {
+  return data.crmActive !== false && data.active !== false;
 }
 
-function districtName(data){
+function districtName(data) {
   return data.crmDistrictName ||
          data.districtName ||
          data.name ||
          "Unnamed district";
 }
 
-function talukName(data){
-  return data.crmTalukName ||
-         data.talukName ||
-         data.name ||
-         "Unnamed taluk";
-}
+/* LOAD DISTRICTS FROM EXISTING ZENOVA DATABASE */
 
-/* Load existing Zenova districts */
+async function loadDistricts() {
 
-async function loadDistricts(){
-
-  districtSelect.innerHTML="";
-  districtSelect.append(makeOption("","Select district"));
-
-  const snapshot=await getDocs(
-    collection(db,"crmDistricts")
+  districtSelect.innerHTML = "";
+  districtSelect.append(
+    makeOption("", "Select district")
   );
 
-  districtRows=snapshot.docs
-    .map(doc=>({id:doc.id,...doc.data()}))
-    .filter(isActive)
-    .sort((a,b)=>districtName(a).localeCompare(districtName(b)));
+  const snapshot = await getDocs(
+    collection(db, "crmDistricts")
+  );
 
-  districtRows.forEach(d=>{
+  districtRows = snapshot.docs
+    .map(doc => ({
+      id: doc.id,
+      ...doc.data()
+    }))
+    .filter(isActive)
+    .sort((a,b) =>
+      districtName(a).localeCompare(districtName(b))
+    );
+
+  districtRows.forEach(d => {
     districtSelect.append(
-      makeOption(d.id,districtName(d))
+      makeOption(d.id, districtName(d))
     );
   });
 
-  if(!districtRows.length){
-    districtSelect.innerHTML=
+  if (!districtRows.length) {
+    districtSelect.innerHTML =
       '<option value="">No districts available</option>';
   }
 }
 
-/* Load taluks for selected district */
+/* PHONE VALIDATION */
 
-async function loadTaluks(districtId){
-
-  talukSelect.disabled=true;
-  talukSelect.innerHTML=
-    '<option value="">Loading taluks...</option>';
-
-  const snapshot=await getDocs(
-    query(
-      collection(db,"crmTaluks"),
-      where("crmDistrictId","==",districtId)
-    )
-  );
-
-  talukRows=snapshot.docs
-    .map(doc=>({id:doc.id,...doc.data()}))
-    .filter(isActive)
-    .sort((a,b)=>talukName(a).localeCompare(talukName(b)));
-
-  talukSelect.innerHTML="";
-  talukSelect.append(makeOption("","Select taluk"));
-
-  talukRows.forEach(t=>{
-    talukSelect.append(
-      makeOption(t.id,talukName(t))
-    );
-  });
-
-  if(!talukRows.length){
-    talukSelect.innerHTML=
-      '<option value="">No taluks found</option>';
-  }
-
-  talukSelect.disabled=!talukRows.length;
-}
-
-districtSelect.addEventListener("change",()=>{
-  errorBox.style.display="none";
-
-  if(districtSelect.value){
-    loadTaluks(districtSelect.value).catch(error=>{
-      console.error(error);
-      showError("Unable to load taluks. Please refresh the page.");
-    });
-  }else{
-    talukSelect.disabled=true;
-    talukSelect.innerHTML=
-      '<option value="">Select district first</option>';
-  }
+$("phone").addEventListener("input", event => {
+  event.target.value = event.target.value
+    .replace(/\D/g, "")
+    .slice(0,10);
 });
 
-/* Phone number validation */
+/* SUBMIT FORM */
 
-$("phone").addEventListener("input",event=>{
-  event.target.value=
-    event.target.value.replace(/\D/g,"").slice(0,10);
-});
-
-/* Submit application */
-
-$("applicationForm").addEventListener("submit",async event=>{
+$("applicationForm").addEventListener("submit", async event => {
 
   event.preventDefault();
-  errorBox.style.display="none";
+  errorBox.style.display = "none";
 
-  const name=$("studentName").value.trim();
-  const phone=$("phone").value.trim();
+  const name = $("studentName").value.trim();
+  const phone = $("phone").value.trim();
 
-  const medium=
-    document.querySelector('input[name="medium"]:checked')?.value;
+  const medium = document.querySelector(
+    'input[name="medium"]:checked'
+  )?.value;
 
-  const schoolType=
-    document.querySelector('input[name="schoolType"]:checked')?.value;
+  const schoolType = document.querySelector(
+    'input[name="schoolType"]:checked'
+  )?.value;
 
-  const district=districtRows.find(
-    d=>d.id===districtSelect.value
+  const district = districtRows.find(
+    d => d.id === districtSelect.value
   );
 
-  const taluk=talukRows.find(
-    t=>t.id===talukSelect.value
-  );
-
-  if(name.length<2){
+  if (name.length < 2) {
     return showError("Please enter the student's full name.");
   }
 
-  if(!/^[6-9]\d{9}$/.test(phone)){
+  if (!/^[6-9]\d{9}$/.test(phone)) {
     return showError("Please enter a valid 10-digit mobile number.");
   }
 
-  if(!medium || !schoolType || !district || !taluk){
+  if (!medium || !schoolType || !district) {
     return showError("Please complete all the fields.");
   }
 
-  const button=$("submitBtn");
-  button.disabled=true;
-  button.textContent="SUBMITTING...";
+  const button = $("submitBtn");
+  button.disabled = true;
+  button.textContent = "SUBMITTING...";
 
-  try{
+  try {
 
     await addDoc(
-      collection(db,"studentInterestApplications"),
+      collection(db, "studentInterestApplications"),
       {
-        studentName:name,
-        phone:phone,
-        medium:medium,
+        studentName: name,
+        phone: phone,
+        medium: medium,
 
-        districtId:district.id,
-        districtName:districtName(district),
+        districtId: district.id,
+        districtName: districtName(district),
 
-        talukId:taluk.id,
-        talukName:talukName(taluk),
+        schoolType: schoolType,
 
-        schoolType:schoolType,
+        status: "New",
+        source: "zenova-student-application",
 
-        status:"New",
-        source:"zenova-student-application",
-
-        submittedAt:serverTimestamp(),
-        createdAt:serverTimestamp()
+        submittedAt: serverTimestamp(),
+        createdAt: serverTimestamp()
       }
     );
 
-    $("formArea").style.display="none";
-    $("successArea").style.display="block";
+    $("formArea").style.display = "none";
+    $("successArea").style.display = "block";
 
     window.scrollTo({
-      top:0,
-      behavior:"smooth"
+      top: 0,
+      behavior: "smooth"
     });
 
-  }catch(error){
+  } catch (error) {
 
-    console.error("Submission error:",error);
+    console.error("Submission error:", error);
 
     showError(
       "We couldn't submit your details right now. Please try again."
     );
 
-    button.disabled=false;
-    button.textContent="SUBMIT YOUR DETAILS →";
+    button.disabled = false;
+    button.textContent = "SUBMIT YOUR DETAILS →";
   }
 });
 
-/* Initial load */
+/* INITIAL LOAD */
 
-loadDistricts().catch(error=>{
+loadDistricts().catch(error => {
   console.error(error);
-  districtSelect.innerHTML=
+
+  districtSelect.innerHTML =
     '<option value="">Unable to load districts</option>';
+
   showError("Districts could not be loaded. Please refresh.");
 });
 </script>
