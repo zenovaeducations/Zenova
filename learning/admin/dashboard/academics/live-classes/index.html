@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Live Classes | Zenova Admin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,sans-serif;background:#f5f7fa;color:#17243a}
+.layout{display:flex;min-height:100vh}
+.sidebar{width:245px;background:#14243a;color:white;padding:28px 18px;flex-shrink:0}
+.logo{font-size:21px;font-weight:700;margin:0 12px 38px}.logo span{color:#75a0ff}
+.nav-label{font-size:10px;color:#91a0b5;letter-spacing:1.4px;margin:25px 12px 12px}
+.nav a{display:block;text-decoration:none;color:#c5cedb;padding:12px;margin:4px 0;border-radius:8px;font-size:13px}
+.nav a:hover,.nav a.active{background:#263c5a;color:white}
+.main{flex:1;min-width:0;padding:35px}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:30px;gap:15px}
+h1{font-size:25px;margin:0 0 7px}.sub{font-size:13px;color:#7b8798}.admin{font-size:12px;color:#64748b}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-bottom:22px}
+.stat-card{background:white;border:1px solid #e7ebf1;border-radius:12px;padding:20px}
+.stat-label{font-size:12px;color:#7b8798}.stat-value{font-size:27px;font-weight:700;margin-top:10px}
+.card{background:white;border:1px solid #e7ebf1;border-radius:13px;padding:23px;margin-bottom:22px}
+.card h2{font-size:16px;margin:0 0 20px}
+.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.field label{display:block;font-size:12px;font-weight:600;margin-bottom:8px;color:#475569}
+input,select,textarea{width:100%;padding:12px;border:1px solid #dce2eb;border-radius:8px;font:13px Inter;background:white;outline:none}
+input:focus,select:focus,textarea:focus{border-color:#356ae6}textarea{resize:vertical;min-height:80px}.full{grid-column:1/-1}
+button{border:0;border-radius:8px;padding:11px 17px;font:600 12px Inter;cursor:pointer}button:disabled{opacity:.6;cursor:not-allowed}
+.primary{background:#356ae6;color:white}.secondary{background:#edf2fa;color:#334155}.danger{background:#fff0f0;color:#c03939}
+.actions{display:flex;gap:8px;flex-wrap:wrap}.toolbar{display:flex;gap:12px;margin-bottom:17px;flex-wrap:wrap}.toolbar input{max-width:320px}
+.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:900px}
+th,td{text-align:left;padding:14px 12px;border-bottom:1px solid #edf0f4;font-size:12px}th{color:#8490a1;font-weight:600;background:#fafbfd}td{color:#334155}
+.status{padding:5px 9px;border-radius:20px;font-size:10px;background:#e9f7ef;color:#23834b;text-transform:capitalize}
+.status.draft{background:#fff5df;color:#9b6a10}.status.cancelled{background:#fff0f0;color:#c03939}.status.completed{background:#edf2fa;color:#475569}
+.empty{text-align:center;padding:35px;color:#8a95a5}#message{font-size:12px;margin-top:12px}
+@media(max-width:950px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:800px){.sidebar{width:190px}.main{padding:22px}}
+@media(max-width:600px){.layout{display:block}.sidebar{width:100%;padding:15px}.logo{margin:5px 10px 15px}.nav{display:flex;overflow:auto;gap:5px}.nav-label{display:none}.nav a{white-space:nowrap}.main{padding:18px}.form-grid{grid-template-columns:1fr}.full{grid-column:auto}.stats{grid-template-columns:1fr 1fr}.top{align-items:flex-start;flex-direction:column}}
+</style>
+</head>
+<body>
+<div class="layout">
+<aside class="sidebar">
+  <div class="logo">ZENOVA<span>.</span></div>
+  <div class="nav-label">ACADEMICS</div>
+  <nav class="nav">
+    <a href="../">Overview</a>
+    <a href="../courses/">Courses</a>
+    <a href="../subjects/">Subjects</a>
+    <a href="../chapters/">Chapters</a>
+    <a href="../videos/">Videos &amp; PDFs</a>
+    <a class="active" href="./">Live Classes</a>
+    <a href="../resourses/">Resources</a>
+  </nav>
+</aside>
+<main class="main">
+  <div class="top">
+    <div><h1>Live Classes</h1><div class="sub">Create, schedule and manage online classes for your students.</div></div>
+    <div class="admin" id="adminEmail">Verifying administrator...</div>
+  </div>
+
+  <section class="stats">
+    <div class="stat-card"><div class="stat-label">Total Classes</div><div class="stat-value" id="totalClasses">0</div></div>
+    <div class="stat-card"><div class="stat-label">Scheduled</div><div class="stat-value" id="scheduledClasses">0</div></div>
+    <div class="stat-card"><div class="stat-label">Live Now</div><div class="stat-value" id="liveClasses">0</div></div>
+    <div class="stat-card"><div class="stat-label">Completed</div><div class="stat-value" id="completedClasses">0</div></div>
+  </section>
+
+  <section class="card">
+    <h2 id="formTitle">Schedule New Live Class</h2>
+    <form id="liveClassForm">
+      <div class="form-grid">
+        <div class="field full"><label>Class Title *</label><input id="title" required placeholder="Example: Mathematics - Arithmetic Progressions"></div>
+        <div class="field"><label>Select Course *</label><select id="courseId" required><option value="">Loading courses...</option></select></div>
+        <div class="field"><label>Select Subject *</label><select id="subjectId" required disabled><option value="">Select course first</option></select></div>
+        <div class="field"><label>Select Chapter (optional)</label><select id="chapterId" disabled><option value="">Select subject first</option></select></div>
+        <div class="field"><label>Teacher Name *</label><input id="teacherName" required placeholder="Teacher name"></div>
+        <div class="field"><label>Class Date *</label><input id="classDate" type="date" required></div>
+        <div class="field"><label>Start Time *</label><input id="startTime" type="time" required></div>
+        <div class="field"><label>End Time *</label><input id="endTime" type="time" required></div>
+        <div class="field"><label>Platform *</label><select id="platform" required><option value="youtube">YouTube Live</option><option value="zoom">Zoom</option><option value="other">Other</option></select></div>
+        <div class="field"><label>Class Status</label><select id="status"><option value="scheduled">Scheduled</option><option value="draft">Draft</option><option value="live">Live</option><option value="completed">Completed</option><option value="cancelled">Cancelled</option></select></div>
+        <div class="field full"><label>Live Class URL *</label><input id="liveUrl" type="url" required placeholder="Paste YouTube Live or Zoom meeting URL"></div>
+        <div class="field full"><label>Thumbnail URL (optional)</label><input id="thumbnail" type="url" placeholder="Paste image URL"></div>
+        <div class="field full"><label>Description (optional)</label><textarea id="description" placeholder="Class details or instructions for students"></textarea></div>
+        <div class="field actions"><button class="primary" type="submit" id="saveButton">Save Live Class</button><button class="secondary" type="button" id="cancelButton" hidden>Cancel Edit</button></div>
+      </div>
+      <div id="message"></div>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2>All Live Classes</h2>
+    <div class="toolbar">
+      <input id="searchInput" placeholder="Search classes or teachers...">
+      <select id="filterStatus"><option value="">All Statuses</option><option value="draft">Draft</option><option value="scheduled">Scheduled</option><option value="live">Live</option><option value="completed">Completed</option><option value="cancelled">Cancelled</option></select>
+      <select id="filterCourse"><option value="">All Courses</option></select>
+    </div>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Class</th><th>Course</th><th>Subject</th><th>Teacher</th><th>Date</th><th>Time</th><th>Platform</th><th>Status</th><th>Actions</th></tr></thead>
+      <tbody id="classRows"><tr><td colspan="9" class="empty">Loading live classes...</td></tr></tbody>
+    </table></div>
+  </section>
+</main>
+</div>
+
+<script type="module">
+import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
+import { collection, doc, getDoc, getDocs, addDoc, updateDoc, deleteDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
+import { learningAuth, learningDb } from "../../../../../firebase/learning-config.js";
+
+const $ = id => document.getElementById(id);
+let currentUser = null;
+let courses = [], subjects = [], chapters = [], liveClasses = [];
+let editingId = null;
+
+function escapeHTML(value){return String(value ?? "").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"})[c]);}
+function showMessage(message,error=false){$("message").textContent=message;$("message").style.color=error?"#c03939":"#23834b";}
+function isContentAdmin(data){
+  if(!data || data.active===false) return false;
+  const roles=["admin","superadmin","owner","administrator","contentadmin"];
+  return roles.includes(data.role) || data.permissions?.content===true || data.permissions?.manageContent===true;
+}
+
+onAuthStateChanged(learningAuth,async user=>{
+  if(!user){location.href="../../../login/";return;}
+  try{
+    const adminSnap=await getDoc(doc(learningDb,"admins",user.uid));
+    if(!adminSnap.exists() || !isContentAdmin(adminSnap.data())){
+      alert("You do not have permission to manage live classes.");
+      location.href="../../../login/";
+      return;
+    }
+    currentUser=user;
+    $("adminEmail").textContent=user.email || "Administrator";
+    await loadAcademicOptions();
+    await loadLiveClasses();
+  }catch(error){console.error(error);showMessage("Unable to verify admin access or load data. Check Firebase permissions.",true);}
+});
+
+async function loadAcademicOptions(){
+  const [courseSnap,subjectSnap,chapterSnap]=await Promise.all([
+    getDocs(collection(learningDb,"learningCourses")),
+    getDocs(collection(learningDb,"learningSubjects")),
+    getDocs(collection(learningDb,"learningChapters"))
+  ]);
+  courses=courseSnap.docs.map(d=>({id:d.id,...d.data()}));
+  subjects=subjectSnap.docs.map(d=>({id:d.id,...d.data()}));
+  chapters=chapterSnap.docs.map(d=>({id:d.id,...d.data()}));
+  const options=courses.map(c=>`<option value="${escapeHTML(c.id)}">${escapeHTML(c.title || "Untitled Course")}</option>`).join("");
+  $("courseId").innerHTML='<option value="">Select course</option>'+options;
+  $("filterCourse").innerHTML='<option value="">All Courses</option>'+options;
+}
+function updateSubjectOptions(selectedId=""){
+  const courseId=$("courseId").value;
+  const matching=subjects.filter(s=>s.courseId===courseId);
+  $("subjectId").disabled=!courseId;
+  $("subjectId").innerHTML='<option value="">Select subject</option>'+matching.map(s=>`<option value="${escapeHTML(s.id)}">${escapeHTML(s.name || "Untitled Subject")}</option>`).join("");
+  if(selectedId) $("subjectId").value=selectedId;
+  updateChapterOptions();
+}
+function updateChapterOptions(selectedId=""){
+  const subjectId=$("subjectId").value;
+  const matching=chapters.filter(c=>c.subjectId===subjectId);
+  $("chapterId").disabled=!subjectId;
+  $("chapterId").innerHTML='<option value="">No chapter selected</option>'+matching.map(c=>`<option value="${escapeHTML(c.id)}">${escapeHTML(c.name || "Untitled Chapter")}</option>`).join("");
+  if(selectedId) $("chapterId").value=selectedId;
+}
+$("courseId").addEventListener("change",()=>updateSubjectOptions());
+$("subjectId").addEventListener("change",()=>updateChapterOptions());
+
+async function loadLiveClasses(){
+  const snap=await getDocs(collection(learningDb,"learningLiveClasses"));
+  liveClasses=snap.docs.map(d=>({id:d.id,...d.data()}));
+  renderClasses();
+}
+function renderClasses(){
+  const q=$("searchInput").value.trim().toLowerCase();
+  const statusFilter=$("filterStatus").value;
+  const courseFilter=$("filterCourse").value;
+  const filtered=liveClasses.filter(c=>{
+    const course=courses.find(x=>x.id===c.courseId);
+    return (!q || (c.title||"").toLowerCase().includes(q) || (c.teacherName||"").toLowerCase().includes(q)) &&
+      (!statusFilter || c.status===statusFilter) && (!courseFilter || c.courseId===courseFilter);
+  }).sort((a,b)=>`${a.classDate||""} ${a.startTime||""}`.localeCompare(`${b.classDate||""} ${b.startTime||""}`));
+  $("totalClasses").textContent=liveClasses.length;
+  $("scheduledClasses").textContent=liveClasses.filter(c=>c.status==="scheduled").length;
+  $("liveClasses").textContent=liveClasses.filter(c=>c.status==="live").length;
+  $("completedClasses").textContent=liveClasses.filter(c=>c.status==="completed").length;
+  if(!filtered.length){$("classRows").innerHTML='<tr><td colspan="9" class="empty">No live classes found.</td></tr>';return;}
+  $("classRows").innerHTML=filtered.map(c=>{
+    const course=courses.find(x=>x.id===c.courseId), subject=subjects.find(x=>x.id===c.subjectId);
+    const status=c.status||"draft";
+    return `<tr>
+      <td><strong>${escapeHTML(c.title||"Untitled class")}</strong></td>
+      <td>${escapeHTML(course?.title||"Unavailable")}</td>
+      <td>${escapeHTML(subject?.name||"Unavailable")}</td>
+      <td>${escapeHTML(c.teacherName||"—")}</td>
+      <td>${escapeHTML(c.classDate||"—")}</td>
+      <td>${escapeHTML(c.startTime||"—")} – ${escapeHTML(c.endTime||"—")}</td>
+      <td>${escapeHTML((c.platform||"").toUpperCase())}</td>
+      <td><span class="status ${escapeHTML(status)}">${escapeHTML(status)}</span></td>
+      <td><div class="actions"><button class="secondary" data-edit="${escapeHTML(c.id)}">Edit</button><button class="danger" data-delete="${escapeHTML(c.id)}">Delete</button></div></td>
+    </tr>`;
+  }).join("");
+}
+
+$("liveClassForm").addEventListener("submit",async event=>{
+  event.preventDefault();
+  const courseId=$("courseId").value, subjectId=$("subjectId").value, chapterId=$("chapterId").value;
+  const title=$("title").value.trim(), classDate=$("classDate").value, startTime=$("startTime").value, endTime=$("endTime").value;
+  if(!courseId||!subjectId||!title||!classDate||!startTime||!endTime||!$("teacherName").value.trim()||!$("liveUrl").value.trim()){
+    showMessage("Please complete all required fields.",true);return;
+  }
+  if(endTime<=startTime){showMessage("End time must be later than start time.",true);return;}
+  const subject=subjects.find(s=>s.id===subjectId);
+  const chapter=chapterId?chapters.find(c=>c.id===chapterId):null;
+  if(!subject||subject.courseId!==courseId||(chapter&&chapter.subjectId!==subjectId)){
+    showMessage("Selected course, subject and chapter do not match.",true);return;
+  }
+  const data={
+    title,courseId,courseName:courses.find(c=>c.id===courseId)?.title||"",subjectId,subjectName:subject.name||"",
+    chapterId:chapterId||null,chapterName:chapter?.name||"",teacherName:$("teacherName").value.trim(),
+    classDate,startTime,endTime,platform:$("platform").value,liveUrl:$("liveUrl").value.trim(),
+    thumbnail:$("thumbnail").value.trim(),description:$("description").value.trim(),status:$("status").value,
+    updatedAt:serverTimestamp(),updatedBy:currentUser.uid
+  };
+  $("saveButton").disabled=true;
+  try{
+    if(editingId){await updateDoc(doc(learningDb,"learningLiveClasses",editingId),data);showMessage("Live class updated successfully.");}
+    else{data.createdAt=serverTimestamp();data.createdBy=currentUser.uid;await addDoc(collection(learningDb,"learningLiveClasses"),data);showMessage("Live class scheduled successfully.");}
+    resetForm();await loadLiveClasses();
+  }catch(error){console.error(error);showMessage("Could not save live class. Check Firestore rules and collection permissions.",true);}
+  finally{$("saveButton").disabled=false;}
+});
+
+$("classRows").addEventListener("click",async event=>{
+  const editId=event.target.dataset.edit, deleteId=event.target.dataset.delete;
+  if(editId){
+    const c=liveClasses.find(x=>x.id===editId);if(!c)return;
+    editingId=editId;
+    $("title").value=c.title||"";$("courseId").value=c.courseId||"";updateSubjectOptions(c.subjectId||"");updateChapterOptions(c.chapterId||"");
+    $("teacherName").value=c.teacherName||"";$("classDate").value=c.classDate||"";$("startTime").value=c.startTime||"";$("endTime").value=c.endTime||"";
+    $("platform").value=c.platform||"youtube";$("status").value=c.status||"draft";$("liveUrl").value=c.liveUrl||"";
+    $("thumbnail").value=c.thumbnail||"";$("description").value=c.description||"";
+    $("formTitle").textContent="Edit Live Class";$("saveButton").textContent="Update Live Class";$("cancelButton").hidden=false;
+    window.scrollTo({top:0,behavior:"smooth"});
+  }
+  if(deleteId){
+    const c=liveClasses.find(x=>x.id===deleteId);if(!c||!confirm(`Delete "${c.title}"? This cannot be undone.`))return;
+    try{await deleteDoc(doc(learningDb,"learningLiveClasses",deleteId));await loadLiveClasses();showMessage("Live class deleted.");}
+    catch(error){console.error(error);showMessage("Could not delete live class. Check Firestore rules.",true);}
+  }
+});
+function resetForm(){
+  editingId=null;$("liveClassForm").reset();$("subjectId").disabled=true;$("chapterId").disabled=true;
+  $("subjectId").innerHTML='<option value="">Select course first</option>';
+  $("chapterId").innerHTML='<option value="">Select subject first</option>';
+  $("formTitle").textContent="Schedule New Live Class";$("saveButton").textContent="Save Live Class";$("cancelButton").hidden=true;
+}
+$("cancelButton").addEventListener("click",resetForm);
+$("searchInput").addEventListener("input",renderClasses);
+$("filterStatus").addEventListener("change",renderClasses);
+$("filterCourse").addEventListener("change",renderClasses);
+</script>
+</body>
+</html>
