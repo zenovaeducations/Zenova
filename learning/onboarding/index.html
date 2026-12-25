@@ -1,24 +1,454 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#f5f5f7"><title>Complete your profile · Zenova</title>
-<style>
-:root{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",sans-serif;color:#171719;background:#f5f5f7;font-synthesis:none}*{box-sizing:border-box}body{margin:0;min-height:100svh;background:linear-gradient(180deg,#f5f5f7,#fff 45%)}button,input,select{font:inherit}.wrap{width:min(100% - 36px,760px);margin:0 auto;padding:28px 0 56px}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:38px}.brand{display:flex;align-items:center;gap:10px;font-weight:750;letter-spacing:.12em;font-size:12px}.brandmark{width:34px;height:34px;border-radius:11px;background:#111;color:white;display:grid;place-items:center;font-size:15px}.step{font-size:12px;color:#8b8b90}.progress{height:3px;background:#e7e7eb;border-radius:99px;overflow:hidden;margin-bottom:42px}.bar{height:100%;width:0;background:#111;transition:width .25s}.intro{margin-bottom:28px}.eyebrow{font-size:10px;letter-spacing:.16em;color:#85858b;font-weight:750}.intro h1{font-size:clamp(32px,7vw,46px);letter-spacing:-.055em;line-height:1.04;margin:10px 0}.intro p{font-size:14px;color:#777;line-height:1.6;margin:0;max-width:540px}.panel{background:#fff;border:1px solid #ececf0;border-radius:24px;padding:26px;box-shadow:0 12px 40px #15151a08}.grid{display:grid;grid-template-columns:1fr 1fr;gap:19px 16px}.field{min-width:0}.field.full{grid-column:1/-1}label{display:block;font-size:12px;font-weight:650;margin:0 0 8px;color:#44444a}.control{width:100%;height:49px;border:1px solid #e4e4e9;border-radius:12px;padding:0 13px;background:#fff;color:#19191d;outline:none;font-size:14px;transition:border .15s,box-shadow .15s}.control:focus{border-color:#85858d;box-shadow:0 0 0 3px #1111110b}.control:disabled{background:#f6f6f7;color:#aaa}.hint{font-size:11px;color:#999;margin-top:6px;line-height:1.5}.choice{display:flex;gap:9px}.choice button{flex:1;min-height:46px;border:1px solid #e5e5e9;background:#fff;border-radius:12px;color:#666;font-size:13px;cursor:pointer}.choice button.selected{border-color:#171719;background:#171719;color:white}.subjects{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.subject{border:1px solid #e5e5e9;background:white;border-radius:11px;padding:12px 8px;font-size:12px;color:#555;cursor:pointer}.subject.selected{background:#171719;color:white;border-color:#171719}.photo-box{border:1px dashed #d8d8de;border-radius:17px;padding:17px;display:grid;grid-template-columns:110px 1fr;gap:16px;align-items:center}.avatar{width:110px;height:110px;border-radius:50%;background:#f1f1f4;overflow:hidden;display:grid;place-items:center;color:#999}.avatar img,.avatar video{width:100%;height:100%;object-fit:cover}.photo-actions{display:flex;gap:8px;flex-wrap:wrap}.smallbtn{border:1px solid #e4e4e8;background:#fff;border-radius:10px;padding:10px 13px;font-size:12px;cursor:pointer}.smallbtn.dark{background:#171719;color:#fff;border-color:#171719}.notice{font-size:11px;line-height:1.55;color:#8a8a90;margin-top:10px}.actions{display:flex;justify-content:space-between;gap:12px;margin-top:24px}.action{height:49px;padding:0 20px;border-radius:13px;border:1px solid #e5e5e9;background:#fff;color:#333;font-size:13px;font-weight:650;cursor:pointer}.action.primary{margin-left:auto;background:#111;color:white;border-color:#111;min-width:150px}.action:disabled{opacity:.5;cursor:wait}.error{display:none;margin-top:17px;padding:12px 14px;border-radius:11px;background:#fff2f1;color:#b42318;font-size:12px;line-height:1.5}.error.show{display:block}.screen{display:none}.screen.active{display:block;animation:enter .25s ease}@keyframes enter{from{opacity:.3;transform:translateY(5px)}to{opacity:1;transform:none}}.camera{width:100%;max-height:360px;background:#111;border-radius:16px;object-fit:cover;display:none}.camera.show{display:block}.loading{color:#888;font-size:12px;margin-top:12px}@media(max-width:600px){.wrap{width:min(100% - 28px,760px);padding-top:20px}.panel{padding:19px;border-radius:19px}.grid{grid-template-columns:1fr;gap:16px}.field.full{grid-column:auto}.subjects{grid-template-columns:repeat(2,1fr)}.photo-box{grid-template-columns:84px 1fr}.avatar{width:84px;height:84px}.intro{margin-bottom:22px}.progress{margin-bottom:32px}}
-</style></head><body><main class="wrap"><header class="top"><div class="brand"><span class="brandmark">Z</span> ZENOVA LEARNING</div><span class="step" id="stepText">01 / 03</span></header><div class="progress"><div class="bar" id="progressBar"></div></div><div class="intro"><div class="eyebrow">YOUR STUDENT PROFILE</div><h1>Let’s get to<br>know you.</h1><p>A few details help us personalise your learning experience. Your information is saved securely to your Zenova Learning profile.</p></div>
-<section class="screen active" id="step1"><div class="panel"><div class="grid">
-<div class="field"><label for="studentName">Student name *</label><input class="control" id="studentName" autocomplete="name" maxlength="100" placeholder="Your full name" required></div>
-<div class="field"><label for="dob">Date of birth *</label><input class="control" id="dob" type="date" required></div>
-<div class="field"><label for="phone">Phone number *</label><input class="control" id="phone" type="tel" inputmode="numeric" maxlength="10" placeholder="10-digit number" required></div>
-<div class="field"><label for="alternatePhone">Alternate phone number</label><input class="control" id="alternatePhone" type="tel" inputmode="numeric" maxlength="10" placeholder="Optional 10-digit number"></div>
-<div class="field"><label for="fatherName">Father’s name *</label><input class="control" id="fatherName" maxlength="100" placeholder="Father’s full name"></div>
-<div class="field"><label for="motherName">Mother’s name *</label><input class="control" id="motherName" maxlength="100" placeholder="Mother’s full name"></div>
-<div class="field full"><label for="district">District *</label><select class="control" id="district"><option value="">Loading districts…</option></select><div class="hint">Select your district from Zenova’s existing CRM district list.</div></div>
-</div><div class="error" id="error1"></div><div class="actions"><button class="action primary" id="next1">Continue →</button></div></div></section>
-<section class="screen" id="step2"><div class="panel"><div class="grid">
-<div class="field"><label for="midtermMarks">Mid-term marks (out of 625) *</label><input class="control" id="midtermMarks" type="number" min="0" max="625" step="1" placeholder="Example: 487"></div>
-<div class="field"><label for="targetMarks">Target marks in final exam *</label><input class="control" id="targetMarks" type="number" min="0" max="625" step="1" placeholder="Example: 590"></div>
-<div class="field full"><label>Which subject do you find toughest? *</label><div class="subjects" id="subjects">
-<button type="button" class="subject" data-value="Kannada">Kannada</button><button type="button" class="subject" data-value="English">English</button><button type="button" class="subject" data-value="Mathematics">Mathematics</button><button type="button" class="subject" data-value="Hindi">Hindi</button><button type="button" class="subject" data-value="Science">Science</button><button type="button" class="subject" data-value="Social Science">Social Science</button></div></div>
-<div class="field full"><label>Are you attending any tuition classes? *</label><div class="choice" data-choice="tuition"><button type="button" data-value="yes">Yes</button><button type="button" data-value="no">No</button></div></div>
-<div class="field full"><label>Are you taking any other online classes? *</label><div class="choice" data-choice="otherOnlineClasses"><button type="button" data-value="yes">Yes</button><button type="button" data-value="no">No</button></div></div>
-</div><div class="error" id="error2"></div><div class="actions"><button class="action" id="back2">Back</button><button class="action primary" id="next2">Continue →</button></div></div></section>
-<section class="screen" id="step3"><div class="panel"><div class="field full"><label>Profile photo · Take a live selfie *</label><div class="photo-box"><div class="avatar" id="avatar"><span>Photo</span></div><div><strong style="font-size:13px">Use your face clearly</strong><p class="hint">The camera opens directly. Gallery uploads are not allowed. Keep your face centred and well lit.</p><div class="photo-actions"><button class="smallbtn dark" id="startCamera" type="button">Open camera</button><button class="smallbtn" id="capturePhoto" type="button" disabled>Capture selfie</button><button class="smallbtn" id="retakePhoto" type="button" hidden>Retake</button></div></div></div><video id="camera" class="camera" autoplay playsinline muted></video><canvas id="canvas" hidden></canvas><p class="notice">Your selfie is stored in Zenova’s private Firebase Storage area for profile review. It is not automatically face-verified or checked for liveness; an authorised team member may review it. Please use a current photo of the student.</p></div><div class="field full" style="margin-top:20px"><label style="display:flex;gap:9px;align-items:flex-start;font-weight:500"><input type="checkbox" id="photoConsent" style="margin-top:2px"> I confirm this is the student’s own photo and consent to its use for the student profile and verification.</label></div><div class="error" id="error3"></div><div class="actions"><button class="action" id="back3">Back</button><button class="action primary" id="finish">Complete profile →</button></div><div class="loading" id="saveStatus" aria-live="polite"></div></div></section>
-</main><script type="module" src="./onboarding.js"></script></body></html>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Registration | Zenova</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: #f6f7f9;
+      color: #171717;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      padding: 25px 15px;
+    }
+
+    .container {
+      max-width: 620px;
+      margin: 0 auto;
+    }
+
+    .header {
+      margin-bottom: 25px;
+    }
+
+    .logo {
+      font-size: 27px;
+      font-weight: 800;
+      letter-spacing: -1px;
+      margin-bottom: 22px;
+    }
+
+    .heading {
+      font-size: 25px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .subheading {
+      color: #777;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .progress-track {
+      height: 5px;
+      background: #e8e8e8;
+      border-radius: 10px;
+      margin: 22px 0 10px;
+      overflow: hidden;
+    }
+
+    #progressBar {
+      width: 33.33%;
+      height: 100%;
+      background: #171717;
+      transition: width 0.3s;
+    }
+
+    #stepText {
+      font-size: 12px;
+      color: #777;
+    }
+
+    .card {
+      background: white;
+      border: 1px solid #ededed;
+      border-radius: 16px;
+      padding: 25px;
+      margin-top: 20px;
+    }
+
+    .step-title {
+      font-size: 19px;
+      margin-bottom: 7px;
+    }
+
+    .step-description {
+      color: #777;
+      font-size: 13px;
+      margin-bottom: 22px;
+    }
+
+    .field {
+      margin-bottom: 17px;
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 13px;
+      border: 1px solid #dedede;
+      border-radius: 9px;
+      font-size: 14px;
+      background: white;
+      outline: none;
+    }
+
+    input:focus, select:focus {
+      border-color: #555;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 13px;
+    }
+
+    .button-row {
+      display: flex;
+      gap: 10px;
+      margin-top: 25px;
+    }
+
+    .btn {
+      border: 0;
+      border-radius: 9px;
+      padding: 14px 18px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .primary {
+      background: #171717;
+      color: white;
+      flex: 1;
+    }
+
+    .secondary {
+      background: #eeeeee;
+      color: #171717;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .error {
+      color: #c0392b;
+      font-size: 12px;
+      margin-top: 12px;
+    }
+
+    .subject-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .subject-option {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 12px;
+      border: 1px solid #e5e5e5;
+      border-radius: 9px;
+      font-size: 13px;
+    }
+
+    .subject-option input {
+      width: auto;
+    }
+
+    .camera-area {
+      background: #f5f5f5;
+      border-radius: 12px;
+      padding: 15px;
+      text-align: center;
+    }
+
+    #camera, #canvas {
+      width: 100%;
+      max-height: 300px;
+      object-fit: cover;
+      border-radius: 9px;
+      margin-bottom: 12px;
+    }
+
+    #avatar {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      object-fit: cover;
+      background: #e5e5e5;
+      margin: 10px auto;
+      display: block;
+    }
+
+    .camera-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .consent {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      font-size: 12px;
+      color: #666;
+      margin-top: 15px;
+      line-height: 1.5;
+    }
+
+    .consent input {
+      width: auto;
+      margin-top: 2px;
+    }
+
+    #saveStatus {
+      font-size: 13px;
+      margin-top: 15px;
+      color: #555;
+    }
+
+    @media (max-width: 480px) {
+      .card {
+        padding: 19px;
+      }
+
+      .grid {
+        grid-template-columns: 1fr;
+        gap: 0;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <main class="container">
+
+    <header class="header">
+      <div class="logo">ZENOVA</div>
+
+      <h1 class="heading">Student Registration</h1>
+
+      <p class="subheading">
+        Let's set up your student profile. Complete these steps to enter your learning dashboard.
+      </p>
+
+      <div class="progress-track">
+        <div id="progressBar"></div>
+      </div>
+
+      <p id="stepText">Step 1 of 3</p>
+    </header>
+
+    <!-- STEP 1: PERSONAL DETAILS -->
+    <section class="card" id="step1">
+
+      <h2 class="step-title">Personal information</h2>
+      <p class="step-description">Enter your basic student details.</p>
+
+      <div class="field">
+        <label for="studentName">Student full name</label>
+        <input id="studentName" type="text" placeholder="Enter your full name">
+      </div>
+
+      <div class="grid">
+        <div class="field">
+          <label for="dob">Date of birth</label>
+          <input id="dob" type="date">
+        </div>
+
+        <div class="field">
+          <label for="phone">Phone number</label>
+          <input id="phone" type="tel" inputmode="numeric" placeholder="10-digit number">
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="alternatePhone">Alternate phone number</label>
+        <input id="alternatePhone" type="tel" inputmode="numeric" placeholder="Optional">
+      </div>
+
+      <div class="grid">
+        <div class="field">
+          <label for="fatherName">Father's name</label>
+          <input id="fatherName" type="text" placeholder="Father's name">
+        </div>
+
+        <div class="field">
+          <label for="motherName">Mother's name</label>
+          <input id="motherName" type="text" placeholder="Mother's name">
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="district">District</label>
+        <select id="district">
+          <option value="">Loading districts...</option>
+        </select>
+      </div>
+
+      <p id="error1" class="error"></p>
+
+      <div class="button-row">
+        <button class="btn primary" id="next1" type="button">
+          Continue
+        </button>
+      </div>
+
+    </section>
+
+    <!-- STEP 2: ACADEMIC DETAILS -->
+    <section class="card hidden" id="step2">
+
+      <h2 class="step-title">Academic information</h2>
+      <p class="step-description">Tell us about your current academic performance.</p>
+
+      <div class="field">
+        <label for="midtermMarks">Midterm examination marks</label>
+        <input
+          id="midtermMarks"
+          type="number"
+          min="0"
+          max="625"
+          placeholder="Enter total marks out of 625"
+        >
+      </div>
+
+      <div class="field">
+        <label for="targetMarks">Your target SSLC marks</label>
+        <input
+          id="targetMarks"
+          type="number"
+          min="0"
+          max="625"
+          placeholder="Example: 580"
+        >
+      </div>
+
+      <div class="field">
+        <label>Which subjects do you find difficult?</label>
+
+        <div class="subject-list" id="subjects">
+
+          <label class="subject-option">
+            <input type="checkbox" value="Kannada"> Kannada
+          </label>
+
+          <label class="subject-option">
+            <input type="checkbox" value="English"> English
+          </label>
+
+          <label class="subject-option">
+            <input type="checkbox" value="Hindi"> Hindi
+          </label>
+
+          <label class="subject-option">
+            <input type="checkbox" value="Mathematics"> Mathematics
+          </label>
+
+          <label class="subject-option">
+            <input type="checkbox" value="Science"> Science
+          </label>
+
+          <label class="subject-option">
+            <input type="checkbox" value="Social Science"> Social Science
+          </label>
+
+        </div>
+      </div>
+
+      <p id="error2" class="error"></p>
+
+      <div class="button-row">
+        <button class="btn secondary" id="back2" type="button">
+          Back
+        </button>
+
+        <button class="btn primary" id="next2" type="button">
+          Continue
+        </button>
+      </div>
+
+    </section>
+
+    <!-- STEP 3: PROFILE PHOTO -->
+    <section class="card hidden" id="step3">
+
+      <h2 class="step-title">Student photograph</h2>
+      <p class="step-description">
+        Capture a clear photograph for your student profile.
+      </p>
+
+      <div class="camera-area">
+
+        <img id="avatar" alt="Student profile preview">
+
+        <video id="camera" autoplay playsinline class="hidden"></video>
+
+        <canvas id="canvas" class="hidden"></canvas>
+
+        <div class="camera-buttons">
+          <button class="btn secondary" id="startCamera" type="button">
+            Open camera
+          </button>
+
+          <button class="btn primary" id="capturePhoto" type="button">
+            Capture photo
+          </button>
+
+          <button class="btn secondary hidden" id="retakePhoto" type="button">
+            Retake
+          </button>
+        </div>
+
+      </div>
+
+      <label class="consent">
+        <input type="checkbox" id="photoConsent">
+        <span>
+          I consent to Zenova using this photograph for my student profile and educational platform identification.
+        </span>
+      </label>
+
+      <p id="error3" class="error"></p>
+
+      <div class="button-row">
+        <button class="btn secondary" id="back3" type="button">
+          Back
+        </button>
+
+        <button class="btn primary" id="finish" type="button">
+          Complete registration
+        </button>
+      </div>
+
+      <p id="saveStatus"></p>
+
+    </section>
+
+  </main>
+
+  <script type="module" src="./onboarding.js"></script>
+
+</body>
+</html>
