@@ -1,0 +1,413 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chapter Management | Zenova Admin</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f7fa;color:#17243a;font-family:Inter,sans-serif}
+.layout{display:flex;min-height:100vh}
+.sidebar{width:245px;background:#14243a;color:white;padding:28px 18px;flex-shrink:0}
+.logo{font-size:21px;font-weight:700;margin:0 12px 38px}
+.logo span{color:#75a0ff}
+.nav-label{font-size:10px;color:#91a0b5;letter-spacing:1.4px;margin:25px 12px 12px}
+.nav a{display:block;text-decoration:none;color:#c5cedb;padding:12px;margin:4px 0;border-radius:8px;font-size:13px}
+.nav a:hover,.nav a.active{background:#263c5a;color:white}
+.main{flex:1;min-width:0;padding:35px}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:30px;gap:15px}
+h1{font-size:25px;margin:0 0 7px}
+.sub{font-size:13px;color:#7b8798}
+.admin{font-size:12px;color:#64748b}
+.card{background:white;border:1px solid #e7ebf1;border-radius:13px;padding:23px;margin-bottom:22px}
+.card h2{font-size:16px;margin:0 0 20px}
+.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.field label{display:block;font-size:12px;font-weight:600;margin-bottom:8px;color:#475569}
+input,select,textarea{width:100%;padding:12px;border:1px solid #dce2eb;border-radius:8px;font:13px Inter;background:white;outline:none}
+input:focus,select:focus,textarea:focus{border-color:#356ae6}
+textarea{resize:vertical;min-height:75px}
+.full{grid-column:1/-1}
+button{border:0;border-radius:8px;padding:11px 17px;font:600 12px Inter;cursor:pointer}
+.primary{background:#356ae6;color:white}
+.secondary{background:#edf2fa;color:#334155}
+.danger{background:#fff0f0;color:#c03939}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+.toolbar{display:flex;gap:12px;margin-bottom:17px;flex-wrap:wrap}
+.toolbar input{max-width:300px}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:700px}
+th,td{text-align:left;padding:14px 12px;border-bottom:1px solid #edf0f4;font-size:12px}
+th{color:#8490a1;font-weight:600;background:#fafbfd}
+td{color:#334155}
+.status{padding:5px 9px;border-radius:20px;font-size:10px;background:#e9f7ef;color:#23834b}
+.status.draft{background:#fff5df;color:#9b6a10}
+.empty{text-align:center;padding:35px;color:#8a95a5}
+#message{font-size:12px;margin-top:12px;color:#356ae6}
+@media(max-width:800px){.sidebar{width:190px}.main{padding:22px}}
+@media(max-width:600px){
+.layout{display:block}.sidebar{width:100%;padding:15px}
+.logo{margin:5px 10px 15px}.nav{display:flex;overflow:auto;gap:5px}
+.nav-label{display:none}.nav a{white-space:nowrap}
+.main{padding:18px}.form-grid{grid-template-columns:1fr}
+.full{grid-column:auto}.top{align-items:flex-start;flex-direction:column}
+}
+</style>
+</head>
+<body>
+<div class="layout">
+<aside class="sidebar">
+  <div class="logo">ZENOVA<span>.</span></div>
+  <div class="nav-label">ACADEMICS</div>
+  <nav class="nav">
+    <a href="../">Overview</a>
+    <a href="../courses/">Courses</a>
+    <a href="../subjects/">Subjects</a>
+    <a class="active" href="./">Chapters</a>
+    <a href="../videos/">Videos & PDFs</a>
+    <a href="../live-classes/">Live Classes</a>
+    <a href="../resources/">Resources</a>
+  </nav>
+</aside>
+
+<main class="main">
+  <div class="top">
+    <div>
+      <h1>Chapter Management</h1>
+      <div class="sub">Organise chapters under each course and subject.</div>
+    </div>
+    <div class="admin" id="adminEmail">Checking admin...</div>
+  </div>
+
+  <section class="card">
+    <h2 id="formTitle">Add New Chapter</h2>
+    <form id="chapterForm">
+      <div class="form-grid">
+        <div class="field">
+          <label>Select Course *</label>
+          <select id="courseId" required>
+            <option value="">Loading courses...</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Select Subject *</label>
+          <select id="subjectId" required disabled>
+            <option value="">Select course first</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Chapter Name *</label>
+          <input id="chapterName" required placeholder="Example: Real Numbers">
+        </div>
+        <div class="field">
+          <label>Chapter Number / Order</label>
+          <input id="chapterOrder" type="number" min="1" value="1">
+        </div>
+        <div class="field full">
+          <label>Description</label>
+          <textarea id="description" placeholder="Optional chapter description"></textarea>
+        </div>
+        <div class="field">
+          <label>Status</label>
+          <select id="status">
+            <option value="published">Published</option>
+            <option value="draft">Draft</option>
+          </select>
+        </div>
+        <div class="field actions" style="align-items:end">
+          <button class="primary" type="submit" id="saveButton">Save Chapter</button>
+          <button class="secondary" type="button" id="cancelButton" hidden>Cancel Edit</button>
+        </div>
+      </div>
+      <div id="message"></div>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2>All Chapters</h2>
+    <div class="toolbar">
+      <input id="searchInput" placeholder="Search chapters...">
+      <select id="filterCourse">
+        <option value="">All Courses</option>
+      </select>
+      <select id="filterSubject">
+        <option value="">All Subjects</option>
+      </select>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Chapter</th>
+            <th>Course</th>
+            <th>Subject</th>
+            <th>Order</th>
+            <th>Status</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="chapterRows">
+          <tr><td colspan="6" class="empty">Loading chapters...</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</main>
+</div>
+
+<script type="module">
+import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
+import {
+  collection, doc, getDoc, getDocs, addDoc,
+  updateDoc, deleteDoc, serverTimestamp
+} from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
+
+import { learningAuth, learningDb } from "../../../../../firebase/learning-config.js";
+
+const $ = id => document.getElementById(id);
+
+let currentUser = null;
+let courses = [];
+let subjects = [];
+let chapters = [];
+let editingId = null;
+
+function escapeHTML(value) {
+  return String(value).replace(/[&<>"']/g, c => ({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"
+  })[c]);
+}
+
+function showMessage(message, error = false) {
+  $("message").textContent = message;
+  $("message").style.color = error ? "#c03939" : "#356ae6";
+}
+
+function isContentAdmin(data) {
+  if (!data || data.active === false) return false;
+  const roles = ["admin","superadmin","owner","administrator","contentadmin"];
+  return roles.includes(data.role) ||
+    data.permissions?.content === true ||
+    data.permissions?.manageContent === true;
+}
+
+onAuthStateChanged(learningAuth, async user => {
+  if (!user) {
+    location.href = "../../../../login/";
+    return;
+  }
+
+  try {
+    const adminSnap = await getDoc(doc(learningDb,"admins",user.uid));
+
+    if (!adminSnap.exists() || !isContentAdmin(adminSnap.data())) {
+      alert("You do not have permission to access Academics.");
+      location.href = "../../../../login/";
+      return;
+    }
+
+    currentUser = user;
+    $("adminEmail").textContent = user.email || "Administrator";
+
+    await loadCourses();
+    await loadSubjects();
+    await loadChapters();
+
+  } catch(error) {
+    console.error(error);
+    alert("Unable to verify admin access. Check Firebase permissions.");
+  }
+});
+
+async function loadCourses() {
+  const snap = await getDocs(collection(learningDb,"learningCourses"));
+  courses = snap.docs.map(d => ({id:d.id,...d.data()}));
+
+  const options = courses.map(c =>
+    `<option value="${c.id}">${escapeHTML(c.title || "Untitled Course")}</option>`
+  ).join("");
+
+  $("courseId").innerHTML = '<option value="">Select course</option>' + options;
+  $("filterCourse").innerHTML = '<option value="">All Courses</option>' + options;
+}
+
+async function loadSubjects() {
+  const snap = await getDocs(collection(learningDb,"learningSubjects"));
+  subjects = snap.docs.map(d => ({id:d.id,...d.data()}));
+
+  $("filterSubject").innerHTML =
+    '<option value="">All Subjects</option>' +
+    subjects.map(s =>
+      `<option value="${s.id}">${escapeHTML(s.name || "")}</option>`
+    ).join("");
+}
+
+function updateSubjectOptions(selectedId = "") {
+  const courseId = $("courseId").value;
+  const matching = subjects.filter(s => s.courseId === courseId);
+
+  $("subjectId").disabled = !courseId;
+  $("subjectId").innerHTML =
+    '<option value="">Select subject</option>' +
+    matching.map(s =>
+      `<option value="${s.id}">${escapeHTML(s.name || "")}</option>`
+    ).join("");
+
+  if (selectedId) $("subjectId").value = selectedId;
+}
+
+$("courseId").addEventListener("change", () => updateSubjectOptions());
+
+async function loadChapters() {
+  const snap = await getDocs(collection(learningDb,"learningChapters"));
+  chapters = snap.docs.map(d => ({id:d.id,...d.data()}));
+  renderChapters();
+}
+
+function renderChapters() {
+  const search = $("searchInput").value.toLowerCase();
+  const courseFilter = $("filterCourse").value;
+  const subjectFilter = $("filterSubject").value;
+
+  const filtered = chapters.filter(ch => {
+    return (ch.name || "").toLowerCase().includes(search) &&
+      (!courseFilter || ch.courseId === courseFilter) &&
+      (!subjectFilter || ch.subjectId === subjectFilter);
+  }).sort((a,b) => Number(a.order || 0) - Number(b.order || 0));
+
+  if (!filtered.length) {
+    $("chapterRows").innerHTML =
+      '<tr><td colspan="6" class="empty">No chapters found.</td></tr>';
+    return;
+  }
+
+  $("chapterRows").innerHTML = filtered.map(ch => {
+    const course = courses.find(c => c.id === ch.courseId);
+    const subject = subjects.find(s => s.id === ch.subjectId);
+    const status = ch.status || "draft";
+
+    return `
+      <tr>
+        <td><strong>${escapeHTML(ch.name || "")}</strong></td>
+        <td>${escapeHTML(course?.title || "Course unavailable")}</td>
+        <td>${escapeHTML(subject?.name || "Subject unavailable")}</td>
+        <td>${Number(ch.order || 1)}</td>
+        <td><span class="status ${status === "draft" ? "draft" : ""}">${escapeHTML(status)}</span></td>
+        <td>
+          <div class="actions">
+            <button class="secondary" data-edit="${ch.id}">Edit</button>
+            <button class="danger" data-delete="${ch.id}">Delete</button>
+          </div>
+        </td>
+      </tr>`;
+  }).join("");
+}
+
+$("chapterForm").addEventListener("submit", async event => {
+  event.preventDefault();
+
+  const courseId = $("courseId").value;
+  const subjectId = $("subjectId").value;
+  const name = $("chapterName").value.trim();
+
+  if (!courseId || !subjectId || !name) {
+    showMessage("Select a course, subject and enter a chapter name.",true);
+    return;
+  }
+
+  const subject = subjects.find(s => s.id === subjectId);
+  if (!subject || subject.courseId !== courseId) {
+    showMessage("The selected subject does not belong to this course.",true);
+    return;
+  }
+
+  const data = {
+    courseId,
+    subjectId,
+    name,
+    description: $("description").value.trim(),
+    order: Number($("chapterOrder").value || 1),
+    status: $("status").value,
+    updatedAt: serverTimestamp(),
+    updatedBy: currentUser.uid
+  };
+
+  $("saveButton").disabled = true;
+
+  try {
+    if (editingId) {
+      await updateDoc(doc(learningDb,"learningChapters",editingId),data);
+      showMessage("Chapter updated successfully.");
+    } else {
+      data.createdAt = serverTimestamp();
+      data.createdBy = currentUser.uid;
+      await addDoc(collection(learningDb,"learningChapters"),data);
+      showMessage("Chapter created successfully.");
+    }
+
+    resetForm();
+    await loadChapters();
+
+  } catch(error) {
+    console.error(error);
+    showMessage("Could not save chapter. Check Firestore rules.",true);
+  } finally {
+    $("saveButton").disabled = false;
+  }
+});
+
+$("chapterRows").addEventListener("click",async event => {
+  const editId = event.target.dataset.edit;
+  const deleteId = event.target.dataset.delete;
+
+  if (editId) {
+    const ch = chapters.find(c => c.id === editId);
+    if (!ch) return;
+
+    editingId = editId;
+    $("courseId").value = ch.courseId || "";
+    updateSubjectOptions(ch.subjectId);
+    $("chapterName").value = ch.name || "";
+    $("description").value = ch.description || "";
+    $("chapterOrder").value = ch.order || 1;
+    $("status").value = ch.status || "draft";
+    $("formTitle").textContent = "Edit Chapter";
+    $("saveButton").textContent = "Update Chapter";
+    $("cancelButton").hidden = false;
+    window.scrollTo({top:0,behavior:"smooth"});
+  }
+
+  if (deleteId) {
+    const ch = chapters.find(c => c.id === deleteId);
+    if (!ch || !confirm(`Delete "${ch.name}"? This cannot be undone.`)) return;
+
+    try {
+      await deleteDoc(doc(learningDb,"learningChapters",deleteId));
+      await loadChapters();
+      showMessage("Chapter deleted.");
+    } catch(error) {
+      console.error(error);
+      showMessage("Could not delete chapter. Check Firestore rules.",true);
+    }
+  }
+});
+
+function resetForm() {
+  editingId = null;
+  $("chapterForm").reset();
+  $("chapterOrder").value = 1;
+  $("subjectId").disabled = true;
+  $("subjectId").innerHTML = '<option value="">Select course first</option>';
+  $("formTitle").textContent = "Add New Chapter";
+  $("saveButton").textContent = "Save Chapter";
+  $("cancelButton").hidden = true;
+}
+
+$("cancelButton").addEventListener("click",resetForm);
+$("searchInput").addEventListener("input",renderChapters);
+$("filterCourse").addEventListener("change",renderChapters);
+$("filterSubject").addEventListener("change",renderChapters);
+</script>
+</body>
+</html>
