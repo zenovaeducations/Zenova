@@ -1,91 +1,375 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Zenova Learning</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Zenova Learning Platform</title>
 
   <style>
     * {
       box-sizing: border-box;
+      margin: 0;
+      padding: 0;
     }
 
     body {
-      margin: 0;
-      min-height: 100vh;
-      background: #f5f5f7;
-      color: #171719;
+      background: #f7f8fa;
+      color: #171717;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      min-height: 100vh;
+    }
+
+    .topbar {
+      background: white;
+      border-bottom: 1px solid #ededed;
+      padding: 17px 6%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      font-size: 25px;
+      font-weight: 800;
+      letter-spacing: -1px;
+    }
+
+    .profile {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .profile img {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      object-fit: cover;
+      background: #eee;
+    }
+
+    .logout {
+      border: 1px solid #ddd;
+      background: white;
+      padding: 9px 13px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 12px;
+    }
+
+    .main {
+      max-width: 1100px;
+      margin: 35px auto;
+      padding: 0 20px;
+    }
+
+    .welcome {
+      background: #171717;
+      color: white;
+      border-radius: 18px;
+      padding: 35px;
+      margin-bottom: 25px;
+    }
+
+    .welcome p {
+      color: #c9c9c9;
+      font-size: 14px;
+      margin-bottom: 10px;
+    }
+
+    .welcome h1 {
+      font-size: 29px;
+      letter-spacing: -0.8px;
+    }
+
+    .welcome .sub {
+      margin-top: 12px;
+      margin-bottom: 0;
+      line-height: 1.5;
+    }
+
+    .section-title {
+      font-size: 19px;
+      margin: 30px 0 15px;
+    }
+
+    .cards {
       display: grid;
-      place-items: center;
-      padding: 24px;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 15px;
     }
 
     .card {
-      width: min(100%, 520px);
       background: white;
-      border: 1px solid #ececf0;
-      border-radius: 24px;
-      padding: 32px;
+      border: 1px solid #ededed;
+      border-radius: 14px;
+      padding: 22px 17px;
+      cursor: pointer;
+      text-align: left;
+      min-height: 130px;
     }
 
-    .mark {
-      width: 42px;
-      height: 42px;
-      border-radius: 13px;
-      background: #111;
-      color: white;
-      display: grid;
-      place-items: center;
-      font-weight: 800;
+    .card:hover {
+      border-color: #999;
+      transform: translateY(-2px);
     }
 
-    .eyebrow {
-      font-size: 10px;
-      letter-spacing: .16em;
-      color: #888;
-      margin-top: 24px;
+    .card .emoji {
+      font-size: 25px;
+      margin-bottom: 17px;
     }
 
-    .title {
-      font-size: 38px;
-      letter-spacing: -.05em;
-      margin: 8px 0;
+    .card h3 {
+      font-size: 15px;
+      margin-bottom: 6px;
     }
 
-    .muted {
-      color: #777;
-      line-height: 1.6;
-      font-size: 14px;
-    }
-
-    .pill {
-      display: inline-block;
-      margin-top: 16px;
-      padding: 9px 12px;
-      border-radius: 99px;
-      background: #f2f2f4;
-      color: #555;
+    .card p {
       font-size: 12px;
+      color: #777;
+      line-height: 1.5;
+    }
+
+    .announcement {
+      background: white;
+      border: 1px solid #ededed;
+      border-radius: 14px;
+      padding: 22px;
+      margin-top: 15px;
+    }
+
+    .announcement p {
+      color: #777;
+      font-size: 13px;
+      margin-top: 8px;
+    }
+
+    #loading {
+      text-align: center;
+      padding: 100px 20px;
+      color: #777;
+    }
+
+    @media (max-width: 700px) {
+      .cards {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .welcome {
+        padding: 27px 22px;
+      }
+
+      .welcome h1 {
+        font-size: 24px;
+      }
+
+      .topbar {
+        padding: 15px 20px;
+      }
+    }
+
+    @media (max-width: 380px) {
+      .cards {
+        grid-template-columns: 1fr 1fr;
+        gap: 9px;
+      }
+
+      .card {
+        padding: 16px 12px;
+      }
     }
   </style>
 </head>
 
 <body>
-  <main class="card">
-    <div class="mark">Z</div>
 
-    <div class="eyebrow">ZENOVA LEARNING</div>
+  <div id="loading">Loading your Zenova dashboard...</div>
 
-    <h1 class="title">You’re all set.</h1>
+  <div id="dashboard" style="display:none;">
 
-    <p class="muted">
-      Your student profile has been created successfully.
-      Your learning dashboard will appear here as course
-      and class features are connected.
-    </p>
+    <header class="topbar">
 
-    <span class="pill">Onboarding complete</span>
-  </main>
+      <div class="logo">ZENOVA</div>
+
+      <div class="profile">
+        <img id="profilePhoto" alt="Student profile">
+
+        <button class="logout" id="logoutButton">
+          Logout
+        </button>
+      </div>
+
+    </header>
+
+    <main class="main">
+
+      <section class="welcome">
+        <p>WELCOME BACK</p>
+
+        <h1 id="studentName">Student</h1>
+
+        <p class="sub">
+          Your learning journey continues here. Stay consistent and achieve your goals.
+        </p>
+      </section>
+
+      <h2 class="section-title">Your Learning Space</h2>
+
+      <section class="cards">
+
+        <button class="card" id="homeCard">
+          <div class="emoji">🏠</div>
+          <h3>Home</h3>
+          <p>Your learning dashboard</p>
+        </button>
+
+        <button class="card" id="liveCard">
+          <div class="emoji">🔴</div>
+          <h3>Live Classes</h3>
+          <p>Attend your scheduled classes</p>
+        </button>
+
+        <button class="card" id="revisionCard">
+          <div class="emoji">📚</div>
+          <h3>Revision</h3>
+          <p>Revise lessons and chapters</p>
+        </button>
+
+        <button class="card" id="profileCard">
+          <div class="emoji">👤</div>
+          <h3>My Profile</h3>
+          <p>View your student information</p>
+        </button>
+
+      </section>
+
+      <h2 class="section-title">Announcements</h2>
+
+      <section class="announcement">
+        <h3>Welcome to Zenova 2027!</h3>
+        <p>
+          Your student learning platform is ready. Check your dashboard regularly for classes and updates.
+        </p>
+      </section>
+
+    </main>
+
+  </div>
+
+  <script type="module">
+
+    import {
+      onAuthStateChanged,
+      signOut
+    } from "https://www.gstatic.com/firebasejs/12.1.0/firebase-auth.js";
+
+    import {
+      doc,
+      getDoc
+    } from "https://www.gstatic.com/firebasejs/12.1.0/firebase-firestore.js";
+
+    import {
+      learningAuth,
+      learningDb
+    } from "../../firebase/learning-config.js";
+
+    const loading = document.getElementById("loading");
+    const dashboard = document.getElementById("dashboard");
+
+    onAuthStateChanged(learningAuth, async (user) => {
+
+      if (!user) {
+        window.location.replace("../login/");
+        return;
+      }
+
+      try {
+
+        const userRef = doc(
+          learningDb,
+          "learningUsers",
+          user.uid
+        );
+
+        const userSnap = await getDoc(userRef);
+
+        if (!userSnap.exists()) {
+          window.location.replace("../onboarding/");
+          return;
+        }
+
+        const profile = userSnap.data();
+
+        if (profile.accountStatus &&
+            profile.accountStatus !== "active") {
+          loading.textContent =
+            "Your account is inactive. Please contact Zenova support.";
+          return;
+        }
+
+        if (profile.onboardingComplete !== true) {
+          window.location.replace("../onboarding/");
+          return;
+        }
+
+        document.getElementById("studentName").textContent =
+          profile.studentName || "Student";
+
+        if (profile.profilePhoto) {
+          document.getElementById("profilePhoto").src =
+            profile.profilePhoto;
+        }
+
+        loading.style.display = "none";
+        dashboard.style.display = "block";
+
+      } catch (error) {
+
+        console.error("Dashboard error:", error);
+
+        loading.textContent =
+          "Unable to load your dashboard. Please refresh.";
+
+      }
+
+    });
+
+    document.getElementById("logoutButton").addEventListener(
+      "click",
+      async () => {
+
+        try {
+          await signOut(learningAuth);
+          window.location.replace("../login/");
+        } catch (error) {
+          console.error("Logout error:", error);
+          alert("Unable to logout. Please try again.");
+        }
+
+      }
+    );
+
+    // Temporary navigation placeholders.
+    // We will connect these pages as we build them.
+
+    document.getElementById("homeCard").addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    document.getElementById("liveCard").addEventListener("click", () => {
+      alert("Live Classes module will be connected next.");
+    });
+
+    document.getElementById("revisionCard").addEventListener("click", () => {
+      alert("Revision module will be connected soon.");
+    });
+
+    document.getElementById("profileCard").addEventListener("click", () => {
+      alert("Student Profile module will be connected soon.");
+    });
+
+  </script>
+
 </body>
 </html>
