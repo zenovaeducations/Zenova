@@ -600,12 +600,13 @@ import {
 import {
   collection,
   doc,
+  getDoc,
   getDocs,
   setDoc,
   updateDoc,
   deleteDoc,
   serverTimestamp
-} from "https://www.gstatic.com/firebasejs/12.1.0/firebase-firestore.js";
+} from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
 
 import {
   learningAuth,
@@ -640,22 +641,41 @@ onAuthStateChanged(learningAuth, async (user) => {
   }
 
   try {
+const adminSnap = await getDoc(
+  doc(learningDb, "admins", user.uid)
+);
 
-    const adminSnap = await getDocs(
-      collection(learningDb, "admins")
-    );
+if (!adminSnap.exists()) {
+  alert("Admin account not found.");
+  location.href = "../../../../login/";
+  return;
+}
 
-    const adminDoc = adminSnap.docs.find(
-      item => item.id === user.uid
-    );
+const adminData = adminSnap.data();
 
-    if (!adminDoc || adminDoc.data().active === false) {
-      await signOut(learningAuth);
-      window.location.replace("../../login/");
-      return;
-    }
+const allowedRoles = [
+  "admin",
+  "superadmin",
+  "owner",
+  "administrator",
+  "contentadmin"
+];
 
-    currentUser = user;
+const hasPermission =
+  adminData.active !== false &&
+  (
+    allowedRoles.includes(adminData.role) ||
+    adminData.permissions?.content === true ||
+    adminData.permissions?.manageContent === true
+  );
+
+if (!hasPermission) {
+  alert("You do not have permission to manage courses.");
+  location.href = "../../../../login/";
+  return;
+}
+
+currentUser = user;
     await loadCourses();
 
   } catch (error) {
