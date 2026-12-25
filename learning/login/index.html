@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Login | Zenova Learning</title>
+  <title>Login | Zenova</title>
 
   <style>
     * {
@@ -18,118 +18,80 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      background: #f5f5f7;
+      background: #f7f8fa;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      color: #1d1d1f;
-      padding: 24px;
+      color: #171717;
+      padding: 20px;
     }
 
     .login-card {
       width: 100%;
-      max-width: 430px;
-      background: #ffffff;
-      padding: 48px 36px;
-      border-radius: 28px;
+      max-width: 390px;
+      background: white;
+      padding: 42px 30px;
+      border: 1px solid #ededed;
+      border-radius: 20px;
       text-align: center;
-      box-shadow: 0 12px 50px rgba(0,0,0,0.045);
+      box-shadow: 0 12px 40px rgba(0,0,0,0.04);
     }
 
     .logo {
-      width: 54px;
-      height: 54px;
-      background: #111827;
-      color: white;
-      border-radius: 17px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin: 0 auto 24px;
-      font-size: 25px;
-      font-weight: 700;
-    }
-
-    .brand {
-      font-size: 12px;
-      letter-spacing: 4px;
-      font-weight: 700;
-      color: #777;
-      margin-bottom: 30px;
-    }
-
-    h1 {
-      font-size: 34px;
+      font-size: 30px;
+      font-weight: 750;
       letter-spacing: -1.5px;
       margin-bottom: 12px;
     }
 
-    .subtitle {
-      color: #86868b;
-      font-size: 15px;
-      line-height: 1.6;
-      margin-bottom: 34px;
+    h1 {
+      font-size: 23px;
+      margin-bottom: 9px;
     }
 
-    .google-button {
+    .description {
+      color: #777;
+      font-size: 14px;
+      line-height: 1.5;
+      margin-bottom: 30px;
+    }
+
+    button {
       width: 100%;
-      height: 54px;
-      border: 1px solid #dedee3;
-      border-radius: 14px;
+      padding: 14px;
+      border: 1px solid #dedede;
+      border-radius: 10px;
       background: white;
-      font-size: 15px;
+      font-size: 14px;
       font-weight: 600;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
       gap: 12px;
-      transition: 0.2s;
     }
 
-    .google-button:hover {
-      background: #f8f8fa;
-      border-color: #b8b8bf;
+    button:hover {
+      background: #f8f8f8;
     }
 
-    .google-button:disabled {
+    button:disabled {
       opacity: 0.6;
-      cursor: wait;
+      cursor: not-allowed;
     }
 
     .google-icon {
-      width: 20px;
-      height: 20px;
+      width: 19px;
+      height: 19px;
     }
 
-    .message {
-      display: none;
-      margin-top: 18px;
-      padding: 12px;
-      border-radius: 10px;
+    #message {
       font-size: 13px;
+      color: #666;
+      margin-top: 18px;
       line-height: 1.5;
-      background: #fff1f0;
-      color: #b42318;
     }
 
-    .message.show {
-      display: block;
-    }
-
-    .footer {
-      margin-top: 34px;
-      color: #999;
-      font-size: 12px;
-      line-height: 1.7;
-    }
-
-    @media(max-width:480px) {
-      .login-card {
-        padding: 40px 24px;
-      }
-
-      h1 {
-        font-size: 29px;
-      }
+    .error {
+      color: #c0392b !important;
     }
   </style>
 </head>
@@ -137,49 +99,32 @@
 <body>
 
   <main class="login-card">
+    <div class="logo">ZENOVA</div>
 
-    <div class="logo">Z</div>
+    <h1>Welcome back</h1>
 
-    <div class="brand">ZENOVA LEARNING</div>
-
-    <h1>Welcome back.</h1>
-
-    <p class="subtitle">
-      Your learning journey starts here.
-      Sign in to continue.
+    <p class="description">
+      Sign in to continue your learning journey.
     </p>
 
-    <button class="google-button" id="googleLogin">
-
+    <button id="googleLogin">
       <svg class="google-icon" viewBox="0 0 48 48">
         <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
-        <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.76 7.18l7.73 6C44.42 37.99 46.98 31.8 46.98 24.55z"/>
-        <path fill="#FBBC05" d="M10.53 28.59a14.4 14.4 0 0 1 0-9.18l-7.98-6.19a23.94 23.94 0 0 0 0 21.56l7.98-6.19z"/>
-        <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.91-5.8l-7.73-6c-2.15 1.45-4.92 2.3-8.18 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
+        <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.76 7.18l7.73 6C44.42 37.77 46.98 31.65 46.98 24.55z"/>
+        <path fill="#FBBC05" d="M10.54 28.59A14.4 14.4 0 0 1 9.75 24c0-1.59.28-3.12.79-4.59l-7.98-6.19A23.9 23.9 0 0 0 0 24c0 3.87.93 7.52 2.56 10.78l7.98-6.19z"/>
+        <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.91-5.8l-7.73-6c-2.14 1.45-4.88 2.3-8.18 2.3-6.26 0-11.57-4.22-13.46-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
       </svg>
-
-      <span id="buttonText">Continue with Google</span>
-
+      Continue with Google
     </button>
 
-    <div class="message" id="errorMessage"></div>
-
-    <div class="footer">
-      By continuing, you agree to Zenova's<br>
-      Terms of Service and Privacy Policy.
-    </div>
-
+    <p id="message"></p>
   </main>
 
   <script type="module">
     import {
-      auth,
-      learningDb
-    } from "../../firebase/learning-config.js";
-
-    import {
       GoogleAuthProvider,
-      signInWithPopup
+      signInWithPopup,
+      onAuthStateChanged
     } from "https://www.gstatic.com/firebasejs/12.1.0/firebase-auth.js";
 
     import {
@@ -187,47 +132,95 @@
       getDoc
     } from "https://www.gstatic.com/firebasejs/12.1.0/firebase-firestore.js";
 
-    const loginButton = document.getElementById("googleLogin");
-    const buttonText = document.getElementById("buttonText");
-    const errorMessage = document.getElementById("errorMessage");
+    import {
+      learningAuth,
+      learningDb
+    } from "../../firebase/learning-config.js";
 
-    loginButton.addEventListener("click", async () => {
-      errorMessage.classList.remove("show");
-      loginButton.disabled = true;
-      buttonText.textContent = "Signing in...";
+    const button = document.getElementById("googleLogin");
+    const message = document.getElementById("message");
+
+    const provider = new GoogleAuthProvider();
+
+    function showMessage(text, isError = false) {
+      message.textContent = text;
+      message.classList.toggle("error", isError);
+    }
+
+    async function routeUser(user) {
+      const userRef = doc(
+        learningDb,
+        "learningUsers",
+        user.uid
+      );
+
+      const userSnap = await getDoc(userRef);
+
+      if (!userSnap.exists()) {
+        window.location.replace("../onboarding/");
+        return;
+      }
+
+      const profile = userSnap.data();
+
+      if (profile.accountStatus &&
+          profile.accountStatus !== "active") {
+        showMessage(
+          "Your account is inactive. Please contact Zenova support.",
+          true
+        );
+        return;
+      }
+
+      if (profile.onboardingComplete !== true) {
+        window.location.replace("../onboarding/");
+        return;
+      }
+
+      window.location.replace("../home/");
+    }
+
+    // If already signed in, route without showing another login.
+    onAuthStateChanged(learningAuth, async (user) => {
+      if (!user) return;
+
+      button.disabled = true;
+      showMessage("Checking your account...");
 
       try {
-        const provider = new GoogleAuthProvider();
-
-        const result = await signInWithPopup(auth, provider);
-        const user = result.user;
-
-        const userRef = doc(learningDb, "users", user.uid);
-        const userSnap = await getDoc(userRef);
-
-        if (userSnap.exists() &&
-            userSnap.data().onboardingComplete === true) {
-
-          if (userSnap.data().accountStatus !== "active") {
-            throw new Error("Your account is not active. Please contact Zenova support.");
-          }
-
-          window.location.replace("../home/");
-
-        } else {
-          window.location.replace("../onboarding/");
-        }
-
+        await routeUser(user);
       } catch (error) {
         console.error(error);
+        button.disabled = false;
+        showMessage("Unable to load your profile. Please try again.", true);
+      }
+    });
 
-        errorMessage.textContent =
-          error.message || "Unable to sign in. Please try again.";
+    button.addEventListener("click", async () => {
+      button.disabled = true;
+      showMessage("Opening Google sign-in...");
 
-        errorMessage.classList.add("show");
+      try {
+        const result = await signInWithPopup(
+          learningAuth,
+          provider
+        );
 
-        loginButton.disabled = false;
-        buttonText.textContent = "Continue with Google";
+        await routeUser(result.user);
+
+      } catch (error) {
+        console.error("Google login error:", error);
+
+        button.disabled = false;
+
+        if (error.code === "auth/popup-closed-by-user") {
+          showMessage("Sign-in was cancelled. Please try again.");
+        } else {
+          showMessage(
+            "Login failed. Please try again.",
+            true
+          );
+        }
       }
     });
   </script>
