@@ -13,21 +13,16 @@ import {
 } from "https://www.gstatic.com/firebasejs/12.1.0/firebase-firestore.js";
 
 import {
-  ref,
-  uploadString,
-  getDownloadURL
-} from "https://www.gstatic.com/firebasejs/12.1.0/firebase-storage.js";
-
-import {
   learningAuth,
   learningDb,
-  crmDb,
-  learningStorage
+  crmDb
 } from "../../firebase/learning-config.js";
 
 // =====================================
-// ZENOVA STUDENT ONBOARDING
+// ZENOVA ONBOARDING CONFIGURATION
 // =====================================
+
+const IMGBB_API_KEY = "4f7dccfee75e17a570a261e6d5d872db";
 
 let currentUser = null;
 let cameraStream = null;
@@ -68,8 +63,10 @@ const retakePhoto = document.getElementById("retakePhoto");
 const photoConsent = document.getElementById("photoConsent");
 const saveStatus = document.getElementById("saveStatus");
 
+const finishButton = document.getElementById("finish");
+
 // =====================================
-// AUTHENTICATION CHECK
+// AUTHENTICATION
 // =====================================
 
 onAuthStateChanged(learningAuth, async (user) => {
@@ -82,6 +79,7 @@ onAuthStateChanged(learningAuth, async (user) => {
   currentUser = user;
 
   try {
+
     const profileRef = doc(
       learningDb,
       "learningUsers",
@@ -101,16 +99,20 @@ onAuthStateChanged(learningAuth, async (user) => {
     await loadDistricts();
 
   } catch (error) {
-    console.error("Authentication/profile error:", error);
 
-    district.innerHTML =
-      '<option value="">Unable to load districts</option>';
+    console.error("Profile loading error:", error);
+
+    showError(
+      "error1",
+      "Unable to load your profile. Please refresh."
+    );
+
   }
 
 });
 
 // =====================================
-// LOAD DISTRICTS FROM EXISTING CRM
+// LOAD DISTRICTS
 // =====================================
 
 async function loadDistricts() {
@@ -289,7 +291,11 @@ document.getElementById("next2").addEventListener("click", () => {
 
 startCamera.addEventListener("click", async () => {
 
+  showError("error3", "");
+
   try {
+
+    stopCamera();
 
     cameraStream = await navigator.mediaDevices.getUserMedia({
       video: {
@@ -300,6 +306,8 @@ startCamera.addEventListener("click", async () => {
 
     camera.srcObject = cameraStream;
 
+    await camera.play();
+
     camera.classList.remove("hidden");
     canvas.classList.add("hidden");
 
@@ -309,7 +317,7 @@ startCamera.addEventListener("click", async () => {
 
     showError(
       "error3",
-      "Camera access failed. Please allow camera permission."
+      "Camera could not open. Check camera permission and try again."
     );
 
   }
@@ -322,7 +330,7 @@ startCamera.addEventListener("click", async () => {
 
 capturePhoto.addEventListener("click", () => {
 
-  if (!cameraStream) {
+  if (!cameraStream || !camera.videoWidth) {
     showError("error3", "Please open the camera first.");
     return;
   }
@@ -342,7 +350,7 @@ capturePhoto.addEventListener("click", () => {
 
   capturedPhoto = canvas.toDataURL(
     "image/jpeg",
-    0.8
+    0.85
   );
 
   avatar.src = capturedPhoto;
@@ -370,9 +378,34 @@ retakePhoto.addEventListener("click", async () => {
 
   retakePhoto.classList.add("hidden");
 
-  startCamera.click();
+  await openCameraAgain();
 
 });
+
+async function openCameraAgain() {
+
+  try {
+
+    cameraStream = await navigator.mediaDevices.getUserMedia({
+      video: { facingMode: "user" },
+      audio: false
+    });
+
+    camera.srcObject = cameraStream;
+
+    await camera.play();
+
+    camera.classList.remove("hidden");
+
+  } catch (error) {
+
+    console.error("Retake camera error:", error);
+
+    showError("error3", "Unable to reopen camera.");
+
+  }
+
+}
 
 // =====================================
 // STOP CAMERA
@@ -393,7 +426,7 @@ function stopCamera() {
 }
 
 // =====================================
-// BACK TO STEP 2
+// BACK BUTTON
 // =====================================
 
 document.getElementById("back3").addEventListener("click", () => {
@@ -418,10 +451,47 @@ function getDifficultSubjects() {
 }
 
 // =====================================
-// SAVE STUDENT PROFILE
+// UPLOAD IMAGE TO IMGBB
 // =====================================
 
-document.getElementById("finish").addEventListener("click", async () => {
+async function uploadPhotoToImgBB(base64Image) {
+
+  const formData = new FormData();
+
+  const cleanImage = base64Image.replace(
+    /^data:image\/\w+;base64,/,
+    ""
+  );
+
+  formData.append("image", cleanImage);
+
+  const response = await fetch(
+    `https://api.imgbb.com/1/upload?key=${IMGBB_API_KEY}`,
+    {
+      method: "POST",
+      body: formData
+    }
+  );
+
+  const result = await response.json();
+
+  if (!response.ok || !result.success || !result.data?.url) {
+    console.error("ImgBB upload response:", result);
+
+    throw new Error(
+      result.error?.message || "ImgBB photograph upload failed."
+    );
+  }
+
+  return result.data.url;
+
+}
+
+// =====================================
+// COMPLETE REGISTRATION
+// =====================================
+
+finishButton.addEventListener("click", async () => {
 
   showError("error3", "");
 
@@ -443,33 +513,22 @@ document.getElementById("finish").addEventListener("click", async () => {
     return;
   }
 
-  const finishButton = document.getElementById("finish");
-
   finishButton.disabled = true;
-  finishButton.textContent = "Saving profile...";
-
-  saveStatus.textContent = "Uploading photograph...";
+  finishButton.textContent = "Uploading photograph...";
 
   try {
 
-    // Upload photograph to Firebase Storage
+    // STEP 1: Upload photograph to ImgBB
 
-    const photoRef = ref(
-      learningStorage,
-      `learningProfilePhotos/${currentUser.uid}/profile.jpg`
-    );
+    saveStatus.textContent = "Uploading photograph to ImgBB...";
 
-    await uploadString(
-      photoRef,
-      capturedPhoto,
-      "data_url"
-    );
+    const photoURL = await uploadPhotoToImgBB(capturedPhoto);
 
-    const photoURL = await getDownloadURL(photoRef);
+    console.log("ImgBB photograph URL:", photoURL);
+
+    // STEP 2: Prepare student profile
 
     saveStatus.textContent = "Saving student information...";
-
-    // Student profile data
 
     const profileData = {
 
@@ -511,7 +570,7 @@ document.getElementById("finish").addEventListener("click", async () => {
 
     };
 
-    // Save under Firebase UID
+    // STEP 3: Save profile in Firestore
 
     await setDoc(
       doc(
@@ -523,7 +582,10 @@ document.getElementById("finish").addEventListener("click", async () => {
       { merge: true }
     );
 
-    saveStatus.textContent = "Registration completed successfully!";
+    // STEP 4: Success
+
+    saveStatus.textContent =
+      "Registration completed successfully!";
 
     stopCamera();
 
@@ -534,7 +596,7 @@ document.getElementById("finish").addEventListener("click", async () => {
     console.error("Profile saving error:", error);
 
     saveStatus.textContent =
-      "Unable to save your profile. Please try again.";
+      "Registration failed: " + error.message;
 
     finishButton.disabled = false;
     finishButton.textContent = "Complete registration";
