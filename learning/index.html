@@ -5,13 +5,82 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Zenova Learning</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #f7f8fa;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: #171717;
+    }
+
+    .container {
+      text-align: center;
+      padding: 30px;
+      max-width: 400px;
+      width: 100%;
+    }
+
+    .logo {
+      font-size: 28px;
+      font-weight: 750;
+      letter-spacing: -1px;
+      margin-bottom: 12px;
+    }
+
+    .subtitle {
+      color: #777;
+      font-size: 14px;
+      margin-bottom: 28px;
+    }
+
+    .loader {
+      width: 30px;
+      height: 30px;
+      border: 3px solid #e5e5e5;
+      border-top-color: #171717;
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+      margin: 0 auto 18px;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    #status {
+      font-size: 14px;
+      color: #666;
+      line-height: 1.5;
+    }
+
+    .error {
+      color: #c0392b !important;
+    }
+  </style>
 </head>
+
 <body>
-  <p id="status">Opening Zenova Learning...</p>
+
+  <div class="container">
+    <div class="logo">ZENOVA</div>
+    <div class="subtitle">Learning Platform</div>
+
+    <div class="loader" id="loader"></div>
+
+    <p id="status">Checking your account...</p>
+  </div>
 
   <script type="module">
-    import { auth, learningDb } from "../firebase/learning-config.js";
-
     import {
       onAuthStateChanged
     } from "https://www.gstatic.com/firebasejs/12.1.0/firebase-auth.js";
@@ -21,45 +90,71 @@
       getDoc
     } from "https://www.gstatic.com/firebasejs/12.1.0/firebase-firestore.js";
 
-    const status = document.getElementById("status");
+    import {
+      learningAuth,
+      learningDb
+    } from "../firebase/learning-config.js";
 
-    onAuthStateChanged(auth, async (user) => {
+    const statusText = document.getElementById("status");
+    const loader = document.getElementById("loader");
+
+    function showError(message) {
+      loader.style.display = "none";
+      statusText.textContent = message;
+      statusText.classList.add("error");
+    }
+
+    onAuthStateChanged(learningAuth, async (user) => {
+
       if (!user) {
         window.location.replace("./login/");
         return;
       }
 
-      status.textContent = "Checking your student profile...";
+      statusText.textContent = "Loading your student profile...";
 
       try {
-        const profileRef = doc(
+        const userRef = doc(
           learningDb,
           "learningUsers",
           user.uid
         );
 
-        const profile = await getDoc(profileRef);
+        const userSnap = await getDoc(userRef);
 
-        if (!profile.exists() ||
-            profile.data().onboardingComplete !== true) {
+        if (!userSnap.exists()) {
           window.location.replace("./onboarding/");
           return;
         }
 
-        if (profile.data().accountStatus !== "active") {
-          status.textContent =
-            "Your account is inactive. Please contact Zenova support.";
+        const profile = userSnap.data();
+
+        if (profile.accountStatus &&
+            profile.accountStatus !== "active") {
+          showError(
+            "Your account is currently inactive. Please contact Zenova support."
+          );
+          return;
+        }
+
+        if (profile.onboardingComplete !== true) {
+          window.location.replace("./onboarding/");
           return;
         }
 
         window.location.replace("./home/");
 
       } catch (error) {
-        console.error(error);
-        status.textContent =
-          "Unable to verify your account. Please try again.";
+        console.error("Router error:", error);
+
+        showError(
+          "Unable to load your account. Please refresh and try again."
+        );
       }
+
     });
+
   </script>
+
 </body>
 </html>
