@@ -1,0 +1,330 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Login | Zenova</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:#f3f6fa;
+  font-family:Inter,sans-serif;
+  color:#17243a;
+  padding:20px;
+}
+
+.login-container{
+  width:100%;
+  max-width:420px;
+  background:white;
+  padding:42px 35px;
+  border:1px solid #e6eaf0;
+  border-radius:16px;
+  box-shadow:0 15px 45px rgba(20,36,58,.07);
+}
+
+.logo{
+  font-size:27px;
+  font-weight:700;
+  letter-spacing:-1px;
+  margin-bottom:35px;
+}
+
+.logo span{color:#356ae6}
+
+.tag{
+  font-size:10px;
+  letter-spacing:1.5px;
+  color:#356ae6;
+  font-weight:700;
+  margin-bottom:12px;
+}
+
+h1{
+  font-size:25px;
+  margin:0 0 10px;
+}
+
+.subtitle{
+  font-size:13px;
+  color:#7b8798;
+  line-height:1.7;
+  margin-bottom:30px;
+}
+
+.google-btn{
+  width:100%;
+  padding:14px;
+  background:#14243a;
+  color:white;
+  border:0;
+  border-radius:9px;
+  font-size:13px;
+  font-weight:600;
+  cursor:pointer;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:12px;
+}
+
+.google-btn:hover{background:#263c5a}
+.google-btn:disabled{opacity:.6;cursor:not-allowed}
+
+.google-icon{
+  width:19px;
+  height:19px;
+  background:white;
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:#4285f4;
+  font-weight:700;
+  font-size:13px;
+}
+
+#message{
+  display:none;
+  margin-top:18px;
+  padding:12px;
+  border-radius:8px;
+  font-size:12px;
+  line-height:1.6;
+}
+
+.error{
+  display:block!important;
+  background:#fff0f0;
+  color:#c03939;
+}
+
+.success{
+  display:block!important;
+  background:#eaf8ef;
+  color:#23834b;
+}
+
+.footer{
+  text-align:center;
+  font-size:11px;
+  color:#9aa4b2;
+  margin-top:35px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="login-container">
+
+  <div class="logo">ZENOVA<span>.</span></div>
+
+  <div class="tag">ADMINISTRATION PORTAL</div>
+
+  <h1>Welcome back.</h1>
+
+  <div class="subtitle">
+    Sign in with your authorised Zenova administrator Google account to access the management dashboard.
+  </div>
+
+  <button class="google-btn" id="loginButton">
+    <span class="google-icon">G</span>
+    Continue with Google
+  </button>
+
+  <div id="message"></div>
+
+  <div class="footer">
+    Zenova Learning Platform · Secure Admin Access
+  </div>
+
+</div>
+
+<script type="module">
+
+import {
+  GoogleAuthProvider,
+  signInWithPopup,
+  onAuthStateChanged,
+  signOut
+} from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
+
+import {
+  doc,
+  getDoc
+} from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
+
+import {
+  learningAuth,
+  learningDb
+} from "../../../firebase/learning-config.js";
+
+
+const loginButton = document.getElementById("loginButton");
+const message = document.getElementById("message");
+
+const provider = new GoogleAuthProvider();
+
+let checking = false;
+
+
+function showMessage(text,type="error"){
+
+  message.textContent = text;
+  message.className = type;
+
+  message.style.display = "block";
+
+}
+
+
+function isAuthorisedAdmin(data){
+
+  if(!data || data.active !== true){
+    return false;
+  }
+
+  const roles = [
+    "admin",
+    "superadmin",
+    "owner",
+    "administrator",
+    "contentadmin"
+  ];
+
+  return (
+    roles.includes(data.role) ||
+    data.content === true ||
+    data.permissions?.content === true ||
+    data.permissions?.manageContent === true
+  );
+
+}
+
+
+async function verifyAdmin(user){
+
+  const adminRef = doc(
+    learningDb,
+    "admins",
+    user.uid
+  );
+
+  const adminSnap = await getDoc(adminRef);
+
+  if(!adminSnap.exists()){
+
+    await signOut(learningAuth);
+
+    throw new Error(
+      "Your Google account is not registered as a Zenova administrator."
+    );
+
+  }
+
+  const adminData = adminSnap.data();
+
+  if(!isAuthorisedAdmin(adminData)){
+
+    await signOut(learningAuth);
+
+    throw new Error(
+      "Your administrator account is inactive or does not have the required permissions."
+    );
+
+  }
+
+  showMessage("Login successful. Opening dashboard...","success");
+
+  window.location.replace(
+    "../dashboard/academics/"
+  );
+
+}
+
+
+loginButton.addEventListener("click",async()=>{
+
+  loginButton.disabled = true;
+  loginButton.textContent = "Verifying account...";
+
+  message.style.display = "none";
+
+  try{
+
+    const result = await signInWithPopup(
+      learningAuth,
+      provider
+    );
+
+    await verifyAdmin(result.user);
+
+  }catch(error){
+
+    console.error("Admin login error:",error);
+
+    if(learningAuth.currentUser){
+      try{
+        await signOut(learningAuth);
+      }catch(signOutError){
+        console.error(signOutError);
+      }
+    }
+
+    showMessage(
+      error.code === "permission-denied"
+        ? "Firestore denied access to your admin document. Check the admins security rule."
+        : error.message || "Unable to sign in. Please try again."
+    );
+
+    loginButton.disabled = false;
+    loginButton.innerHTML =
+      '<span class="google-icon">G</span> Continue with Google';
+
+  }
+
+});
+
+
+// Check existing authenticated session
+
+onAuthStateChanged(learningAuth,async user=>{
+
+  if(!user || checking)return;
+
+  checking = true;
+
+  try{
+
+    await verifyAdmin(user);
+
+  }catch(error){
+
+    console.error(error);
+
+    showMessage(error.message || "Admin verification failed.");
+
+    loginButton.disabled = false;
+    loginButton.innerHTML =
+      '<span class="google-icon">G</span> Continue with Google';
+
+  }
+
+});
+
+</script>
+
+</body>
+</html>
