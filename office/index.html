@@ -1,18 +1,430 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Zenova | Student Goal Admin</title><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet"><style>
-:root{--b:#1746a2;--n:#102b62;--ink:#17233d;--muted:#6c7890;--line:#e0e7f2}*{box-sizing:border-box}body{margin:0;background:#f3f6fc;color:var(--ink);font-family:"DM Sans",sans-serif}header{background:linear-gradient(110deg,#102b62,#1d55b8);color:white;padding:18px 5vw}.brand{font:800 20px Manrope}.brand span{color:#c9dcff}.tag{font-size:10px;letter-spacing:1.8px;color:#dce8ff;margin-top:4px}.wrap{max-width:1450px;margin:28px auto;padding:0 18px}.topline{display:flex;justify-content:space-between;align-items:end;gap:15px;margin-bottom:18px}.eyebrow{font-size:10px;letter-spacing:1.8px;color:var(--b);font-weight:800}h1{font:800 28px Manrope;margin:6px 0}.muted{font-size:12px;color:var(--muted)}.btn{border:1px solid var(--line);background:white;border-radius:10px;padding:11px 14px;font-weight:800;cursor:pointer}.primary{background:var(--b);border-color:var(--b);color:white}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}.stat,.panel{background:white;border:1px solid var(--line);border-radius:15px}.stat{padding:17px}.stat small{font-size:10px;color:var(--muted);font-weight:800}.stat strong{display:block;font:800 27px Manrope;margin-top:5px}.filters{display:grid;grid-template-columns:1.5fr 1fr 1fr auto;gap:9px;padding:14px;border-bottom:1px solid var(--line)}input,select{height:42px;border:1px solid var(--line);border-radius:9px;padding:0 11px;font:500 12px "DM Sans";min-width:0;background:white}.tablewrap{overflow:auto}table{border-collapse:collapse;width:100%;min-width:1250px}th{text-align:left;background:#f9fbff;color:#71809a;font-size:10px;letter-spacing:.8px;padding:13px;white-space:nowrap}td{padding:13px;border-top:1px solid #edf1f7;font-size:11px;vertical-align:top}td strong{font-size:12px}.sub{font-size:10px;color:#8490a5;margin-top:4px}.pill{display:inline-block;background:#edf3ff;color:#1746a2;padding:5px 8px;border-radius:20px;font-size:10px;font-weight:800}.empty{text-align:center;padding:38px;color:var(--muted)}.notice{display:none;background:#fff1e6;color:#87500b;border-radius:10px;padding:12px;margin:12px 0;font-size:12px}.login{max-width:480px;margin:65px auto;background:white;border:1px solid var(--line);border-radius:18px;padding:28px}.login p{color:var(--muted);font-size:13px;line-height:1.6}@media(max-width:720px){.topline{align-items:start;flex-direction:column}.filters{grid-template-columns:1fr 1fr}.filters input{grid-column:1/-1}.stats{gap:7px}.stat{padding:12px}.stat strong{font-size:22px}}@media(max-width:440px){.stats,.filters{grid-template-columns:1fr}.filters input{grid-column:auto}}
-</style></head><body><header><div class="brand">ZENOVA <span>EDUCATIONS</span></div><div class="tag">625 STUDENT GOAL FORM · ADMIN PANEL</div></header><main class="wrap"><div id="login" class="login" style="display:none"><div class="eyebrow">ADMIN ACCESS</div><h1>Sign in required</h1><p>Sign in using your existing Zenova admin account, then reopen this page. Your admins/{UID} document must have active:true and role:"admin".</p></div><div id="workspace" style="display:none"><div class="topline"><div><div class="eyebrow">STUDENT GOAL MANAGEMENT</div><h1>Student responses</h1><div class="muted">Review current marks, target marks and study commitments.</div></div><button class="btn primary" id="refresh">↻ Refresh</button></div><div class="notice" id="notice"></div><section class="stats"><div class="stat"><small>TOTAL RESPONSES</small><strong id="total">0</strong></div><div class="stat"><small>SUBMITTED TODAY</small><strong id="today">0</strong></div><div class="stat"><small>STUDENTS TARGETING 600+</small><strong id="highTarget">0</strong></div></section><section class="panel"><div class="filters"><input id="search" placeholder="Search student name or phone"><select id="district"><option value="">All districts</option></select><select id="school"><option value="">All school types</option><option>Government</option><option>Aided</option><option>Private</option></select><button class="btn" id="clear">Clear</button></div><div class="tablewrap"><table><thead><tr><th>Student / Phone</th><th>District</th><th>Mid-term %</th><th>Mid-term marks</th><th>Target / 625</th><th>School</th><th>Tuition</th><th>Other online classes</th><th>4–5 hrs daily</th><th>Submitted</th></tr></thead><tbody id="rows"><tr><td colspan="10" class="empty">Checking admin access…</td></tr></tbody></table></div></section></div></main>
+
 <script type="module">
-import {auth,db} from "../firebase/firebase-config.js";
-import {onAuthStateChanged} from "https://www.gstatic.com/firebasejs/12.1.0/firebase-auth.js";
-import {collection,getDocs,query,orderBy,doc,getDoc} from "https://www.gstatic.com/firebasejs/12.1.0/firebase-firestore.js";
-const $=id=>document.getElementById(id);let records=[];
-const esc=v=>String(v??"—").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const asDate=v=>v?.toDate?v.toDate():(v?new Date(v):null);
-function notice(s){$("notice").textContent=s;$("notice").style.display="block";}
-async function adminAllowed(user){const s=await getDoc(doc(db,"admins",user.uid));if(!s.exists())return false;const a=s.data();return a.active===true&&a.role==="admin";}
-async function loadDistricts(){const s=await getDocs(collection(db,"crmDistricts"));s.docs.map(d=>({id:d.id,...d.data()})).filter(d=>d.crmActive!==false&&d.active!==false).forEach(d=>{const o=document.createElement("option");o.value=d.id;o.textContent=d.crmDistrictName||d.districtName||d.name||d.id;$("district").append(o);});}
-async function load(){$("rows").innerHTML='<tr><td colspan="10" class="empty">Loading…</td></tr>';try{const s=await getDocs(query(collection(db,"studentInterestApplications"),orderBy("submittedAt","desc")));records=s.docs.map(d=>({id:d.id,...d.data()}));render();}catch(e){console.error(e);$("rows").innerHTML='<tr><td colspan="10" class="empty">Unable to load responses.</td></tr>';notice("Firestore denied access. Check studentInterestApplications admin read rule and admin account.");}}
-function render(){const q=$("search").value.trim().toLowerCase(),district=$("district").value,school=$("school").value;const rows=records.filter(a=>(!q||String(a.studentName||"").toLowerCase().includes(q)||String(a.phone||"").includes(q))&&(!district||a.districtId===district)&&(!school||a.schoolType===school));const today=new Date();today.setHours(0,0,0,0);$("total").textContent=records.length;$("today").textContent=records.filter(a=>{const d=asDate(a.submittedAt);return d&&!isNaN(d)&&d>=today}).length;$("highTarget").textContent=records.filter(a=>Number(a.targetMarks)>=600).length;if(!rows.length){$("rows").innerHTML='<tr><td colspan="10" class="empty">No matching responses.</td></tr>';return;}$("rows").innerHTML=rows.map(a=>{const d=asDate(a.submittedAt),when=d&&!isNaN(d)?d.toLocaleString("en-IN",{dateStyle:"medium",timeStyle:"short"}):"—";return `<tr><td><strong>${esc(a.studentName)}</strong><div class="sub">${esc(a.phone)}</div></td><td>${esc(a.districtName)}</td><td>${a.midTermPercentage==null?"—":esc(a.midTermPercentage)+"%"}</td><td>${a.midTermTotalMarks==null?"—":esc(a.midTermTotalMarks)+" / 625"}</td><td><span class="pill">${esc(a.targetMarks)} / 625</span></td><td>${esc(a.schoolType)}</td><td>${esc(a.takingTuition)}</td><td>${esc(a.otherOnlineClasses)}</td><td>${esc(a.dailyStudyCommitment)}</td><td>${esc(when)}</td></tr>`;}).join("");}
-onAuthStateChanged(auth,async user=>{if(!user){$("login").style.display="block";return;}try{if(!await adminAllowed(user)){$("login").style.display="block";$("login").querySelector("p").textContent='This account is not authorised. admins/{UID} must contain active:true and role:"admin".';return;} $("workspace").style.display="block";await loadDistricts();await load();}catch(e){console.error(e);$("login").style.display="block";}});
-$("refresh").addEventListener("click",load);$("search").addEventListener("input",render);$("district").addEventListener("change",render);$("school").addEventListener("change",render);$("clear").addEventListener("click",()=>{$("search").value="";$("district").value="";$("school").value="";render();});
-</script></body></html>
+
+import {
+  auth,
+  db
+} from "../firebase/firebase-config.js";
+
+import {
+  onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
+
+import {
+  collection,
+  getDocs,
+  doc,
+  getDoc
+} from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
+
+
+const $ = id => document.getElementById(id);
+
+let records = [];
+
+let currentAdmin = null;
+
+
+function esc(value) {
+
+  return String(value ?? "—").replace(/[&<>"']/g, char => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  })[char]);
+
+}
+
+
+function asDate(value) {
+
+  if (value?.toDate) return value.toDate();
+
+  return value ? new Date(value) : null;
+
+}
+
+
+function notice(message) {
+
+  $("notice").textContent = message;
+
+  $("notice").style.display = "block";
+
+}
+
+
+function hideNotice() {
+
+  $("notice").style.display = "none";
+
+}
+
+
+// ========================================
+// ADMIN VERIFICATION
+// ========================================
+
+async function adminAllowed(user) {
+
+  const adminRef = doc(
+    db,
+    "admins",
+    user.uid
+  );
+
+  const adminSnapshot = await getDoc(adminRef);
+
+  if (!adminSnapshot.exists()) {
+
+    throw new Error(
+      "Your Firebase UID does not have an admin document."
+    );
+
+  }
+
+  const adminData = adminSnapshot.data();
+
+  if (
+    adminData.active !== true ||
+    adminData.role !== "admin"
+  ) {
+
+    throw new Error(
+      "Your administrator account must have active:true and role:admin."
+    );
+
+  }
+
+  return adminData;
+
+}
+
+
+// ========================================
+// LOAD DISTRICTS
+// ========================================
+
+async function loadDistricts() {
+
+  const select = $("district");
+
+  select.innerHTML =
+    '<option value="">Loading districts...</option>';
+
+  const snapshot = await getDocs(
+    collection(db, "crmDistricts")
+  );
+
+  const districts = snapshot.docs
+    .map(item => ({
+      id: item.id,
+      ...item.data()
+    }))
+    .filter(item =>
+      item.crmActive !== false &&
+      item.active !== false
+    )
+    .sort((a, b) => {
+
+      const nameA =
+        a.crmDistrictName || a.districtName || a.name || "";
+
+      const nameB =
+        b.crmDistrictName || b.districtName || b.name || "";
+
+      return nameA.localeCompare(nameB);
+
+    });
+
+  select.innerHTML =
+    '<option value="">All districts</option>';
+
+  districts.forEach(district => {
+
+    const option = document.createElement("option");
+
+    option.value = district.id;
+
+    option.textContent =
+      district.crmDistrictName ||
+      district.districtName ||
+      district.name ||
+      district.id;
+
+    select.appendChild(option);
+
+  });
+
+}
+
+
+// ========================================
+// LOAD STUDENT RESPONSES
+// ========================================
+
+async function load() {
+
+  hideNotice();
+
+  $("rows").innerHTML =
+    '<tr><td colspan="10" class="empty">Loading student responses...</td></tr>';
+
+  try {
+
+    const snapshot = await getDocs(
+      collection(db, "studentInterestApplications")
+    );
+
+    records = snapshot.docs.map(item => ({
+      id: item.id,
+      ...item.data()
+    }));
+
+    records.sort((a, b) => {
+
+      const dateA = asDate(a.submittedAt)?.getTime() || 0;
+
+      const dateB = asDate(b.submittedAt)?.getTime() || 0;
+
+      return dateB - dateA;
+
+    });
+
+    render();
+
+  } catch (error) {
+
+    console.error("Student response loading error:", error);
+
+    $("rows").innerHTML =
+      '<tr><td colspan="10" class="empty">Unable to load student responses.</td></tr>';
+
+    notice(
+      error.code === "permission-denied"
+        ? "Firestore denied access to studentInterestApplications. Check administrator read permissions."
+        : "Unable to load student responses. Check Firebase connection."
+    );
+
+  }
+
+}
+
+
+// ========================================
+// DISPLAY STUDENT RESPONSES
+// ========================================
+
+function render() {
+
+  const search =
+    $("search").value.trim().toLowerCase();
+
+  const district =
+    $("district").value;
+
+  const school =
+    $("school").value;
+
+
+  const filteredRecords = records.filter(item => {
+
+    const matchesSearch =
+      !search ||
+      String(item.studentName || "").toLowerCase().includes(search) ||
+      String(item.phone || "").includes(search);
+
+    const matchesDistrict =
+      !district || item.districtId === district;
+
+    const matchesSchool =
+      !school || item.schoolType === school;
+
+    return matchesSearch && matchesDistrict && matchesSchool;
+
+  });
+
+
+  // STATISTICS
+
+  const today = new Date();
+
+  today.setHours(0, 0, 0, 0);
+
+  $("total").textContent = records.length;
+
+  $("today").textContent = records.filter(item => {
+
+    const date = asDate(item.submittedAt);
+
+    return date &&
+      !isNaN(date.getTime()) &&
+      date >= today;
+
+  }).length;
+
+  $("highTarget").textContent = records.filter(
+    item => Number(item.targetMarks) >= 600
+  ).length;
+
+
+  if (!filteredRecords.length) {
+
+    $("rows").innerHTML =
+      '<tr><td colspan="10" class="empty">No matching responses found.</td></tr>';
+
+    return;
+
+  }
+
+
+  // TABLE
+
+  $("rows").innerHTML = filteredRecords.map(item => {
+
+    const date = asDate(item.submittedAt);
+
+    const submitted = date && !isNaN(date.getTime())
+      ? date.toLocaleString("en-IN", {
+          dateStyle: "medium",
+          timeStyle: "short"
+        })
+      : "—";
+
+
+    return `
+      <tr>
+
+        <td>
+          <strong>${esc(item.studentName)}</strong>
+          <div class="sub">${esc(item.phone)}</div>
+        </td>
+
+        <td>${esc(item.districtName)}</td>
+
+        <td>
+          ${item.midTermPercentage == null
+            ? "—"
+            : esc(item.midTermPercentage) + "%"}
+        </td>
+
+        <td>
+          ${item.midTermTotalMarks == null
+            ? "—"
+            : esc(item.midTermTotalMarks) + " / 625"}
+        </td>
+
+        <td>
+          <span class="pill">
+            ${esc(item.targetMarks)} / 625
+          </span>
+        </td>
+
+        <td>${esc(item.schoolType)}</td>
+
+        <td>${esc(item.takingTuition)}</td>
+
+        <td>${esc(item.otherOnlineClasses)}</td>
+
+        <td>${esc(item.dailyStudyCommitment)}</td>
+
+        <td>${esc(submitted)}</td>
+
+      </tr>
+    `;
+
+  }).join("");
+
+}
+
+
+// ========================================
+// AUTHENTICATION LISTENER
+// ========================================
+
+onAuthStateChanged(auth, async user => {
+
+  $("workspace").style.display = "none";
+
+  $("login").style.display = "none";
+
+  if (!user) {
+
+    $("login").style.display = "block";
+
+    $("login").querySelector("p").textContent =
+      "Please sign in using your existing Zenova administrator Google account.";
+
+    $("rows").innerHTML =
+      '<tr><td colspan="10" class="empty">Administrator login required.</td></tr>';
+
+    return;
+
+  }
+
+
+  try {
+
+    currentAdmin = await adminAllowed(user);
+
+    $("login").style.display = "none";
+
+    $("workspace").style.display = "block";
+
+    await loadDistricts();
+
+    await load();
+
+  } catch (error) {
+
+    console.error("Admin access error:", error);
+
+    $("workspace").style.display = "none";
+
+    $("login").style.display = "block";
+
+    $("login").querySelector("p").textContent =
+      error.code === "permission-denied"
+        ? "Firestore denied access to your admin document. Check the admins collection security rules."
+        : error.message;
+
+  }
+
+});
+
+
+// ========================================
+// BUTTONS AND FILTERS
+// ========================================
+
+$("refresh").addEventListener("click", async () => {
+
+  await loadDistricts();
+
+  await load();
+
+});
+
+
+$("search").addEventListener("input", render);
+
+$("district").addEventListener("change", render);
+
+$("school").addEventListener("change", render);
+
+
+$("clear").addEventListener("click", () => {
+
+  $("search").value = "";
+
+  $("district").value = "";
+
+  $("school").value = "";
+
+  render();
+
+});
+
+</script>
