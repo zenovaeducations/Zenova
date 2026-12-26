@@ -1,375 +1,573 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Zenova Learning Platform</title>
+  <meta name="theme-color" content="#10264a">
+  <title>Student Home | Zenova</title>
 
   <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
+    :root {
+      --navy: #10264a;
+      --navy-deep: #0b1b35;
+      --gold: #e8c66c;
+      --gold-soft: #f8edca;
+      --ink: #172033;
+      --muted: #718096;
+      --line: #e7ebf1;
+      --surface: #ffffff;
+      --page: #f5f7fb;
+      --green: #16845b;
+      --shadow: 0 12px 35px rgba(16, 38, 74, .07);
     }
 
+    * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      background: #f7f8fa;
-      color: #171717;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       min-height: 100vh;
+      background: var(--page);
+      color: var(--ink);
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     }
-
-    .topbar {
-      background: white;
-      border-bottom: 1px solid #ededed;
-      padding: 17px 6%;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .logo {
-      font-size: 25px;
-      font-weight: 800;
-      letter-spacing: -1px;
-    }
-
-    .profile {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .profile img {
-      width: 38px;
-      height: 38px;
-      border-radius: 50%;
-      object-fit: cover;
-      background: #eee;
-    }
-
-    .logout {
-      border: 1px solid #ddd;
-      background: white;
-      padding: 9px 13px;
-      border-radius: 8px;
-      cursor: pointer;
-      font-size: 12px;
-    }
-
-    .main {
-      max-width: 1100px;
-      margin: 35px auto;
-      padding: 0 20px;
-    }
-
-    .welcome {
-      background: #171717;
-      color: white;
-      border-radius: 18px;
-      padding: 35px;
-      margin-bottom: 25px;
-    }
-
-    .welcome p {
-      color: #c9c9c9;
-      font-size: 14px;
-      margin-bottom: 10px;
-    }
-
-    .welcome h1 {
-      font-size: 29px;
-      letter-spacing: -0.8px;
-    }
-
-    .welcome .sub {
-      margin-top: 12px;
-      margin-bottom: 0;
-      line-height: 1.5;
-    }
-
-    .section-title {
-      font-size: 19px;
-      margin: 30px 0 15px;
-    }
-
-    .cards {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 15px;
-    }
-
-    .card {
-      background: white;
-      border: 1px solid #ededed;
-      border-radius: 14px;
-      padding: 22px 17px;
-      cursor: pointer;
-      text-align: left;
-      min-height: 130px;
-    }
-
-    .card:hover {
-      border-color: #999;
-      transform: translateY(-2px);
-    }
-
-    .card .emoji {
-      font-size: 25px;
-      margin-bottom: 17px;
-    }
-
-    .card h3 {
-      font-size: 15px;
-      margin-bottom: 6px;
-    }
-
-    .card p {
-      font-size: 12px;
-      color: #777;
-      line-height: 1.5;
-    }
-
-    .announcement {
-      background: white;
-      border: 1px solid #ededed;
-      border-radius: 14px;
-      padding: 22px;
-      margin-top: 15px;
-    }
-
-    .announcement p {
-      color: #777;
-      font-size: 13px;
-      margin-top: 8px;
-    }
+    button { font: inherit; }
+    .hidden { display: none !important; }
 
     #loading {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      color: var(--muted);
       text-align: center;
-      padding: 100px 20px;
-      color: #777;
+    }
+    .loader-dot {
+      width: 9px; height: 9px; display: inline-block; border-radius: 50%;
+      background: var(--gold); margin-right: 9px;
+      box-shadow: 15px 0 var(--navy), 30px 0 #b7c3d5;
+      animation: pulse 1s infinite alternate;
+    }
+    @keyframes pulse { from { opacity: .35; } to { opacity: 1; } }
+
+    .app-shell { min-height: 100vh; }
+    .sidebar {
+      position: fixed; inset: 0 auto 0 0; width: 246px; z-index: 20;
+      background: var(--navy-deep); color: #fff; padding: 25px 16px;
+      display: flex; flex-direction: column;
+    }
+    .brand { display: flex; align-items: center; gap: 11px; padding: 0 10px 30px; }
+    .brand-mark {
+      width: 42px; height: 42px; border-radius: 13px; display: grid; place-items: center;
+      color: var(--gold); border: 1px solid rgba(232,198,108,.42);
+      background: rgba(232,198,108,.09); font-size: 22px;
+    }
+    .brand-name { font-size: 19px; font-weight: 850; letter-spacing: 1.5px; }
+    .brand-sub { color: #aebbd0; font-size: 9px; letter-spacing: 2px; margin-top: 3px; }
+    .nav-label { color: #8192ad; font-size: 10px; font-weight: 750; letter-spacing: 1.5px; padding: 0 12px 10px; }
+    .nav { display: grid; gap: 6px; }
+    .nav button {
+      width: 100%; display: flex; align-items: center; gap: 12px; text-align: left;
+      padding: 12px 13px; border: 0; border-radius: 10px; background: transparent;
+      color: #c5cfde; cursor: pointer; font-size: 13px; transition: .2s;
+    }
+    .nav button:hover, .nav button.active { background: rgba(232,198,108,.12); color: #fff; }
+    .nav button.active { box-shadow: inset 3px 0 var(--gold); }
+    .nav-icon { width: 19px; text-align: center; font-size: 16px; }
+    .sidebar-bottom { margin-top: auto; border-top: 1px solid rgba(255,255,255,.1); padding: 17px 9px 0; }
+    .student-mini { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .avatar {
+      width: 36px; height: 36px; border-radius: 50%; object-fit: cover;
+      background: #dce4ef; flex: 0 0 auto;
+    }
+    .mini-name { font-size: 12px; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .mini-class { color: #9eacc1; font-size: 10px; margin-top: 3px; }
+    .logout {
+      width: 100%; margin-top: 15px; padding: 10px; border: 1px solid rgba(255,255,255,.17);
+      border-radius: 9px; background: transparent; color: #cbd5e1; cursor: pointer; font-size: 11px;
     }
 
+    .main-wrap { margin-left: 246px; min-height: 100vh; }
+    .topbar {
+      height: 72px; position: sticky; top: 0; z-index: 15; background: rgba(255,255,255,.94);
+      backdrop-filter: blur(12px); border-bottom: 1px solid var(--line);
+      display: flex; align-items: center; justify-content: space-between; padding: 0 4.2%;
+    }
+    .topbar-title { font-size: 14px; font-weight: 750; }
+    .topbar-right { display: flex; align-items: center; gap: 16px; }
+    .date-label { color: var(--muted); font-size: 11px; }
+    .top-avatar { width: 36px; height: 36px; border-radius: 50%; object-fit: cover; background: #e7edf5; }
+    .mobile-menu { display: none; border: 0; background: transparent; font-size: 22px; color: var(--navy); cursor: pointer; }
+
+    .content { max-width: 1390px; margin: 0 auto; padding: 30px 4.2% 55px; }
+    .welcome-row { display: flex; justify-content: space-between; align-items: end; gap: 15px; margin-bottom: 20px; }
+    .eyebrow { color: #9a7b2d; font-size: 10px; font-weight: 800; letter-spacing: 1.7px; text-transform: uppercase; margin-bottom: 8px; }
+    h1 { font-size: clamp(23px, 2.4vw, 31px); letter-spacing: -.8px; color: var(--navy); }
+    .welcome-copy { color: var(--muted); font-size: 13px; margin-top: 7px; line-height: 1.55; }
+    .student-code {
+      border: 1px solid #e8dfc6; background: #fffdf7; border-radius: 10px;
+      padding: 10px 13px; color: #7e6527; font-size: 11px; white-space: nowrap;
+    }
+
+    /* Top scrolling announcement banners */
+    .banner-carousel {
+      position: relative; overflow: hidden; min-height: 174px; border-radius: 18px;
+      background: var(--navy); box-shadow: var(--shadow); margin-bottom: 29px;
+    }
+    .banner-track { display: flex; transition: transform .55s cubic-bezier(.2,.7,.2,1); }
+    .banner-slide {
+      min-width: 100%; min-height: 174px; padding: 27px 70px 28px 31px;
+      color: #fff; display: flex; align-items: center; position: relative; overflow: hidden;
+      background: radial-gradient(circle at 88% 15%, rgba(232,198,108,.22), transparent 28%),
+                  linear-gradient(115deg, #0b1b35, #17365f 70%, #24456b);
+    }
+    .banner-slide::after {
+      content: ""; position: absolute; width: 210px; height: 210px; border: 1px solid rgba(232,198,108,.2);
+      border-radius: 50%; right: 6%; top: -75px; box-shadow: 0 0 0 22px rgba(232,198,108,.035), 0 0 0 46px rgba(232,198,108,.025);
+    }
+    .banner-copy { position: relative; z-index: 1; max-width: 680px; }
+    .banner-kicker { color: var(--gold); font-size: 10px; font-weight: 800; letter-spacing: 2px; margin-bottom: 10px; }
+    .banner-slide h2 { font-size: clamp(21px, 2.5vw, 30px); line-height: 1.18; letter-spacing: -.6px; margin-bottom: 9px; }
+    .banner-slide p { color: #d1dbea; font-size: 12px; line-height: 1.55; max-width: 550px; }
+    .banner-cta {
+      display: inline-flex; margin-top: 15px; padding: 9px 14px; border-radius: 8px;
+      background: var(--gold); color: #182844; font-size: 11px; font-weight: 800; text-decoration: none;
+    }
+    .banner-controls { position: absolute; z-index: 3; right: 20px; bottom: 17px; display: flex; align-items: center; gap: 7px; }
+    .banner-arrow {
+      width: 27px; height: 27px; border: 1px solid rgba(255,255,255,.25); border-radius: 50%;
+      background: rgba(255,255,255,.09); color: white; cursor: pointer;
+    }
+    .banner-dots { display: flex; gap: 5px; margin: 0 4px; }
+    .banner-dot { width: 6px; height: 6px; border: 0; border-radius: 9px; background: #8090a7; cursor: pointer; }
+    .banner-dot.active { width: 18px; background: var(--gold); }
+
+    .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 12px; margin: 28px 0 14px; }
+    .section-heading h2 { color: var(--navy); font-size: 17px; letter-spacing: -.25px; }
+    .section-heading p { color: var(--muted); font-size: 11px; margin-top: 5px; }
+    .section-link { border: 0; background: transparent; color: #9a7b2d; font-weight: 750; font-size: 11px; cursor: pointer; }
+
+    .schedule-panel {
+      background: var(--surface); border: 1px solid var(--line); border-radius: 15px;
+      box-shadow: 0 5px 18px rgba(16,38,74,.035); overflow: hidden;
+    }
+    .schedule-top {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 16px 18px; border-bottom: 1px solid var(--line);
+    }
+    .schedule-date { color: var(--muted); font-size: 11px; }
+    .schedule-list { padding: 4px 18px; }
+    .schedule-item {
+      display: grid; grid-template-columns: 76px 3px minmax(0,1fr) auto; gap: 13px;
+      align-items: center; padding: 15px 0; border-bottom: 1px solid #f0f2f6;
+    }
+    .schedule-item:last-child { border-bottom: 0; }
+    .schedule-time { color: var(--navy); font-size: 12px; font-weight: 800; }
+    .schedule-line { align-self: stretch; min-height: 42px; border-radius: 5px; background: #e5c66f; }
+    .schedule-name { font-size: 12px; font-weight: 750; color: #23324a; }
+    .schedule-meta { color: var(--muted); font-size: 10px; margin-top: 5px; }
+    .status {
+      display: inline-flex; align-items: center; gap: 5px; border-radius: 20px;
+      padding: 6px 9px; font-size: 9px; font-weight: 800; text-transform: uppercase; white-space: nowrap;
+      background: #eef2f7; color: #66758b;
+    }
+    .status.live { background: #e6f7ef; color: #08764c; }
+    .status.live::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #0c9b62; }
+    .status.scheduled { background: #fff6df; color: #946b12; }
+    .status.completed { background: #eef1f5; color: #68768a; }
+    .join-btn {
+      border: 0; background: var(--navy); color: #fff; border-radius: 7px;
+      padding: 8px 11px; font-size: 10px; font-weight: 750; cursor: pointer;
+    }
+    .join-btn:disabled { opacity: .45; cursor: not-allowed; }
+    .empty-state { padding: 27px 15px; text-align: center; color: var(--muted); font-size: 12px; line-height: 1.6; }
+    .empty-icon { font-size: 23px; margin-bottom: 8px; }
+
+    .quick-grid { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 13px; }
+    .quick-card {
+      text-align: left; border: 1px solid var(--line); border-radius: 13px; background: #fff;
+      padding: 17px; cursor: pointer; transition: .2s; min-height: 116px;
+    }
+    .quick-card:hover { transform: translateY(-2px); border-color: #d8c27f; box-shadow: var(--shadow); }
+    .quick-icon { width: 34px; height: 34px; display: grid; place-items: center; border-radius: 10px; background: #f7f1df; color: #8e7027; font-size: 17px; margin-bottom: 12px; }
+    .quick-card strong { display: block; font-size: 12px; color: var(--navy); margin-bottom: 5px; }
+    .quick-card span { color: var(--muted); font-size: 10px; line-height: 1.45; }
+
+    .bottom-nav { display: none; }
+    #pageMessage { margin-top: 12px; color: #9a4d22; font-size: 11px; }
+
+    @media (max-width: 980px) {
+      .sidebar { width: 218px; }
+      .main-wrap { margin-left: 218px; }
+      .quick-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
+    }
     @media (max-width: 700px) {
-      .cards {
-        grid-template-columns: repeat(2, 1fr);
+      .sidebar { width: 270px; transform: translateX(-100%); transition: transform .25s; box-shadow: 12px 0 30px rgba(0,0,0,.18); }
+      .sidebar.open { transform: translateX(0); }
+      .main-wrap { margin-left: 0; }
+      .topbar { height: 61px; padding: 0 17px; }
+      .mobile-menu { display: block; }
+      .topbar-title { margin-right: auto; margin-left: 12px; }
+      .date-label { display: none; }
+      .content { padding: 23px 16px 90px; }
+      .welcome-row { align-items: start; flex-direction: column; }
+      .banner-carousel, .banner-slide { min-height: 190px; }
+      .banner-slide { padding: 24px 48px 37px 21px; }
+      .banner-slide::after { right: -95px; }
+      .banner-slide p { max-width: 95%; }
+      .schedule-item { grid-template-columns: 58px 3px minmax(0,1fr); gap: 9px; }
+      .schedule-item .status, .schedule-item .join-btn { grid-column: 3; justify-self: start; }
+      .schedule-item .status { margin-top: -5px; }
+      .quick-grid { gap: 9px; }
+      .quick-card { padding: 13px; min-height: 110px; }
+      .bottom-nav {
+        display: grid; grid-template-columns: repeat(4,1fr); position: fixed; z-index: 18;
+        bottom: 0; left: 0; right: 0; background: rgba(255,255,255,.97); backdrop-filter: blur(12px);
+        border-top: 1px solid var(--line); padding: 8px 5px calc(8px + env(safe-area-inset-bottom));
       }
-
-      .welcome {
-        padding: 27px 22px;
-      }
-
-      .welcome h1 {
-        font-size: 24px;
-      }
-
-      .topbar {
-        padding: 15px 20px;
-      }
+      .bottom-nav button { border: 0; background: transparent; color: #718096; display: grid; gap: 3px; justify-items: center; font-size: 9px; cursor: pointer; }
+      .bottom-nav button.active { color: var(--navy); font-weight: 800; }
+      .bottom-nav b { font-size: 17px; font-weight: 500; }
     }
-
-    @media (max-width: 380px) {
-      .cards {
-        grid-template-columns: 1fr 1fr;
-        gap: 9px;
-      }
-
-      .card {
-        padding: 16px 12px;
-      }
+    @media (max-width: 390px) {
+      .banner-slide h2 { font-size: 20px; }
+      .quick-card span { font-size: 9px; }
+      .schedule-list { padding-left: 12px; padding-right: 12px; }
     }
   </style>
 </head>
 
 <body>
+  <div id="loading"><div><span class="loader-dot"></span>Loading your Zenova dashboard...</div></div>
 
-  <div id="loading">Loading your Zenova dashboard...</div>
-
-  <div id="dashboard" style="display:none;">
-
-    <header class="topbar">
-
-      <div class="logo">ZENOVA</div>
-
-      <div class="profile">
-        <img id="profilePhoto" alt="Student profile">
-
-        <button class="logout" id="logoutButton">
-          Logout
-        </button>
+  <div id="dashboard" class="app-shell hidden">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-mark">Z</div>
+        <div><div class="brand-name">ZENOVA</div><div class="brand-sub">EDUCATIONS</div></div>
       </div>
 
-    </header>
+      <div class="nav-label">STUDENT MENU</div>
+      <nav class="nav" aria-label="Student navigation">
+        <button class="active" data-section="home"><span class="nav-icon">⌂</span>Home</button>
+        <button data-section="learning"><span class="nav-icon">▤</span>My Learning</button>
+        <button data-section="batches"><span class="nav-icon">▣</span>Explore Batches</button>
+        <button data-section="live"><span class="nav-icon">◉</span>Live Classes</button>
+        <button data-section="tests"><span class="nav-icon">✓</span>Tests & Exams</button>
+        <button data-section="materials"><span class="nav-icon">▧</span>Study Materials</button>
+        <button data-section="performance"><span class="nav-icon">▥</span>My Performance</button>
+        <button data-section="ai"><span class="nav-icon">✧</span>Zenova AI</button>
+        <button data-section="profile"><span class="nav-icon">◎</span>My Profile</button>
+      </nav>
 
-    <main class="main">
+      <div class="sidebar-bottom">
+        <div class="student-mini">
+          <img class="avatar" id="sidePhoto" alt="">
+          <div style="min-width:0">
+            <div class="mini-name" id="sideName">Student</div>
+            <div class="mini-class" id="sideClass">Zenova Student</div>
+          </div>
+        </div>
+        <button class="logout" id="logoutButton">Log out of Zenova</button>
+      </div>
+    </aside>
 
-      <section class="welcome">
-        <p>WELCOME BACK</p>
+    <div class="main-wrap">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobileMenu" aria-label="Open menu">☰</button>
+        <div class="topbar-title">Student Dashboard</div>
+        <div class="topbar-right">
+          <span class="date-label" id="todayLabel"></span>
+          <img class="top-avatar" id="profilePhoto" alt="Student profile">
+        </div>
+      </header>
 
-        <h1 id="studentName">Student</h1>
+      <main class="content">
+        <div class="welcome-row">
+          <div>
+            <div class="eyebrow">WELCOME TO YOUR LEARNING SPACE</div>
+            <h1>Good morning, <span id="studentName">Student</span>!</h1>
+            <p class="welcome-copy">Your goals. Your effort. Your future. Let's make today count.</p>
+          </div>
+          <div class="student-code" id="studentCode">ZENOVA STUDENT</div>
+        </div>
 
-        <p class="sub">
-          Your learning journey continues here. Stay consistent and achieve your goals.
-        </p>
-      </section>
+        <!-- Scrolling banners: currently brand messages. Connect admin-managed banners later. -->
+        <section class="banner-carousel" aria-label="Zenova announcements">
+          <div class="banner-track" id="bannerTrack">
+            <article class="banner-slide">
+              <div class="banner-copy">
+                <div class="banner-kicker">ZENOVA SCHOLARS 2027</div>
+                <h2>Your dream deserves your daily effort.</h2>
+                <p>Build a consistent study routine, complete your lessons and move one step closer to your SSLC goal.</p>
+                <a class="banner-cta" href="#todaySchedule">View today's schedule</a>
+              </div>
+            </article>
+            <article class="banner-slide">
+              <div class="banner-copy">
+                <div class="banner-kicker">LEARN • PRACTISE • IMPROVE</div>
+                <h2>Every chapter completed is progress.</h2>
+                <p>Stay on track with your classes, revision sessions and practice tests on Zenova.</p>
+                <a class="banner-cta" href="#todaySchedule">See today's plan</a>
+              </div>
+            </article>
+            <article class="banner-slide">
+              <div class="banner-copy">
+                <div class="banner-kicker">YOUR PREPARATION MATTERS</div>
+                <h2>Small steps. Strong preparation. Big goals.</h2>
+                <p>Attend your scheduled classes and keep your learning journey moving forward.</p>
+                <a class="banner-cta" href="#todaySchedule">Check schedule</a>
+              </div>
+            </article>
+          </div>
+          <div class="banner-controls">
+            <button class="banner-arrow" id="bannerPrev" aria-label="Previous banner">‹</button>
+            <div class="banner-dots" id="bannerDots"></div>
+            <button class="banner-arrow" id="bannerNext" aria-label="Next banner">›</button>
+          </div>
+        </section>
 
-      <h2 class="section-title">Your Learning Space</h2>
+        <section id="todaySchedule">
+          <div class="section-heading">
+            <div><h2>Today's Schedule</h2><p>Your classes planned for today</p></div>
+            <span class="schedule-date" id="scheduleDate"></span>
+          </div>
+          <div class="schedule-panel">
+            <div class="schedule-top">
+              <strong style="font-size:12px;color:var(--navy)">Today's classes</strong>
+              <span class="status scheduled" id="scheduleCount">Loading schedule</span>
+            </div>
+            <div class="schedule-list" id="scheduleList">
+              <div class="empty-state">Loading today's schedule...</div>
+            </div>
+          </div>
+          <p id="pageMessage"></p>
+        </section>
 
-      <section class="cards">
+        <section>
+          <div class="section-heading">
+            <div><h2>Your Learning Space</h2><p>Everything you need for your preparation</p></div>
+          </div>
+          <div class="quick-grid">
+            <button class="quick-card" data-section="learning"><div class="quick-icon">▤</div><strong>My Learning</strong><span>Continue your enrolled batch and lessons.</span></button>
+            <button class="quick-card" data-section="batches"><div class="quick-icon">▣</div><strong>Explore Batches</strong><span>Discover batches available for your class.</span></button>
+            <button class="quick-card" data-section="live"><div class="quick-icon">◉</div><strong>Live Classes</strong><span>View live and recorded classes.</span></button>
+            <button class="quick-card" data-section="tests"><div class="quick-icon">✓</div><strong>Tests & Exams</strong><span>Practise and check your preparation.</span></button>
+          </div>
+        </section>
+      </main>
+    </div>
 
-        <button class="card" id="homeCard">
-          <div class="emoji">🏠</div>
-          <h3>Home</h3>
-          <p>Your learning dashboard</p>
-        </button>
-
-        <button class="card" id="liveCard">
-          <div class="emoji">🔴</div>
-          <h3>Live Classes</h3>
-          <p>Attend your scheduled classes</p>
-        </button>
-
-        <button class="card" id="revisionCard">
-          <div class="emoji">📚</div>
-          <h3>Revision</h3>
-          <p>Revise lessons and chapters</p>
-        </button>
-
-        <button class="card" id="profileCard">
-          <div class="emoji">👤</div>
-          <h3>My Profile</h3>
-          <p>View your student information</p>
-        </button>
-
-      </section>
-
-      <h2 class="section-title">Announcements</h2>
-
-      <section class="announcement">
-        <h3>Welcome to Zenova 2027!</h3>
-        <p>
-          Your student learning platform is ready. Check your dashboard regularly for classes and updates.
-        </p>
-      </section>
-
-    </main>
-
+    <nav class="bottom-nav" aria-label="Mobile navigation">
+      <button class="active" data-section="home"><b>⌂</b>Home</button>
+      <button data-section="learning"><b>▤</b>Learning</button>
+      <button data-section="live"><b>◉</b>Live</button>
+      <button data-section="profile"><b>◎</b>Profile</button>
+    </nav>
   </div>
 
   <script type="module">
+    import { onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
+    import { collection, doc, getDoc, getDocs } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
+    import { learningAuth, learningDb } from "../../firebase/learning-config.js";
 
-    import {
-      onAuthStateChanged,
-      signOut
-    } from "https://www.gstatic.com/firebasejs/12.1.0/firebase-auth.js";
+    const $ = (id) => document.getElementById(id);
+    let bannerIndex = 0;
+    let bannerTimer = null;
+    let currentProfile = null;
 
-    import {
-      doc,
-      getDoc
-    } from "https://www.gstatic.com/firebasejs/12.1.0/firebase-firestore.js";
+    function localDateKey(date = new Date()) {
+      const y = date.getFullYear();
+      const m = String(date.getMonth() + 1).padStart(2, "0");
+      const d = String(date.getDate()).padStart(2, "0");
+      return `${y}-${m}-${d}`;
+    }
 
-    import {
-      learningAuth,
-      learningDb
-    } from "../../firebase/learning-config.js";
+    function formatTime(value) {
+      if (!value) return "Time not set";
+      const [hour, minute] = String(value).split(":").map(Number);
+      if (Number.isNaN(hour) || Number.isNaN(minute)) return value;
+      const date = new Date();
+      date.setHours(hour, minute, 0, 0);
+      return date.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
+    }
 
-    const loading = document.getElementById("loading");
-    const dashboard = document.getElementById("dashboard");
+    function escapeHTML(value) {
+      return String(value ?? "").replace(/[&<>"']/g, (char) => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      })[char]);
+    }
 
-    onAuthStateChanged(learningAuth, async (user) => {
+    function setupBanners() {
+      const track = $("bannerTrack");
+      const slides = [...track.children];
+      const dots = $("bannerDots");
+      dots.innerHTML = slides.map((_, i) =>
+        `<button class="banner-dot ${i === 0 ? "active" : ""}" data-index="${i}" aria-label="Show banner ${i + 1}"></button>`
+      ).join("");
 
+      function show(index) {
+        bannerIndex = (index + slides.length) % slides.length;
+        track.style.transform = `translateX(-${bannerIndex * 100}%)`;
+        [...dots.children].forEach((dot, i) => dot.classList.toggle("active", i === bannerIndex));
+      }
+      function restart() {
+        clearInterval(bannerTimer);
+        bannerTimer = setInterval(() => show(bannerIndex + 1), 5500);
+      }
+
+      $("bannerPrev").addEventListener("click", () => { show(bannerIndex - 1); restart(); });
+      $("bannerNext").addEventListener("click", () => { show(bannerIndex + 1); restart(); });
+      dots.addEventListener("click", (event) => {
+        const button = event.target.closest("[data-index]");
+        if (!button) return;
+        show(Number(button.dataset.index));
+        restart();
+      });
+      const carousel = document.querySelector(".banner-carousel");
+      carousel.addEventListener("mouseenter", () => clearInterval(bannerTimer));
+      carousel.addEventListener("mouseleave", restart);
+      carousel.addEventListener("focusin", () => clearInterval(bannerTimer));
+      carousel.addEventListener("focusout", restart);
+      restart();
+    }
+
+    function renderSchedule(classes) {
+      const list = $("scheduleList");
+      const today = localDateKey();
+      const todaysClasses = classes
+        .filter(item => item.classDate === today && !["draft", "cancelled"].includes(String(item.status || "").toLowerCase()))
+        .sort((a, b) => String(a.startTime || "").localeCompare(String(b.startTime || "")));
+
+      $("scheduleCount").textContent = `${todaysClasses.length} ${todaysClasses.length === 1 ? "CLASS" : "CLASSES"}`;
+      if (!todaysClasses.length) {
+        list.innerHTML = `<div class="empty-state"><div class="empty-icon">▦</div><strong>No classes scheduled for today.</strong><br>Your published classes will appear here when they are scheduled by Zenova.</div>`;
+        return;
+      }
+
+      list.innerHTML = todaysClasses.map(item => {
+        const status = String(item.status || "scheduled").toLowerCase();
+        const isLive = status === "live";
+        const isCompleted = status === "completed";
+        const subject = item.subjectName || "Class";
+        const meta = [item.courseName, item.teacherName].filter(Boolean).join(" · ");
+        const joinUrl = /^https?:\/\//i.test(item.liveUrl || "") ? item.liveUrl : "";
+        const action = isLive && joinUrl
+          ? `<button class="join-btn" data-join="${escapeHTML(joinUrl)}">Join class</button>`
+          : `<span class="status ${isCompleted ? "completed" : "scheduled"}">${isCompleted ? "Completed" : "Upcoming"}</span>`;
+        return `<article class="schedule-item">
+          <div class="schedule-time">${escapeHTML(formatTime(item.startTime))}</div>
+          <div class="schedule-line"></div>
+          <div><div class="schedule-name">${escapeHTML(item.title || subject)}</div><div class="schedule-meta">${escapeHTML(subject)}${meta ? " · " + escapeHTML(meta) : ""}</div></div>
+          <span class="status ${isLive ? "live" : isCompleted ? "completed" : "scheduled"}">${isLive ? "Live now" : isCompleted ? "Completed" : "Scheduled"}</span>
+          ${action}
+        </article>`;
+      }).join("");
+    }
+
+    async function loadTodaysSchedule() {
+      $("scheduleList").innerHTML = "<div class=\"empty-state\">Loading today's schedule...</div>";
+      try {
+        // Uses the same collection and field names as the existing Live Classes Admin page.
+        const snapshot = await getDocs(collection(learningDb, "learningLiveClasses"));
+        renderSchedule(snapshot.docs.map(item => ({ id: item.id, ...item.data() })));
+      } catch (error) {
+        console.error("Today's schedule could not be loaded:", error);
+        $("scheduleCount").textContent = "UNAVAILABLE";
+        $("scheduleList").innerHTML = '<div class="empty-state">We could not load today’s schedule. Please refresh or contact Zenova support if this continues.</div>';
+      }
+    }
+
+    function setupNavigation() {
+      document.querySelectorAll("[data-section]").forEach(button => {
+        button.addEventListener("click", () => {
+          const section = button.dataset.section;
+          document.querySelectorAll(".nav button, .bottom-nav button").forEach(item =>
+            item.classList.toggle("active", item.dataset.section === section)
+          );
+          $("sidebar").classList.remove("open");
+          if (section === "home") {
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          } else {
+            $("pageMessage").textContent = `${button.textContent.trim()} will be connected in the next development step.`;
+            $("todaySchedule").scrollIntoView({ behavior: "smooth", block: "start" });
+          }
+        });
+      });
+      $("mobileMenu").addEventListener("click", () => $("sidebar").classList.toggle("open"));
+      document.addEventListener("click", event => {
+        if (window.innerWidth <= 700 && $("sidebar").classList.contains("open") &&
+            !$("sidebar").contains(event.target) && !$("mobileMenu").contains(event.target)) {
+          $("sidebar").classList.remove("open");
+        }
+      });
+    }
+
+    $("scheduleList").addEventListener("click", event => {
+      const button = event.target.closest("[data-join]");
+      if (button) window.open(button.dataset.join, "_blank", "noopener,noreferrer");
+    });
+
+    $("logoutButton").addEventListener("click", async () => {
+      try {
+        await signOut(learningAuth);
+        window.location.replace("../login/");
+      } catch (error) {
+        console.error("Logout error:", error);
+        alert("Unable to log out. Please try again.");
+      }
+    });
+
+    $("todayLabel").textContent = new Date().toLocaleDateString(undefined, {
+      weekday: "short", day: "numeric", month: "short", year: "numeric"
+    });
+    $("scheduleDate").textContent = new Date().toLocaleDateString(undefined, {
+      weekday: "long", day: "numeric", month: "long"
+    });
+
+    setupBanners();
+    setupNavigation();
+
+    onAuthStateChanged(learningAuth, async user => {
       if (!user) {
         window.location.replace("../login/");
         return;
       }
 
       try {
-
-        const userRef = doc(
-          learningDb,
-          "learningUsers",
-          user.uid
-        );
-
-        const userSnap = await getDoc(userRef);
-
+        const userSnap = await getDoc(doc(learningDb, "learningUsers", user.uid));
         if (!userSnap.exists()) {
           window.location.replace("../onboarding/");
           return;
         }
 
-        const profile = userSnap.data();
-
-        if (profile.accountStatus &&
-            profile.accountStatus !== "active") {
-          loading.textContent =
-            "Your account is inactive. Please contact Zenova support.";
+        currentProfile = userSnap.data();
+        if (currentProfile.accountStatus && currentProfile.accountStatus !== "active") {
+          $("loading").textContent = "Your account is inactive. Please contact Zenova support.";
           return;
         }
-
-        if (profile.onboardingComplete !== true) {
+        if (currentProfile.onboardingComplete !== true) {
           window.location.replace("../onboarding/");
           return;
         }
 
-        document.getElementById("studentName").textContent =
-          profile.studentName || "Student";
+        const name = currentProfile.studentName || "Student";
+        $("studentName").textContent = name;
+        $("sideName").textContent = name;
+        $("sideClass").textContent = currentProfile.className || currentProfile.standard || "Zenova Student";
+        $("studentCode").textContent = currentProfile.studentCode ? `STUDENT CODE: ${currentProfile.studentCode}` : "ZENOVA STUDENT";
 
-        if (profile.profilePhoto) {
-          document.getElementById("profilePhoto").src =
-            profile.profilePhoto;
+        const photo = currentProfile.profilePhoto || user.photoURL || "";
+        if (photo) {
+          $("profilePhoto").src = photo;
+          $("sidePhoto").src = photo;
         }
 
-        loading.style.display = "none";
-        dashboard.style.display = "block";
-
+        $("loading").classList.add("hidden");
+        $("dashboard").classList.remove("hidden");
+        await loadTodaysSchedule();
       } catch (error) {
-
         console.error("Dashboard error:", error);
-
-        loading.textContent =
-          "Unable to load your dashboard. Please refresh.";
-
+        $("loading").textContent = "Unable to load your dashboard. Please refresh.";
       }
-
     });
-
-    document.getElementById("logoutButton").addEventListener(
-      "click",
-      async () => {
-
-        try {
-          await signOut(learningAuth);
-          window.location.replace("../login/");
-        } catch (error) {
-          console.error("Logout error:", error);
-          alert("Unable to logout. Please try again.");
-        }
-
-      }
-    );
-
-    // Temporary navigation placeholders.
-    // We will connect these pages as we build them.
-
-    document.getElementById("homeCard").addEventListener("click", () => {
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    });
-
-    document.getElementById("liveCard").addEventListener("click", () => {
-      alert("Live Classes module will be connected next.");
-    });
-
-    document.getElementById("revisionCard").addEventListener("click", () => {
-      alert("Revision module will be connected soon.");
-    });
-
-    document.getElementById("profileCard").addEventListener("click", () => {
-      alert("Student Profile module will be connected soon.");
-    });
-
   </script>
-
 </body>
 </html>
