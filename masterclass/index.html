@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#071329">
+<title>Zenova Educations | Masterclass Registration</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#071329;--navy2:#102544;--gold:#d8b45b;--gold-light:#f5dfa0;--muted:#aab7cc}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;padding:28px 14px;background:radial-gradient(ellipse at 12% 8%,#17335c 0%,transparent 36%),radial-gradient(ellipse at 90% 90%,#14294b 0%,transparent 35%),var(--navy);color:#fff;font-family:'DM Sans',sans-serif;display:grid;place-items:center}
+.card{width:min(100%,480px);border:1px solid #d8b45b66;border-radius:20px;background:linear-gradient(145deg,#122746f2,#09172df2);padding:30px;box-shadow:0 24px 80px #0006}
+.brand{font:800 17px Manrope,sans-serif;letter-spacing:.5px}.brand span{color:var(--gold)}
+.eyebrow{margin-top:27px;color:var(--gold-light);font-size:10px;font-weight:800;letter-spacing:2px;text-transform:uppercase}
+h1{font:800 29px/1.2 Manrope,sans-serif;margin:10px 0}
+.intro{color:var(--muted);font-size:13px;line-height:1.65;margin:0 0 22px}
+.event{padding:13px 15px;border:1px solid #d8b45b55;border-radius:11px;background:#d8b45b12;color:var(--gold-light);font-size:13px;font-weight:700;margin-bottom:22px}
+label{display:block;font-size:12px;font-weight:700;color:#e5ebf5;margin:0 0 8px}
+.field{margin-bottom:17px}
+input,select{width:100%;height:47px;padding:0 13px;border:1px solid #ffffff2c;border-radius:9px;background:#ffffff0b;color:#fff;font:500 13px 'DM Sans',sans-serif;outline:none}
+input::placeholder{color:#8795ab}
+input:focus,select:focus{border-color:var(--gold);box-shadow:0 0 0 3px #d8b45b1c}
+select option{background:#102544;color:#fff}
+.parent-check{display:flex;gap:11px;align-items:flex-start;padding:14px;border:1px solid #d8b45b55;border-radius:10px;background:#d8b45b10;margin:5px 0 18px}
+.parent-check input{width:18px;height:18px;flex:0 0 18px;margin:1px 0 0;accent-color:#d8b45b}
+.parent-check label{margin:0;color:#f3e6c3;font-size:12px;line-height:1.55;cursor:pointer}
+button{width:100%;height:49px;border:0;border-radius:10px;background:linear-gradient(110deg,#b88c35,#f1d58c,#c59b48);color:#09162c;font:800 12px Manrope,sans-serif;letter-spacing:.7px;cursor:pointer}
+button:disabled{opacity:.65;cursor:wait}
+.note{font-size:10px;line-height:1.6;color:#8795ab;text-align:center;margin:13px 0 0}
+.message{display:none;text-align:center;padding:22px 4px 5px}
+.message h2{font:800 23px Manrope;color:var(--gold-light)}
+.message p{color:var(--muted);font-size:13px;line-height:1.7}
+.error{display:none;color:#ffb6be;background:#7c202c33;border:1px solid #e36a7a66;border-radius:8px;padding:11px;font-size:12px;margin-bottom:14px}
+@media(max-width:420px){.card{padding:23px 19px}h1{font-size:25px}}
+</style>
+</head>
+<body>
+<main class="card">
+  <div class="brand">ZENOVA <span>EDUCATIONS</span></div>
+  <div class="eyebrow">Special student masterclass</div>
+  <h1>Reserve your seat.</h1>
+  <p class="intro">Register for the Zenova Educations masterclass. Enter your details carefully so we can confirm your participation.</p>
+  <div class="event">Tomorrow · 27 December 2026 · 7:30 PM</div>
+
+  <form id="masterclassForm">
+    <div id="errorBox" class="error" role="alert"></div>
+    <div class="field">
+      <label for="studentName">Student name</label>
+      <input id="studentName" name="masterclassname" type="text" maxlength="100" placeholder="Enter your full name" autocomplete="name" required>
+    </div>
+    <div class="field">
+      <label for="studentPhone">Phone number</label>
+      <input id="studentPhone" name="masterclassphonenumber" type="tel" inputmode="numeric" maxlength="10" pattern="[6-9][0-9]{9}" placeholder="10-digit mobile number" autocomplete="tel" required>
+    </div>
+    <div class="field">
+      <label for="district">District</label>
+      <select id="district" name="masterclassdistrict" required>
+        <option value="">Loading districts...</option>
+      </select>
+    </div>
+    <div class="parent-check">
+      <input id="parentJoin" type="checkbox" required>
+      <label for="parentJoin">I confirm that my parent or guardian will also join the masterclass tomorrow at 7:30 PM. Parent/guardian participation is compulsory.</label>
+    </div>
+    <button id="submitButton" type="submit">REGISTER FOR MASTERCLASS</button>
+    <p class="note">Please make sure your parent or guardian is available to attend with you.</p>
+  </form>
+
+  <section id="successMessage" class="message" aria-live="polite">
+    <h2>Registration received!</h2>
+    <p>Your details have been submitted successfully. We look forward to seeing you and your parent/guardian at the masterclass tomorrow at 7:30 PM.</p>
+  </section>
+</main>
+
+<script type="module">
+import { db } from "../firebase/firebase-config.js";
+import {
+  collection,
+  getDocs,
+  addDoc,
+  serverTimestamp
+} from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
+
+const $ = id => document.getElementById(id);
+const districtSelect = $("district");
+let districtRows = [];
+
+function districtName(item) {
+  return item.crmDistrictName || item.districtName || item.name || "Unnamed district";
+}
+
+async function loadDistricts() {
+  try {
+    const snapshot = await getDocs(collection(db, "crmDistricts"));
+    districtRows = snapshot.docs
+      .map(item => ({ id: item.id, ...item.data() }))
+      .filter(item => item.crmActive !== false && item.active !== false)
+      .sort((a, b) => districtName(a).localeCompare(districtName(b)));
+
+    districtSelect.innerHTML = '<option value="">Select your district</option>';
+    districtRows.forEach(item => {
+      const option = document.createElement("option");
+      option.value = item.id;
+      option.textContent = districtName(item);
+      districtSelect.appendChild(option);
+    });
+
+    if (!districtRows.length) {
+      districtSelect.innerHTML = '<option value="">No active districts available</option>';
+    }
+  } catch (error) {
+    console.error("District loading error:", error);
+    districtSelect.innerHTML = '<option value="">Unable to load districts</option>';
+    showError("Could not load the district list. Please refresh the page.");
+  }
+}
+
+function showError(message) {
+  const box = $("errorBox");
+  box.textContent = message;
+  box.style.display = "block";
+}
+
+$("studentPhone").addEventListener("input", event => {
+  event.target.value = event.target.value.replace(/\D/g, "").slice(0, 10);
+});
+
+$("masterclassForm").addEventListener("submit", async event => {
+  event.preventDefault();
+  $("errorBox").style.display = "none";
+
+  const name = $("studentName").value.trim();
+  const phone = $("studentPhone").value.trim();
+  const district = districtRows.find(item => item.id === districtSelect.value);
+
+  if (name.length < 2) return showError("Please enter your full name.");
+  if (!/^[6-9][0-9]{9}$/.test(phone)) return showError("Please enter a valid 10-digit phone number.");
+  if (!district) return showError("Please select your district.");
+  if (!$("parentJoin").checked) return showError("Please confirm that your parent or guardian will join the masterclass.");
+
+  const button = $("submitButton");
+  button.disabled = true;
+  button.textContent = "SUBMITTING...";
+
+  try {
+    const submittedAt = new Date();
+    await addDoc(collection(db, "masterclassRegistrations"), {
+      masterclassname: name,
+      masterclassphonenumber: phone,
+      masterclassdistrict: districtName(district),
+      masterclassdistrictid: district.id,
+      parentswilljoin: true,
+      masterclassdate: "2026-12-27",
+      masterclasstime: "19:30",
+      submittedAt: serverTimestamp(),
+      submittedAtISO: submittedAt.toISOString()
+    });
+
+    $("masterclassForm").style.display = "none";
+    $("successMessage").style.display = "block";
+  } catch (error) {
+    console.error("Masterclass registration error:", error);
+    showError("We could not submit your registration. Please try again.");
+    button.disabled = false;
+    button.textContent = "REGISTER FOR MASTERCLASS";
+  }
+});
+
+loadDistricts();
+</script>
+</body>
+</html>
