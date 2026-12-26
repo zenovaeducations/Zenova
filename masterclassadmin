@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#08162d">
+<title>Zenova | Masterclass Admin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#08162d;--panel:#102440;--panel2:#142b4b;--gold:#d8b45b;--text:#f5f7fb;--muted:#9eacc1;--line:#ffffff18;--green:#3cc995}
+*{box-sizing:border-box}body{margin:0;background:#071329;color:var(--text);font-family:'DM Sans',sans-serif}
+header{padding:22px 28px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:16px;background:#0b1b34}
+.brand{font:800 16px Manrope,sans-serif;letter-spacing:.4px}.brand span{color:var(--gold)}
+.admin{font-size:12px;color:var(--muted);text-align:right}
+main{max-width:1180px;margin:auto;padding:30px 22px 60px}
+.topline{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin-bottom:24px}
+.eyebrow{color:var(--gold);font-size:10px;letter-spacing:1.8px;font-weight:800;text-transform:uppercase}
+h1{font:800 27px Manrope;margin:8px 0 5px}.sub{color:var(--muted);font-size:13px}
+.actions{display:flex;gap:9px;flex-wrap:wrap}
+button{border:1px solid #d8b45b70;background:#d8b45b14;color:var(--gold);padding:10px 14px;border-radius:8px;font:700 11px 'DM Sans';cursor:pointer}
+button.primary{background:linear-gradient(110deg,#b88c35,#f1d58c);color:#0a1830;border:0}
+button:disabled{opacity:.55;cursor:wait}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin-bottom:22px}
+.stat{padding:19px;border:1px solid var(--line);border-radius:13px;background:linear-gradient(145deg,#142b4b,#0e203b);cursor:pointer;text-align:left}
+.stat.active{border-color:var(--gold);box-shadow:0 0 0 2px #d8b45b20}
+.stat .label{font-size:11px;color:var(--muted);font-weight:600}.stat strong{display:block;font:800 29px Manrope;margin-top:8px;color:#fff}.stat small{display:block;color:var(--gold-light,#f0d99d);font-size:10px;margin-top:4px}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 15px}
+input,select{height:40px;border:1px solid var(--line);border-radius:8px;background:#102440;color:#fff;padding:0 12px;font:500 12px 'DM Sans';outline:none}
+input{flex:1;min-width:190px}select{min-width:155px}option{background:#102440}
+.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:13px;background:#0d1e37}
+table{width:100%;border-collapse:collapse;min-width:760px}th,td{padding:14px 13px;text-align:left;border-bottom:1px solid var(--line);font-size:12px}th{font-size:10px;color:var(--gold);letter-spacing:.8px;text-transform:uppercase;background:#142b4b}
+td{color:#e8edf5}tr:last-child td{border-bottom:0}.student{font-weight:700}.muted{color:var(--muted);font-size:11px;margin-top:4px}
+.confirmed{color:#6ce0b2;font-weight:700}.pending{color:#f2ca76;font-weight:700}
+.confirm-btn{padding:8px 12px;font-size:10px}.confirmed-btn{border-color:#3cc99570;color:#6ce0b2;background:#3cc99512}
+.empty{padding:32px;text-align:center;color:var(--muted);font-size:13px}
+.notice{display:none;padding:12px 14px;margin-bottom:14px;border-radius:9px;background:#7d263033;border:1px solid #e46b7b66;color:#ffc1c8;font-size:12px}
+.view-title{font:700 15px Manrope;margin:0 0 12px}.count-pill{color:var(--gold);font-size:11px;margin-left:7px}
+@media(max-width:650px){header{padding:17px}main{padding:24px 13px}.topline{align-items:flex-start;flex-direction:column}.stats{gap:8px}.stat{padding:13px}.stat strong{font-size:24px}.stat .label{font-size:10px}.admin{max-width:130px;overflow-wrap:anywhere}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">ZENOVA <span>EDUCATIONS</span> <span style="color:#fff">/ MASTERCLASS</span></div>
+  <div class="admin"><div id="adminEmail">Checking administrator…</div><button id="logoutBtn" style="margin-top:7px">LOG OUT</button></div>
+</header>
+<main>
+  <div class="topline">
+    <div><div class="eyebrow">Registration management</div><h1>Masterclass registrations</h1><div class="sub">Student registrations for 27 December 2026 · 7:30 PM</div></div>
+    <div class="actions"><button id="refreshBtn" class="primary">REFRESH DATA</button></div>
+  </div>
+  <div id="notice" class="notice"></div>
+  <section class="stats">
+    <button class="stat active" data-view="all"><span class="label">TOTAL REGISTRATIONS</span><strong id="totalCount">—</strong><small>View all students</small></button>
+    <button class="stat" data-view="confirmed"><span class="label">CONFIRMED STUDENTS</span><strong id="confirmedCount">—</strong><small>Click to view confirmed list</small></button>
+    <button class="stat" data-view="pending"><span class="label">AWAITING CONFIRMATION</span><strong id="pendingCount">—</strong><small>Students not yet confirmed</small></button>
+  </section>
+
+  <h2 class="view-title" id="listHeading">All registrations <span class="count-pill" id="visibleCount"></span></h2>
+  <div class="toolbar">
+    <input id="searchInput" type="search" placeholder="Search student name or phone number">
+    <select id="districtFilter"><option value="">All districts</option></select>
+    <select id="statusFilter"><option value="">All statuses</option><option value="confirmed">Confirmed</option><option value="pending">Pending</option></select>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>#</th><th>Student details</th><th>District</th><th>Parent joining</th><th>Submitted</th><th>Status</th><th>Action</th></tr></thead>
+      <tbody id="registrationRows"><tr><td colspan="7" class="empty">Loading registrations…</td></tr></tbody>
+    </table>
+  </div>
+</main>
+
+<script type="module">
+import { onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
+import {
+  collection, doc, getDoc, getDocs, updateDoc, query, orderBy
+} from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
+import { learningAuth, learningDb } from "../../firebase/learning-config.js";
+
+const $ = id => document.getElementById(id);
+let registrations = [];
+let activeView = "all";
+let authorized = false;
+
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, ch => ({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  })[ch]);
+}
+function showNotice(message) {
+  $("notice").textContent = message;
+  $("notice").style.display = "block";
+}
+function isAdmin(data) {
+  if (!data || data.active === false) return false;
+  const roles = ["admin","superadmin","owner","administrator","contentadmin"];
+  return roles.includes(String(data.role || "").toLowerCase()) ||
+    data.permissions?.content === true ||
+    data.permissions?.manageContent === true;
+}
+function formatDate(value, fallback) {
+  let date = value?.toDate ? value.toDate() : (value ? new Date(value) : null);
+  if (!date || Number.isNaN(date.getTime())) return fallback || "—";
+  return date.toLocaleString("en-IN", { day:"2-digit", month:"short", year:"numeric", hour:"2-digit", minute:"2-digit" });
+}
+function isConfirmed(item) {
+  return item.confirmed === true || item.masterclassconfirmed === true;
+}
+function updateStats() {
+  const confirmed = registrations.filter(isConfirmed).length;
+  $("totalCount").textContent = registrations.length;
+  $("confirmedCount").textContent = confirmed;
+  $("pendingCount").textContent = registrations.length - confirmed;
+  document.querySelector('[data-view="all"] .label').textContent = "TOTAL REGISTRATIONS";
+}
+function render() {
+  const search = $("searchInput").value.trim().toLowerCase();
+  const district = $("districtFilter").value;
+  const status = $("statusFilter").value;
+  let rows = registrations.filter(item => {
+    const confirmed = isConfirmed(item);
+    const name = String(item.masterclassname || "").toLowerCase();
+    const phone = String(item.masterclassphonenumber || "");
+    const districtName = String(item.masterclassdistrict || "");
+    return (activeView === "all" || (activeView === "confirmed" ? confirmed : !confirmed)) &&
+      (!search || name.includes(search) || phone.includes(search)) &&
+      (!district || districtName === district) &&
+      (!status || (status === "confirmed" ? confirmed : !confirmed));
+  });
+
+  $("listHeading").innerHTML = `${activeView === "confirmed" ? "Confirmed students" : activeView === "pending" ? "Awaiting confirmation" : "All registrations"} <span class="count-pill">${rows.length} students</span>`;
+  $("visibleCount").textContent = "";
+  if (!rows.length) {
+    $("registrationRows").innerHTML = '<tr><td colspan="7" class="empty">No students found in this list.</td></tr>';
+    return;
+  }
+  $("registrationRows").innerHTML = rows.map((item, index) => {
+    const confirmed = isConfirmed(item);
+    return `<tr>
+      <td>${index + 1}</td>
+      <td><div class="student">${escapeHTML(item.masterclassname || "Name not provided")}</div><div class="muted">${escapeHTML(item.masterclassphonenumber || "No phone number")}</div></td>
+      <td>${escapeHTML(item.masterclassdistrict || "—")}</td>
+      <td>${item.parentswilljoin === true ? "Yes" : "—"}</td>
+      <td>${escapeHTML(formatDate(item.submittedAt, item.submittedAtISO))}</td>
+      <td><span class="${confirmed ? "confirmed" : "pending"}">${confirmed ? "Confirmed" : "Pending"}</span></td>
+      <td><button class="confirm-btn ${confirmed ? "confirmed-btn" : "primary"}" data-confirm="${escapeHTML(item.id)}" ${confirmed ? "disabled" : ""}>${confirmed ? "CONFIRMED ✓" : "CONFIRM"}</button></td>
+    </tr>`;
+  }).join("");
+}
+function populateDistricts() {
+  const values = [...new Set(registrations.map(x => x.masterclassdistrict).filter(Boolean))].sort();
+  const selected = $("districtFilter").value;
+  $("districtFilter").innerHTML = '<option value="">All districts</option>' +
+    values.map(value => `<option value="${escapeHTML(value)}">${escapeHTML(value)}</option>`).join("");
+  $("districtFilter").value = values.includes(selected) ? selected : "";
+}
+async function loadRegistrations() {
+  $("registrationRows").innerHTML = '<tr><td colspan="7" class="empty">Loading registrations…</td></tr>';
+  try {
+    const snapshot = await getDocs(collection(learningDb, "masterclassRegistrations"));
+    registrations = snapshot.docs.map(d => ({ id:d.id, ...d.data() }));
+    registrations.sort((a,b) => {
+      const av = a.submittedAt?.toMillis?.() ?? Date.parse(a.submittedAtISO || "") ?? 0;
+      const bv = b.submittedAt?.toMillis?.() ?? Date.parse(b.submittedAtISO || "") ?? 0;
+      return bv - av;
+    });
+    updateStats();
+    populateDistricts();
+    render();
+  } catch (error) {
+    console.error("Masterclass data load error:", error);
+    showNotice("Could not load registrations. Please check Firestore read permissions for masterclassRegistrations.");
+    $("registrationRows").innerHTML = '<tr><td colspan="7" class="empty">Unable to load registrations.</td></tr>';
+  }
+}
+async function confirmStudent(id, button) {
+  const item = registrations.find(x => x.id === id);
+  if (!item || isConfirmed(item)) return;
+  if (!confirm(`Confirm ${item.masterclassname || "this student"} for the masterclass?`)) return;
+  button.disabled = true;
+  button.textContent = "SAVING…";
+  try {
+    await updateDoc(doc(learningDb, "masterclassRegistrations", id), {
+      confirmed: true,
+      masterclassconfirmed: true,
+      confirmedAt: new Date(),
+      confirmedBy: learningAuth.currentUser?.uid || null
+    });
+    item.confirmed = true;
+    item.masterclassconfirmed = true;
+    updateStats();
+    render();
+  } catch (error) {
+    console.error("Confirmation update error:", error);
+    showNotice("Could not confirm this student. Check Firestore update permissions.");
+    button.disabled = false;
+    button.textContent = "CONFIRM";
+  }
+}
+
+$("registrationRows").addEventListener("click", event => {
+  const button = event.target.closest("[data-confirm]");
+  if (button) confirmStudent(button.dataset.confirm, button);
+});
+document.querySelectorAll("[data-view]").forEach(button => button.addEventListener("click", () => {
+  activeView = button.dataset.view;
+  document.querySelectorAll("[data-view]").forEach(x => x.classList.toggle("active", x === button));
+  $("statusFilter").value = "";
+  render();
+}));
+$("searchInput").addEventListener("input", render);
+$("districtFilter").addEventListener("change", render);
+$("statusFilter").addEventListener("change", render);
+$("refreshBtn").addEventListener("click", loadRegistrations);
+$("logoutBtn").addEventListener("click", async () => {
+  await signOut(learningAuth);
+  location.href = "../../learning/admin/login/";
+});
+
+onAuthStateChanged(learningAuth, async user => {
+  if (!user) {
+    location.href = "../../learning/admin/login/";
+    return;
+  }
+  try {
+    const adminSnap = await getDoc(doc(learningDb, "admins", user.uid));
+    if (!adminSnap.exists() || !isAdmin(adminSnap.data())) {
+      showNotice("You do not have permission to view masterclass registrations.");
+      setTimeout(() => location.href = "../../learning/admin/login/", 1800);
+      return;
+    }
+    authorized = true;
+    $("adminEmail").textContent = user.email || "Administrator";
+    await loadRegistrations();
+  } catch (error) {
+    console.error("Admin verification error:", error);
+    showNotice("Unable to verify administrator access. Check the admins collection permissions.");
+  }
+});
+</script>
+</body>
+</html>
