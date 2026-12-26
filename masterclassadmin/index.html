@@ -129,7 +129,7 @@ function render() {
   });
 
   $("listHeading").innerHTML = `${activeView === "confirmed" ? "Confirmed students" : activeView === "pending" ? "Awaiting confirmation" : "All registrations"} <span class="count-pill">${rows.length} students</span>`;
-  $("visibleCount").textContent = "";
+  // The count is already rendered inside listHeading; do not access the removed visibleCount span.
   if (!rows.length) {
     $("registrationRows").innerHTML = '<tr><td colspan="7" class="empty">No students found in this list.</td></tr>';
     return;
