@@ -1,7 +1,7 @@
 
 import {
   onAuthStateChanged
-} from "https://www.gstatic.com/firebasejs/12.1.0/firebase-auth.js";
+} from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
 
 import {
   doc,
@@ -10,7 +10,7 @@ import {
   collection,
   setDoc,
   serverTimestamp
-} from "https://www.gstatic.com/firebasejs/12.1.0/firebase-firestore.js";
+} from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
 
 import {
   learningAuth,
@@ -48,6 +48,7 @@ const alternatePhone = document.getElementById("alternatePhone");
 const fatherName = document.getElementById("fatherName");
 const motherName = document.getElementById("motherName");
 const district = document.getElementById("district");
+const className = document.getElementById("className");
 
 const midtermMarks = document.getElementById("midtermMarks");
 const targetMarks = document.getElementById("targetMarks");
@@ -236,6 +237,11 @@ document.getElementById("next1").addEventListener("click", () => {
 
   if (!motherName.value.trim()) {
     showError("error1", "Please enter the mother's name.");
+    return;
+  }
+
+  if (!className.value) {
+    showError("error1", "Please select your current class.");
     return;
   }
 
@@ -549,6 +555,9 @@ finishButton.addEventListener("click", async () => {
       motherName: motherName.value.trim(),
 
       district: district.value,
+
+      className: className.value,
+      standard: className.value,
 
       midtermMarks: Number(midtermMarks.value),
 
