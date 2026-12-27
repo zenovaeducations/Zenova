@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -6,579 +5,111 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#14243A">
 <title>Batch Payment | Zenova Educations</title>
-
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#f4f6fa;color:#17243a;font-family:Inter,Arial,sans-serif}
-header{background:#14243a;color:white;padding:20px 5%;display:flex;justify-content:space-between;align-items:center}
-.brand{font-weight:800;letter-spacing:2px;color:#dfbd66}
-header a{color:white;text-decoration:none;font-size:13px}
-main{max-width:760px;margin:30px auto;padding:0 16px}
-.card{background:white;border:1px solid #e5eaf1;border-radius:15px;padding:22px;margin-bottom:18px}
-h1{font-size:24px;margin:0 0 8px}
-h2{font-size:17px;margin:0 0 12px}
-.muted{font-size:13px;color:#718096;line-height:1.7}
-.batch{background:#f8f9fc;padding:14px;border-radius:10px;margin-top:15px}
-.qr-wrap{text-align:center;padding:15px}
-.qr{width:min(100%,310px);max-height:350px;object-fit:contain;border:1px solid #e5eaf1;border-radius:12px;padding:10px;background:white}
-label{display:block;font-size:13px;font-weight:700;margin:17px 0 7px}
-input{width:100%;padding:12px;border:1px solid #dce2eb;border-radius:8px;font:inherit}
-button{border:0;border-radius:8px;padding:13px 18px;background:#14243a;color:white;font-weight:700;cursor:pointer;width:100%;margin-top:16px}
-button:disabled{opacity:.5;cursor:not-allowed}
-.gold{color:#14243a;background:#d9b75c}
-.download{max-width:310px;margin:12px auto 0}
-.message{display:none;padding:13px;border-radius:8px;margin-top:15px;font-size:13px;line-height:1.6}
-.message.show{display:block}
-.success{background:#e8f7ed;color:#17653a}
-.error{background:#fff0f0;color:#a22}
-.notice{background:#fff8e6;border:1px solid #f1dfad;padding:13px;border-radius:9px;font-size:12px;line-height:1.6;color:#72551a}
-.hidden{display:none!important}
-.upload-box{border:2px dashed #d6dce6;border-radius:12px;padding:20px;text-align:center;background:#fafbfe}
-.upload-box input{border:0;padding:8px;background:transparent}
-.proof-preview{max-width:100%;max-height:300px;object-fit:contain;margin-top:12px;border-radius:10px}
-.status{display:inline-block;background:#fff3d6;color:#805b08;padding:6px 11px;border-radius:20px;font-size:12px;font-weight:700}
+*{box-sizing:border-box}body{margin:0;background:#f4f6fa;color:#17243a;font-family:Inter,Arial,sans-serif}header{background:#14243a;color:white;padding:20px 5%;display:flex;justify-content:space-between;align-items:center}.brand{font-weight:800;letter-spacing:2px;color:#dfbd66}header a{color:white;text-decoration:none;font-size:13px}main{max-width:760px;margin:30px auto;padding:0 16px}.card{background:white;border:1px solid #e5eaf1;border-radius:15px;padding:22px;margin-bottom:18px}h1{font-size:24px;margin:0 0 8px}h2{font-size:17px;margin:0 0 12px}.muted{font-size:13px;color:#718096;line-height:1.7}.batch{background:#f8f9fc;padding:14px;border-radius:10px;margin-top:15px}.qr-wrap{text-align:center;padding:15px}.qr{width:min(100%,310px);max-height:350px;object-fit:contain;border:1px solid #e5eaf1;border-radius:12px;padding:10px;background:white}label{display:block;font-size:13px;font-weight:700;margin:16px 0 7px}input{width:100%;padding:12px;border:1px solid #dce2eb;border-radius:8px;font:inherit}button{border:0;border-radius:8px;padding:13px 18px;background:#14243a;color:white;font-weight:700;cursor:pointer;width:100%;margin-top:16px}button:disabled{opacity:.5;cursor:not-allowed}.gold{color:#14243a;background:#d9b75c}.download{max-width:310px;margin:12px auto 0}.notice{background:#fff8e6;border:1px solid #f1dfad;padding:13px;border-radius:9px;font-size:12px;line-height:1.6;color:#72551a}.message{display:none;padding:13px;border-radius:8px;margin-top:15px;font-size:13px;line-height:1.6}.message.show{display:block}.success{background:#e8f7ed;color:#17653a}.error{background:#fff0f0;color:#a22}.hidden{display:none!important}.upload-box{border:2px dashed #d6dce6;border-radius:12px;padding:18px;text-align:center;background:#fafbfe}.upload-box input{border:0;padding:8px;background:transparent}.proof-preview{max-width:100%;max-height:300px;object-fit:contain;margin-top:12px;border-radius:10px}.status{display:inline-block;padding:7px 12px;border-radius:20px;font-size:12px;font-weight:800}.pending{background:#fff2d5;color:#815b08}.rejected{background:#fde8e8;color:#a22}.approved{background:#e5f6eb;color:#17663a}.reason{margin-top:12px;padding:12px;background:#fff4f4;border-radius:9px;color:#982d2d;font-size:13px;line-height:1.6}
 </style>
 </head>
-
 <body>
-
-<header>
-  <div class="brand">ZENOVA EDUCATIONS</div>
-  <a href="../">← Back to batches</a>
-</header>
-
+<header><div class="brand">ZENOVA EDUCATIONS</div><a href="../">← Back to batches</a></header>
 <main>
-
   <div class="card">
-    <h1>Complete Your Batch Payment</h1>
-    <p class="muted">Follow the steps below to complete your admission payment.</p>
-
-    <div class="batch">
-      <div class="muted">SELECTED BATCH</div>
-      <strong id="courseTitle">Loading batch...</strong>
-      <div class="muted" id="courseClass"></div>
-      <div class="muted" id="academicYear"></div>
-    </div>
+    <h1>Batch Payment</h1>
+    <p class="muted">Complete the payment steps for your selected Zenova batch.</p>
+    <div class="batch"><div class="muted">SELECTED BATCH</div><strong id="courseTitle">Loading batch...</strong><div class="muted" id="courseClass"></div><div class="muted" id="academicYear"></div></div>
   </div>
 
-  <!-- PAYMENT QR -->
-  <div class="card">
+  <div id="stateCard" class="card hidden">
+    <h2 id="stateTitle">Payment status</h2>
+    <span id="stateBadge" class="status pending">PENDING</span>
+    <p id="stateText" class="muted"></p>
+    <div id="rejectionReason" class="reason hidden"></div>
+    <button id="backToBatches" class="gold">Back to Explore Batches</button>
+  </div>
+
+  <div id="paymentCard" class="card">
     <h2>Step 1 — Scan and Pay</h2>
-
-    <div class="qr-wrap">
-      <img id="paymentQR" class="qr hidden" alt="Batch payment QR code">
-
-      <p id="qrStatus" class="muted">Loading payment QR code...</p>
-
-      <button id="downloadQR" class="gold download hidden">
-        Download QR Code
-      </button>
-    </div>
-
-    <div class="notice">
-      Download the QR code to your phone. Open your UPI application, scan the QR code from your gallery, and complete the payment. Verify the recipient and amount before paying.
-    </div>
+    <div class="qr-wrap"><img id="paymentQR" class="qr hidden" alt="Batch payment QR"><p id="qrStatus" class="muted">Loading payment QR...</p><button id="downloadQR" class="gold download hidden">Download QR Code</button></div>
+    <div class="notice">Download the QR code, open your UPI application and complete the payment. Before confirming, verify the recipient name and amount displayed in your UPI app.</div>
   </div>
 
-  <!-- PAYMENT SCREENSHOT -->
-  <div class="card" id="submissionCard">
-
+  <div id="submissionCard" class="card">
     <h2>Step 2 — Upload Payment Screenshot</h2>
-
-    <p class="muted">
-      After making the payment, upload a clear screenshot showing the successful transaction.
-    </p>
-
-    <div class="upload-box">
-      <strong>Select Payment Screenshot</strong>
-      <p class="muted">JPG, PNG or WEBP image. Maximum 5 MB.</p>
-
-      <input
-        type="file"
-        id="paymentScreenshot"
-        accept="image/jpeg,image/png,image/webp"
-      >
-
-      <img
-        id="proofPreview"
-        class="proof-preview hidden"
-        alt="Payment screenshot preview"
-      >
-    </div>
-
-    <h2 style="margin-top:25px">Step 3 — Transaction Details</h2>
-
-    <label for="transactionId">
-      UPI Transaction / UTR Reference ID *
-    </label>
-
-    <input
-      id="transactionId"
-      type="text"
-      maxlength="100"
-      placeholder="Enter your transaction reference ID"
-    >
-
-    <label for="payerName">
-      Name of person who made the payment
-    </label>
-
-    <input
-      id="payerName"
-      type="text"
-      maxlength="100"
-      placeholder="Enter payer name"
-    >
-
-    <button id="submitButton" class="gold" disabled>
-      Submit Payment for Verification
-    </button>
-
+    <p class="muted">Upload a clear screenshot showing successful payment. If your previous payment was rejected, you can submit a corrected payment proof here.</p>
+    <div class="upload-box"><strong>Select Payment Screenshot</strong><p class="muted">JPG, PNG or WEBP · Maximum 5 MB</p><input type="file" id="paymentScreenshot" accept="image/jpeg,image/png,image/webp"><img id="proofPreview" class="proof-preview hidden" alt="Payment screenshot preview"></div>
+    <label for="transactionId">UPI Transaction / UTR Reference ID *</label>
+    <input id="transactionId" type="text" maxlength="100" placeholder="Enter transaction reference ID">
+    <label for="payerName">Name of person who made the payment</label>
+    <input id="payerName" type="text" maxlength="100" placeholder="Enter payer name">
+    <button id="submitButton" class="gold" disabled>Submit Payment for Verification</button>
     <div id="message" class="message"></div>
-
   </div>
-
-  <div class="card">
-    <h2>Payment Verification</h2>
-    <span class="status">Pending Verification</span>
-    <p class="muted">
-      After submission, the Zenova team will verify your transaction and payment screenshot. Your admission will be confirmed only after successful verification.
-    </p>
-  </div>
-
 </main>
-
 <script type="module">
-
-import {
-  onAuthStateChanged
-} from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
-
-import {
-  doc,
-  getDoc,
-  addDoc,
-  collection,
-  serverTimestamp
-} from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
-
-import {
-  learningAuth,
-  learningDb
-} from "../../../../firebase/learning-config.js";
-
-const IMGBB_API_KEY = "4f7dccfee75e17a570a261e6d5d872db";
-
-const $ = id => document.getElementById(id);
-
-const params = new URLSearchParams(location.search);
-const batchId = params.get("batchId");
-
-let currentUser = null;
-let batch = null;
-let paymentQR = null;
-let studentProfile = null;
-let screenshotFile = null;
-
-function showMessage(text,type="success"){
-  $("message").textContent = text;
-  $("message").className = "message show " + type;
+import {onAuthStateChanged} from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
+import {doc,getDoc,addDoc,collection,getDocs,query,where,serverTimestamp} from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
+import {learningAuth,learningDb} from "../../../../firebase/learning-config.js";
+const IMGBB_API_KEY="4f7dccfee75e17a570a261e6d5d872db";
+const $=id=>document.getElementById(id);const batchId=new URLSearchParams(location.search).get("batchId");
+let currentUser=null,batch=null,studentProfile={},paymentQR=null,screenshotFile=null;
+function showMessage(text,type="success"){$("message").textContent=text;$("message").className="message show "+type;}
+function millis(v){return v?.toMillis?.()||0;}
+function back(){location.href="../";}
+$("backToBatches").onclick=back;
+async function latestSubmission(){
+ const snap=await getDocs(query(collection(learningDb,"learningPaymentSubmissions"),where("uid","==",currentUser.uid),where("courseId","==",batchId)));
+ const items=snap.docs.map(d=>({id:d.id,...d.data()}));
+ items.sort((a,b)=>millis(b.submittedAt)-millis(a.submittedAt));
+ return items[0]||null;
 }
-
-// =====================================
-// LOAD BATCH AND PAYMENT QR
-// =====================================
-
-async function loadPaymentPage(){
-
-  if(!batchId){
-    throw new Error(
-      "Batch ID is missing. Return to Explore Batches and select a batch again."
-    );
-  }
-
-  const [courseSnap,qrSnap,profileSnap] = await Promise.all([
-
-    getDoc(doc(learningDb,"learningCourses",batchId)),
-
-    getDoc(doc(learningDb,"learningBatchPaymentQRs",batchId)),
-
-    getDoc(doc(learningDb,"learningUsers",currentUser.uid))
-
-  ]);
-
-  if(!courseSnap.exists()){
-    throw new Error("This batch could not be found.");
-  }
-
-  batch = {
-    id:courseSnap.id,
-    ...courseSnap.data()
-  };
-
-  if(String(batch.status || "").toLowerCase() !== "published"){
-    throw new Error("This batch is not currently open for admission.");
-  }
-
-  studentProfile = profileSnap.exists()
-    ? profileSnap.data()
-    : {};
-
-  const studentClass =
-    studentProfile.className ||
-    studentProfile.standard ||
-    "";
-
-  if(
-    studentClass &&
-    batch.className &&
-    studentClass.toLowerCase() !== batch.className.toLowerCase()
-  ){
-    throw new Error(
-      "This batch is not listed for your registered class."
-    );
-  }
-
-  $("courseTitle").textContent = batch.title || "Selected batch";
-  $("courseClass").textContent = batch.className || "";
-  $("academicYear").textContent = batch.academicYear || "";
-
-  if(!qrSnap.exists()){
-    $("qrStatus").textContent =
-      "Payment QR has not been added for this batch. Please contact Zenova support.";
-
-    $("submissionCard").classList.add("hidden");
-    return;
-  }
-
-  paymentQR = qrSnap.data();
-
-  const imageURL =
-    paymentQR.qrDisplayUrl ||
-    paymentQR.qrImageUrl;
-
-  if(!imageURL){
-    throw new Error("The payment QR image is unavailable.");
-  }
-
-  $("paymentQR").src = imageURL;
-  $("paymentQR").classList.remove("hidden");
-  $("downloadQR").classList.remove("hidden");
-
-  $("qrStatus").textContent =
-    "Your batch payment QR code is ready.";
-
-  validateSubmission();
+function showState(type,submission){
+ $("stateCard").classList.remove("hidden");$("paymentCard").classList.add("hidden");$("submissionCard").classList.add("hidden");
+ const badge=$("stateBadge");badge.className="status "+type;badge.textContent=type.toUpperCase();
+ if(type==="pending"){$("stateTitle").textContent="Payment verification in progress";$ ("stateText").textContent="We have received your payment screenshot and transaction details. Please wait while the Zenova team verifies your payment. You cannot upload another screenshot while this submission is pending.";}
+ if(type==="approved"){$("stateTitle").textContent="Payment verified successfully";$ ("stateText").textContent="Your payment has been approved and batch access has been granted. Return to Explore Batches and select Start Learning.";}
+ if(type==="rejected"){$("stateTitle").textContent="Payment was rejected";$ ("stateText").textContent="Your previous payment proof was not approved. Please review the reason below and submit a new, clear payment screenshot.";if(submission?.rejectionReason){$("rejectionReason").textContent="Reason: "+submission.rejectionReason;$("rejectionReason").classList.remove("hidden");}}
+ $("backToBatches").textContent="Back to Explore Batches";
 }
-
-// =====================================
-// DOWNLOAD QR CODE
-// =====================================
-
-$("downloadQR").addEventListener("click",async()=>{
-
-  const imageURL =
-    paymentQR?.qrImageUrl ||
-    paymentQR?.qrDisplayUrl;
-
-  if(!imageURL) return;
-
-  const button = $("downloadQR");
-  button.disabled = true;
-  button.textContent = "Preparing download...";
-
-  try{
-
-    const response = await fetch(imageURL);
-
-    if(!response.ok){
-      throw new Error("Could not download the QR image.");
-    }
-
-    const blob = await response.blob();
-    const blobURL = URL.createObjectURL(blob);
-
-    const link = document.createElement("a");
-    link.href = blobURL;
-    link.download = "Zenova-Batch-Payment-QR.png";
-
-    document.body.appendChild(link);
-    link.click();
-    link.remove();
-
-    URL.revokeObjectURL(blobURL);
-
-  }catch(error){
-
-    console.error("QR download error:",error);
-
-    // Fallback: open the image so the student can save it.
-    window.open(imageURL,"_blank");
-
-    showMessage(
-      "The QR image was opened separately. Use your browser's Save Image option.",
-      "error"
-    );
-
-  }finally{
-
-    button.disabled = false;
-    button.textContent = "Download QR Code";
-
-  }
-
-});
-
-// =====================================
-// SCREENSHOT SELECTION AND PREVIEW
-// =====================================
-
-$("paymentScreenshot").addEventListener("change",()=>{
-
-  const file = $("paymentScreenshot").files[0];
-
-  screenshotFile = null;
-
-  $("proofPreview").classList.add("hidden");
-
-  if(!file){
-    validateSubmission();
-    return;
-  }
-
-  const allowedTypes = [
-    "image/jpeg",
-    "image/png",
-    "image/webp"
-  ];
-
-  if(!allowedTypes.includes(file.type)){
-    showMessage("Please select a JPG, PNG or WEBP image.","error");
-    $("paymentScreenshot").value = "";
-    validateSubmission();
-    return;
-  }
-
-  if(file.size > 5 * 1024 * 1024){
-    showMessage("Screenshot must be smaller than 5 MB.","error");
-    $("paymentScreenshot").value = "";
-    validateSubmission();
-    return;
-  }
-
-  screenshotFile = file;
-
-  const previewURL = URL.createObjectURL(file);
-
-  $("proofPreview").src = previewURL;
-  $("proofPreview").classList.remove("hidden");
-
-  showMessage("Payment screenshot selected successfully.");
-
-  validateSubmission();
-
-});
-
-// =====================================
-// FORM VALIDATION
-// =====================================
-
-$("transactionId").addEventListener("input",validateSubmission);
-
-function validateSubmission(){
-
-  const hasTransaction =
-    $("transactionId").value.trim().length > 0;
-
-  const hasScreenshot = !!screenshotFile;
-
-  $("submitButton").disabled =
-    !currentUser ||
-    !batch ||
-    !paymentQR ||
-    !hasTransaction ||
-    !hasScreenshot;
-
+async function uploadScreenshot(file){const form=new FormData();form.append("image",file);const response=await fetch(`https://api.imgbb.com/1/upload?key=${IMGBB_API_KEY}`,{method:"POST",body:form});const result=await response.json();if(!response.ok||!result.success)throw new Error(result.error?.message||"Screenshot upload failed.");return {url:result.data.url,displayUrl:result.data.display_url||result.data.url};}
+async function loadPage(){
+ if(!batchId)throw new Error("Batch ID is missing. Return to Explore Batches and select a batch again.");
+ const [courseSnap,qrSnap,profileSnap,enrollmentSnap]=await Promise.all([
+  getDoc(doc(learningDb,"learningCourses",batchId)),getDoc(doc(learningDb,"learningBatchPaymentQRs",batchId)),getDoc(doc(learningDb,"learningUsers",currentUser.uid)),getDoc(doc(learningDb,"learningBatchEnrollments",`${currentUser.uid}_${batchId}`))
+ ]);
+ if(!courseSnap.exists())throw new Error("This batch could not be found.");batch={id:courseSnap.id,...courseSnap.data()};
+ if(String(batch.status||"").toLowerCase()!=="published")throw new Error("This batch is not currently open for admission.");
+ studentProfile=profileSnap.exists()?profileSnap.data():{};const studentClass=studentProfile.className||studentProfile.standard||"";
+ if(studentClass&&batch.className&&studentClass.toLowerCase()!==batch.className.toLowerCase())throw new Error("This batch is not listed for your registered class.");
+ $("courseTitle").textContent=batch.title||"Selected batch";$("courseClass").textContent=batch.className||"";$("academicYear").textContent=batch.academicYear||"";
+ if(enrollmentSnap.exists()&&(enrollmentSnap.data().accessGranted===true||enrollmentSnap.data().status==="active")){showState("approved");return;}
+ const previous=await latestSubmission();
+ const previousStatus=String(previous?.status||"").toLowerCase();
+ if(previousStatus==="pending"){showState("pending",previous);return;}
+ if(previousStatus==="approved"){showState("approved",previous);return;}
+ if(previousStatus==="rejected"){
+  $("stateCard").classList.remove("hidden");$("stateTitle").textContent="Previous payment rejected";$("stateBadge").className="status rejected";$("stateBadge").textContent="REJECTED";$("stateText").textContent="You may submit a new payment proof after reviewing the rejection reason.";
+  if(previous.rejectionReason){$("rejectionReason").textContent="Reason: "+previous.rejectionReason;$("rejectionReason").classList.remove("hidden");}
+  $("stateCard").querySelector("#backToBatches").textContent="Back to Explore Batches";
+ }
+ if(!qrSnap.exists()){$("qrStatus").textContent="Payment QR has not been configured for this batch. Please contact Zenova.";$("submissionCard").classList.add("hidden");return;}
+ paymentQR=qrSnap.data();const imageURL=paymentQR.qrImageUrl||paymentQR.qrDisplayUrl;if(!imageURL)throw new Error("Payment QR image is unavailable.");
+ $("paymentQR").src=imageURL;$("paymentQR").classList.remove("hidden");$("downloadQR").classList.remove("hidden");$("qrStatus").textContent="Your batch payment QR code is ready.";
+ $("paymentCard").classList.remove("hidden");$("submissionCard").classList.remove("hidden");validateForm();
 }
-
-// =====================================
-// UPLOAD SCREENSHOT TO IMGBB
-// =====================================
-
-async function uploadScreenshot(file){
-
-  const formData = new FormData();
-
-  formData.append("image",file);
-
-  const response = await fetch(
-    `https://api.imgbb.com/1/upload?key=${IMGBB_API_KEY}`,
-    {
-      method:"POST",
-      body:formData
-    }
-  );
-
-  const result = await response.json();
-
-  if(!response.ok || !result.success){
-    throw new Error(
-      result.error?.message ||
-      "Payment screenshot upload failed."
-    );
-  }
-
-  return {
-    url:result.data.url,
-    displayUrl:result.data.display_url || result.data.url
-  };
-
-}
-
-// =====================================
-// SUBMIT PAYMENT
-// =====================================
-
-$("submitButton").addEventListener("click",async()=>{
-
-  const transactionId =
-    $("transactionId").value.trim();
-
-  const payerName =
-    $("payerName").value.trim();
-
-  if(!transactionId){
-    showMessage("Enter your UPI transaction reference ID.","error");
-    return;
-  }
-
-  if(!screenshotFile){
-    showMessage("Please upload your payment screenshot.","error");
-    return;
-  }
-
-  if(!currentUser || !batch || !paymentQR){
-    showMessage("Payment details are not ready. Refresh and try again.","error");
-    return;
-  }
-
-  const button = $("submitButton");
-
-  button.disabled = true;
-  button.textContent = "Uploading screenshot...";
-
-  try{
-
-    // Upload screenshot first.
-    const screenshot = await uploadScreenshot(screenshotFile);
-
-    button.textContent = "Submitting payment details...";
-
-    // Save payment submission in Firestore.
-    await addDoc(
-      collection(learningDb,"learningPaymentSubmissions"),
-      {
-
-        uid:currentUser.uid,
-
-        studentName:
-          studentProfile.studentName ||
-          currentUser.displayName ||
-          "",
-
-        studentPhone:
-          studentProfile.phone ||
-          "",
-
-        studentEmail:
-          currentUser.email ||
-          "",
-
-        courseId:batch.id,
-
-        courseTitle:batch.title || "",
-
-        className:batch.className || "",
-
-        transactionId,
-
-        payerName,
-
-        paymentScreenshotUrl:screenshot.url,
-
-        paymentScreenshotDisplayUrl:screenshot.displayUrl,
-
-        status:"pending",
-
-        submittedAt:serverTimestamp()
-
-      }
-    );
-
-    showMessage(
-      "Payment submitted successfully! Your screenshot and transaction details have been sent to Zenova for verification."
-    );
-
-    $("transactionId").value = "";
-    $("payerName").value = "";
-    $("paymentScreenshot").value = "";
-
-    $("proofPreview").classList.add("hidden");
-
-    screenshotFile = null;
-
-    $("submitButton").textContent = "Payment Submitted";
-
-  }catch(error){
-
-    console.error("Payment submission error:",error);
-
-    showMessage(
-      "Submission failed: " + error.message,
-      "error"
-    );
-
-    button.disabled = false;
-    button.textContent = "Submit Payment for Verification";
-
-  }
-
-});
-
-// =====================================
-// AUTHENTICATION
-// =====================================
-
-onAuthStateChanged(learningAuth,async user=>{
-
-  if(!user){
-    location.replace("../../../login/");
-    return;
-  }
-
-  currentUser = user;
-
-  try{
-
-    await loadPaymentPage();
-
-  }catch(error){
-
-    console.error(error);
-
-    $("courseTitle").textContent =
-      "Unable to load payment page";
-
-    $("qrStatus").textContent =
-      error.message;
-
-    $("submissionCard").classList.add("hidden");
-
-  }
-
-});
-
+$("downloadQR").onclick=async()=>{const url=paymentQR?.qrImageUrl||paymentQR?.qrDisplayUrl;if(!url)return;const btn=$("downloadQR");btn.disabled=true;try{const r=await fetch(url);if(!r.ok)throw new Error("download failed");const blob=await r.blob();const objectURL=URL.createObjectURL(blob);const a=document.createElement("a");a.href=objectURL;a.download="Zenova-Batch-Payment-QR.png";document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(objectURL);}catch(e){window.open(url,"_blank");}finally{btn.disabled=false;}};
+$("paymentScreenshot").onchange=()=>{const file=$("paymentScreenshot").files[0];screenshotFile=null;$("proofPreview").classList.add("hidden");if(!file){validateForm();return;}if(!["image/jpeg","image/png","image/webp"].includes(file.type)){showMessage("Select a JPG, PNG or WEBP image.","error");$("paymentScreenshot").value="";validateForm();return;}if(file.size>5*1024*1024){showMessage("Screenshot must be 5 MB or smaller.","error");$("paymentScreenshot").value="";validateForm();return;}screenshotFile=file;$("proofPreview").src=URL.createObjectURL(file);$("proofPreview").classList.remove("hidden");validateForm();};
+$("transactionId").oninput=validateForm;
+function validateForm(){$("submitButton").disabled=!(currentUser&&batch&&paymentQR&&screenshotFile&&$("transactionId").value.trim());}
+$("submitButton").onclick=async()=>{
+ const transactionId=$("transactionId").value.trim();if(!transactionId||!screenshotFile)return;const btn=$("submitButton");btn.disabled=true;btn.textContent="Uploading screenshot...";
+ try{
+  const proof=await uploadScreenshot(screenshotFile);btn.textContent="Submitting for verification...";
+  await addDoc(collection(learningDb,"learningPaymentSubmissions"),{uid:currentUser.uid,studentName:studentProfile.studentName||currentUser.displayName||"",studentPhone:studentProfile.phone||"",studentEmail:currentUser.email||"",courseId:batch.id,courseTitle:batch.title||"",className:batch.className||"",transactionId,payerName:$("payerName").value.trim(),paymentScreenshotUrl:proof.url,paymentScreenshotDisplayUrl:proof.displayUrl,status:"pending",batchAccess:false,accessGranted:false,submittedAt:serverTimestamp()});
+  // Return to Explore Batches; its course cards will now show Verification Pending.
+  $("stateCard").classList.remove("hidden");$("stateTitle").textContent="Payment submitted successfully";$("stateBadge").className="status pending";$("stateBadge").textContent="PENDING VERIFICATION";$("stateText").textContent="Your payment screenshot has been submitted. Returning you to Explore Batches, where this batch will show Verification Pending.";$("paymentCard").classList.add("hidden");$("submissionCard").classList.add("hidden");
+  setTimeout(()=>location.replace("../?payment=waiting"),1400);
+ }catch(error){console.error(error);showMessage("Submission failed: "+error.message,"error");btn.disabled=false;btn.textContent="Submit Payment for Verification";}
+};
+onAuthStateChanged(learningAuth,async user=>{if(!user){location.replace("../../../login/");return;}currentUser=user;try{await loadPage();}catch(error){console.error(error);$("courseTitle").textContent="Unable to load payment page";$("qrStatus").textContent=error.message;$("submissionCard").classList.add("hidden");}});
 </script>
-
 </body>
 </html>
