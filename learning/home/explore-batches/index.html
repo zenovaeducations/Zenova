@@ -942,7 +942,9 @@ import {
   collection,
   doc,
   getDoc,
-  getDocs
+  getDocs,
+  query,
+  where
 } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
 
 import {
@@ -960,6 +962,8 @@ let subjects = [];
 let chapters = [];
 let lessons = [];
 let liveClasses = [];
+let paymentStates = {};
+let currentStudentUid = null;
 let selectedFilter = "__MY_CLASS__";
 let openedCourseId = null;
 
@@ -1062,6 +1066,67 @@ async function loadAcademicData(){
     ...d.data()
   }));
 
+}
+
+
+/* ----------------------------------
+   Student payment and batch access states
+---------------------------------- */
+
+async function loadPaymentStates(uid){
+  currentStudentUid = uid;
+  paymentStates = {};
+
+  // Student-only query: Firestore rules should allow list only where uid == auth.uid.
+  const paymentSnap = await getDocs(query(
+    collection(learningDb,"learningPaymentSubmissions"),
+    where("uid","==",uid)
+  ));
+
+  paymentSnap.docs.forEach(d=>{
+    const data = d.data();
+    const courseId = data.courseId;
+    if(!courseId) return;
+    const existing = paymentStates[courseId];
+    const time = data.submittedAt?.toMillis?.() || 0;
+    const oldTime = existing?.submittedAt?.toMillis?.() || 0;
+    if(!existing || time >= oldTime){
+      paymentStates[courseId] = { ...data, id:d.id };
+    }
+  });
+
+  // A granted enrollment takes priority over the payment submission status.
+  await Promise.all(courses.map(async course=>{
+    const enrollmentId = `${uid}_${course.id}`;
+    const enrollmentSnap = await getDoc(doc(learningDb,"learningBatchEnrollments",enrollmentId));
+    if(enrollmentSnap.exists()){
+      const enrollment = enrollmentSnap.data();
+      if(enrollment.accessGranted === true || enrollment.status === "active"){
+        paymentStates[course.id] = {
+          ...(paymentStates[course.id] || {}),
+          status:"approved",
+          batchAccess:true,
+          accessGranted:true,
+          enrollment
+        };
+      }
+    }
+  }));
+}
+
+function getCourseAction(courseId){
+  const state = paymentStates[courseId];
+  const status = String(state?.status || "").toLowerCase();
+  if(state?.accessGranted === true || state?.batchAccess === true || status === "approved"){
+    return `<button class="btn btn-primary" data-start="${escapeHTML(courseId)}">Start Learning</button>`;
+  }
+  if(status === "pending"){
+    return `<button class="btn btn-secondary" disabled>Verification Pending</button>`;
+  }
+  if(status === "rejected"){
+    return `<button class="btn btn-primary" data-buy="${escapeHTML(courseId)}">Buy Now · Resubmit</button>`;
+  }
+  return `<button class="btn btn-primary" data-buy="${escapeHTML(courseId)}">Buy Now</button>`;
 }
 
 
@@ -1208,10 +1273,7 @@ function renderCourses(){
               View Details
             </button>
 
-            <button class="btn btn-primary"
-              data-buy="${escapeHTML(course.id)}">
-              Buy Now
-            </button>
+            ${getCourseAction(course.id)}
           </div>
 
         </div>
@@ -1421,9 +1483,7 @@ function showDetails(courseId){
         <span>Continue to the secure payment submission page.</span>
       </div>
 
-      <button class="btn btn-primary" data-buy="${escapeHTML(course.id)}">
-        Buy Now
-      </button>
+      ${getCourseAction(course.id)}
     </div>
 
   `;
@@ -1470,6 +1530,16 @@ function goToPayment(courseId){
 
 }
 
+function goToLearning(courseId){
+  const state = paymentStates[courseId];
+  if(!(state?.accessGranted === true || state?.batchAccess === true || String(state?.status||"").toLowerCase()==="approved")){
+    alert("Your batch access has not been approved yet.");
+    return;
+  }
+  // My Learning is the existing intended student learning route.
+  window.location.href = `../learning/?courseId=${encodeURIComponent(courseId)}`;
+}
+
 
 /* ----------------------------------
    Event handlers
@@ -1479,6 +1549,7 @@ $("courseGrid").addEventListener("click",event=>{
 
   const detailButton = event.target.closest("[data-details]");
   const buyButton = event.target.closest("[data-buy]");
+  const startButton = event.target.closest("[data-start]");
 
   if(detailButton){
     showDetails(detailButton.dataset.details);
@@ -1486,6 +1557,9 @@ $("courseGrid").addEventListener("click",event=>{
 
   if(buyButton){
     goToPayment(buyButton.dataset.buy);
+  }
+  if(startButton){
+    goToLearning(startButton.dataset.start);
   }
 
 });
@@ -1498,9 +1572,13 @@ $("detailsContent").addEventListener("click",event=>{
   }
 
   const buyButton = event.target.closest("[data-buy]");
+  const startButton = event.target.closest("[data-start]");
 
   if(buyButton){
     goToPayment(buyButton.dataset.buy);
+  }
+  if(startButton){
+    goToLearning(startButton.dataset.start);
   }
 
 });
@@ -1636,6 +1714,7 @@ onAuthStateChanged(learningAuth,async user=>{
     }
 
     await loadAcademicData();
+    await loadPaymentStates(user.uid);
 
     $("loading").classList.add("hidden");
     $("dashboard").classList.remove("hidden");
