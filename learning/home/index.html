@@ -113,7 +113,7 @@
     }
     .banner-track { display: flex; height: 100%; transition: transform .55s cubic-bezier(.2,.7,.2,1); }
     .banner-slide { min-width: 100%; height: 100%; position: relative; overflow: hidden; }
-    .banner-slide img { width: 100%; height: 100%; display: block; object-fit: cover; }
+    .banner-slide img { width: 100%; height: 100%; display: block; object-fit: cover; user-select: none; pointer-events: none; }
     .banner-controls { position: absolute; z-index: 3; right: 17px; bottom: 15px; display: flex; align-items: center; gap: 7px; }
     .banner-arrow {
       width: 29px; height: 29px; border: 1px solid rgba(255,255,255,.45); border-radius: 50%;
@@ -145,6 +145,20 @@
       .course-title { font-size: 11px; }
     }
     @media (max-width: 390px) { .course-grid { grid-template-columns: 1fr; } }
+
+
+    .portal-view { display: none; }
+    .portal-view.active { display: block; }
+    .portal-panel {
+      background: #fff; border: 1px solid var(--line); border-radius: 15px;
+      padding: 22px; box-shadow: 0 5px 18px rgba(16,38,74,.035);
+    }
+    .portal-panel h2 { color: var(--navy); font-size: 18px; margin-bottom: 8px; }
+    .portal-panel p { color: var(--muted); font-size: 12px; line-height: 1.65; }
+    .portal-back {
+      border: 0; background: transparent; color: #927127; font-weight: 750;
+      font-size: 11px; cursor: pointer; margin-bottom: 16px;
+    }
 
     .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 12px; margin: 28px 0 14px; }
     .section-heading h2 { color: var(--navy); font-size: 17px; letter-spacing: -.25px; }
@@ -215,10 +229,8 @@
       .date-label { display: none; }
       .content { padding: 23px 16px 90px; }
       .welcome-row { align-items: start; flex-direction: column; }
-      .banner-carousel, .banner-slide { min-height: 190px; }
-      .banner-slide { padding: 24px 48px 37px 21px; }
-      .banner-slide::after { right: -95px; }
-      .banner-slide p { max-width: 95%; }
+      .banner-carousel { aspect-ratio: 16 / 9; min-height: 0; }
+      .banner-slide { padding: 0; min-height: 0; }
       .schedule-item { grid-template-columns: 58px 3px minmax(0,1fr); gap: 9px; }
       .schedule-item .status, .schedule-item .join-btn { grid-column: 3; justify-self: start; }
       .schedule-item .status { margin-top: -5px; }
@@ -234,7 +246,6 @@
       .bottom-nav b { font-size: 17px; font-weight: 500; }
     }
     @media (max-width: 390px) {
-      .banner-slide h2 { font-size: 20px; }
       .quick-card span { font-size: 9px; }
       .schedule-list { padding-left: 12px; padding-right: 12px; }
     }
@@ -287,6 +298,7 @@
       </header>
 
       <main class="content">
+        <div class="portal-view active" id="view-home">
         <div class="welcome-row">
           <div>
             <div class="eyebrow">WELCOME TO YOUR LEARNING SPACE</div>
@@ -347,6 +359,45 @@
             <button class="quick-card" data-section="tests"><div class="quick-icon">✓</div><strong>Tests & Exams</strong><span>Practise and check your preparation.</span></button>
           </div>
         </section>
+        </div>
+
+        <section class="portal-view" id="view-learning">
+          <button class="portal-back" data-section="home">← Back to Home</button>
+          <div class="section-heading"><div><h2>My Learning</h2><p>Courses available for your class</p></div></div>
+          <div class="course-grid" id="learningCourseGrid"></div>
+        </section>
+
+        <section class="portal-view" id="view-batches">
+          <button class="portal-back" data-section="home">← Back to Home</button>
+          <div class="portal-panel"><h2>Explore Batches</h2><p id="batchViewMessage">Batch purchasing will appear here once the batch catalogue and enrolment collections are configured in the existing Firebase project. No batch collection was found in the uploaded project, so this page will not display invented batches.</p></div>
+        </section>
+
+        <section class="portal-view" id="view-live">
+          <button class="portal-back" data-section="home">← Back to Home</button>
+          <div class="section-heading"><div><h2>Live Classes</h2><p>Live and scheduled classes for your course</p></div></div>
+          <div class="schedule-panel"><div class="schedule-list" id="allLiveClasses"><div class="empty-state">Loading classes...</div></div></div>
+        </section>
+
+        <section class="portal-view" id="view-tests">
+          <button class="portal-back" data-section="home">← Back to Home</button>
+          <div class="portal-panel"><h2>Tests & Exams</h2><p>Tests will appear here when the student test collection and assignment rules are connected.</p></div>
+        </section>
+        <section class="portal-view" id="view-materials">
+          <button class="portal-back" data-section="home">← Back to Home</button>
+          <div class="portal-panel"><h2>Study Materials</h2><p>Study materials will appear here when the published resources are connected to the student's course.</p></div>
+        </section>
+        <section class="portal-view" id="view-performance">
+          <button class="portal-back" data-section="home">← Back to Home</button>
+          <div class="portal-panel"><h2>My Performance</h2><p>Performance reports will appear here after the marks, test attempts and progress collections are connected. The uploaded project does not yet define a student performance data source.</p></div>
+        </section>
+        <section class="portal-view" id="view-ai">
+          <button class="portal-back" data-section="home">← Back to Home</button>
+          <div class="portal-panel"><h2>Zenova AI</h2><p>Zenova AI will open here when its student-facing assistant integration is connected.</p></div>
+        </section>
+        <section class="portal-view" id="view-profile">
+          <button class="portal-back" data-section="home">← Back to Home</button>
+          <div class="portal-panel"><h2>My Profile</h2><p id="profileSummary">Your student profile details will load here.</p></div>
+        </section>
       </main>
     </div>
 
@@ -366,7 +417,7 @@
     const $ = (id) => document.getElementById(id);
     let bannerIndex = 0;
     let bannerTimer = null;
-    let currentProfile = null;
+    let currentProfile = null;\n    let cachedCourses = [];\n    let cachedLiveClasses = [];
 
     function localDateKey(date = new Date()) {
       const y = date.getFullYear();
@@ -482,8 +533,10 @@
             normalizeClassName(course.className) === normalizeClassName(studentClass)
           );
 
+        cachedCourses = courses;
         if (!courses.length) {
           grid.innerHTML = '<div class="course-empty">No published courses are available for your class right now. Please check again later.</div>';
+          $("learningCourseGrid").innerHTML = grid.innerHTML;
           return;
         }
 
@@ -501,6 +554,7 @@
             </div>
           </article>`;
         }).join("");
+        $("learningCourseGrid").innerHTML = grid.innerHTML;
       } catch (error) {
         console.error("Class courses could not be loaded:", error);
         grid.innerHTML = '<div class="course-empty">Unable to load courses. Please refresh the page.</div>';
@@ -512,7 +566,16 @@
       try {
         // Uses the same collection and field names as the existing Live Classes Admin page.
         const snapshot = await getDocs(collection(learningDb, "learningLiveClasses"));
-        renderSchedule(snapshot.docs.map(item => ({ id: item.id, ...item.data() })));
+        const coursesSnap = await getDocs(collection(learningDb, "learningCourses"));
+        const courseById = new Map(coursesSnap.docs.map(item => [item.id, item.data()]));
+        const studentClass = normalizeClassName(currentProfile?.className || currentProfile?.standard || "");
+        cachedLiveClasses = snapshot.docs
+          .map(item => ({ id: item.id, ...item.data() }))
+          .filter(item => {
+            const linkedCourse = courseById.get(item.courseId);
+            return linkedCourse && normalizeClassName(linkedCourse.className) === studentClass;
+          });
+        renderSchedule(cachedLiveClasses);
       } catch (error) {
         console.error("Today's schedule could not be loaded:", error);
         $("scheduleCount").textContent = "UNAVAILABLE";
@@ -520,21 +583,51 @@
       }
     }
 
+    function openSection(section) {
+      const allowed = ["home","learning","batches","live","tests","materials","performance","ai","profile"];
+      if (!allowed.includes(section)) return;
+      document.querySelectorAll(".portal-view").forEach(view => view.classList.remove("active"));
+      $("view-" + section).classList.add("active");
+      document.querySelectorAll(".nav button, .bottom-nav button").forEach(item =>
+        item.classList.toggle("active", item.dataset.section === section)
+      );
+      $("sidebar").classList.remove("open");
+      if (section === "profile" && currentProfile) {
+        const p = currentProfile;
+        $("profileSummary").textContent = [p.studentName, p.className || p.standard, p.studentCode, p.schoolName, p.village].filter(Boolean).join(" · ");
+      }
+      if (section === "live") renderAllLiveClasses();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function renderAllLiveClasses() {
+      const target = $("allLiveClasses");
+      if (!cachedLiveClasses.length) {
+        target.innerHTML = '<div class="empty-state">No live or scheduled classes are currently available for your class.</div>';
+        return;
+      }
+      const ordered = [...cachedLiveClasses].sort((a,b) =>
+        String(a.classDate || "").localeCompare(String(b.classDate || "")) ||
+        String(a.startTime || "").localeCompare(String(b.startTime || ""))
+      );
+      target.innerHTML = ordered.map(item => {
+        const status = String(item.status || "scheduled").toLowerCase();
+        const liveUrl = /^https?:\\/\\//i.test(item.liveUrl || "") ? item.liveUrl : "";
+        const action = status === "live" && liveUrl
+          ? `<button class="join-btn" data-join="${escapeHTML(liveUrl)}">Join class</button>`
+          : `<span class="status ${status === "completed" ? "completed" : "scheduled"}">${escapeHTML(status)}</span>`;
+        return `<article class="schedule-item">
+          <div class="schedule-time">${escapeHTML(item.classDate || "Date TBA")}<br>${escapeHTML(formatTime(item.startTime))}</div>
+          <div class="schedule-line"></div>
+          <div><div class="schedule-name">${escapeHTML(item.title || item.subjectName || "Class")}</div><div class="schedule-meta">${escapeHTML(item.subjectName || "")} · ${escapeHTML(item.teacherName || "")}</div></div>
+          ${action}
+        </article>`;
+      }).join("");
+    }
+
     function setupNavigation() {
       document.querySelectorAll("[data-section]").forEach(button => {
-        button.addEventListener("click", () => {
-          const section = button.dataset.section;
-          document.querySelectorAll(".nav button, .bottom-nav button").forEach(item =>
-            item.classList.toggle("active", item.dataset.section === section)
-          );
-          $("sidebar").classList.remove("open");
-          if (section === "home") {
-            window.scrollTo({ top: 0, behavior: "smooth" });
-          } else {
-            $("pageMessage").textContent = `${button.textContent.trim()} will be connected in the next development step.`;
-            $("todaySchedule").scrollIntoView({ behavior: "smooth", block: "start" });
-          }
-        });
+        button.addEventListener("click", () => openSection(button.dataset.section));
       });
       $("mobileMenu").addEventListener("click", () => $("sidebar").classList.toggle("open"));
       document.addEventListener("click", event => {
@@ -545,17 +638,19 @@
       });
     }
 
-    $("courseGrid").addEventListener("click", event => {
+    function handleCourseCardClick(event) {
       const card = event.target.closest("[data-course-id]");
-      if (!card) return;
-      $("pageMessage").textContent = "Course details and batch enrolment will open here in the next development step.";
-      $("classCourses").scrollIntoView({ behavior: "smooth", block: "start" });
-    });
+      if (card) openSection("learning");
+    }
+    $("courseGrid").addEventListener("click", handleCourseCardClick);
+    $("learningCourseGrid").addEventListener("click", handleCourseCardClick);
 
-    $("scheduleList").addEventListener("click", event => {
+    function handleJoinClick(event) {
       const button = event.target.closest("[data-join]");
       if (button) window.open(button.dataset.join, "_blank", "noopener,noreferrer");
-    });
+    }
+    $("scheduleList").addEventListener("click", handleJoinClick);
+    $("allLiveClasses").addEventListener("click", handleJoinClick);
 
     $("logoutButton").addEventListener("click", async () => {
       try {
