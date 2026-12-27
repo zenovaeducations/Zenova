@@ -106,38 +106,45 @@
       padding: 10px 13px; color: #7e6527; font-size: 11px; white-space: nowrap;
     }
 
-    /* Top scrolling announcement banners */
+    /* Image-only 16:9 banner carousel */
     .banner-carousel {
-      position: relative; overflow: hidden; min-height: 174px; border-radius: 18px;
-      background: var(--navy); box-shadow: var(--shadow); margin-bottom: 29px;
+      position: relative; overflow: hidden; aspect-ratio: 16 / 9; max-height: 430px;
+      border-radius: 18px; background: #10264a; box-shadow: var(--shadow); margin-bottom: 29px;
     }
-    .banner-track { display: flex; transition: transform .55s cubic-bezier(.2,.7,.2,1); }
-    .banner-slide {
-      min-width: 100%; min-height: 174px; padding: 27px 70px 28px 31px;
-      color: #fff; display: flex; align-items: center; position: relative; overflow: hidden;
-      background: radial-gradient(circle at 88% 15%, rgba(232,198,108,.22), transparent 28%),
-                  linear-gradient(115deg, #0b1b35, #17365f 70%, #24456b);
-    }
-    .banner-slide::after {
-      content: ""; position: absolute; width: 210px; height: 210px; border: 1px solid rgba(232,198,108,.2);
-      border-radius: 50%; right: 6%; top: -75px; box-shadow: 0 0 0 22px rgba(232,198,108,.035), 0 0 0 46px rgba(232,198,108,.025);
-    }
-    .banner-copy { position: relative; z-index: 1; max-width: 680px; }
-    .banner-kicker { color: var(--gold); font-size: 10px; font-weight: 800; letter-spacing: 2px; margin-bottom: 10px; }
-    .banner-slide h2 { font-size: clamp(21px, 2.5vw, 30px); line-height: 1.18; letter-spacing: -.6px; margin-bottom: 9px; }
-    .banner-slide p { color: #d1dbea; font-size: 12px; line-height: 1.55; max-width: 550px; }
-    .banner-cta {
-      display: inline-flex; margin-top: 15px; padding: 9px 14px; border-radius: 8px;
-      background: var(--gold); color: #182844; font-size: 11px; font-weight: 800; text-decoration: none;
-    }
-    .banner-controls { position: absolute; z-index: 3; right: 20px; bottom: 17px; display: flex; align-items: center; gap: 7px; }
+    .banner-track { display: flex; height: 100%; transition: transform .55s cubic-bezier(.2,.7,.2,1); }
+    .banner-slide { min-width: 100%; height: 100%; position: relative; overflow: hidden; }
+    .banner-slide img { width: 100%; height: 100%; display: block; object-fit: cover; }
+    .banner-controls { position: absolute; z-index: 3; right: 17px; bottom: 15px; display: flex; align-items: center; gap: 7px; }
     .banner-arrow {
-      width: 27px; height: 27px; border: 1px solid rgba(255,255,255,.25); border-radius: 50%;
-      background: rgba(255,255,255,.09); color: white; cursor: pointer;
+      width: 29px; height: 29px; border: 1px solid rgba(255,255,255,.45); border-radius: 50%;
+      background: rgba(11,27,53,.55); color: white; cursor: pointer;
     }
     .banner-dots { display: flex; gap: 5px; margin: 0 4px; }
-    .banner-dot { width: 6px; height: 6px; border: 0; border-radius: 9px; background: #8090a7; cursor: pointer; }
+    .banner-dot { width: 6px; height: 6px; border: 0; border-radius: 9px; background: rgba(255,255,255,.65); cursor: pointer; }
     .banner-dot.active { width: 18px; background: var(--gold); }
+
+    .course-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 14px; }
+    .course-card {
+      min-width: 0; overflow: hidden; text-align: left; border: 1px solid var(--line);
+      border-radius: 14px; background: #fff; box-shadow: 0 5px 18px rgba(16,38,74,.035);
+      cursor: pointer; transition: .2s;
+    }
+    .course-card:hover { transform: translateY(-2px); border-color: #d8c27f; box-shadow: var(--shadow); }
+    .course-thumb { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; background: #e8edf4; }
+    .course-body { padding: 13px 14px 15px; }
+    .course-class { display: inline-block; color: #8a6d25; background: #fff8e5; border-radius: 20px; padding: 5px 8px; font-size: 9px; font-weight: 800; margin-bottom: 8px; }
+    .course-title { color: var(--navy); font-size: 13px; font-weight: 800; line-height: 1.4; }
+    .course-description { color: var(--muted); font-size: 10px; line-height: 1.5; margin-top: 6px; }
+    .course-empty { background: #fff; border: 1px dashed #d8dfeb; border-radius: 13px; padding: 25px 18px; color: var(--muted); font-size: 12px; text-align: center; }
+    @media (max-width: 980px) { .course-grid { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+    @media (max-width: 700px) {
+      .banner-carousel { border-radius: 13px; }
+      .banner-controls { right: 10px; bottom: 9px; }
+      .course-grid { grid-template-columns: 1fr 1fr; gap: 9px; }
+      .course-body { padding: 10px; }
+      .course-title { font-size: 11px; }
+    }
+    @media (max-width: 390px) { .course-grid { grid-template-columns: 1fr; } }
 
     .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 12px; margin: 28px 0 14px; }
     .section-heading h2 { color: var(--navy); font-size: 17px; letter-spacing: -.25px; }
@@ -289,38 +296,26 @@
           <div class="student-code" id="studentCode">ZENOVA STUDENT</div>
         </div>
 
-        <!-- Scrolling banners: currently brand messages. Connect admin-managed banners later. -->
-        <section class="banner-carousel" aria-label="Zenova announcements">
+        <!-- Image-only promotional banners: each slide is 16:9 and changes every 3 seconds. -->
+        <section class="banner-carousel" aria-label="Zenova promotional banners">
           <div class="banner-track" id="bannerTrack">
-            <article class="banner-slide">
-              <div class="banner-copy">
-                <div class="banner-kicker">ZENOVA SCHOLARS 2027</div>
-                <h2>Your dream deserves your daily effort.</h2>
-                <p>Build a consistent study routine, complete your lessons and move one step closer to your SSLC goal.</p>
-                <a class="banner-cta" href="#todaySchedule">View today's schedule</a>
-              </div>
-            </article>
-            <article class="banner-slide">
-              <div class="banner-copy">
-                <div class="banner-kicker">LEARN • PRACTISE • IMPROVE</div>
-                <h2>Every chapter completed is progress.</h2>
-                <p>Stay on track with your classes, revision sessions and practice tests on Zenova.</p>
-                <a class="banner-cta" href="#todaySchedule">See today's plan</a>
-              </div>
-            </article>
-            <article class="banner-slide">
-              <div class="banner-copy">
-                <div class="banner-kicker">YOUR PREPARATION MATTERS</div>
-                <h2>Small steps. Strong preparation. Big goals.</h2>
-                <p>Attend your scheduled classes and keep your learning journey moving forward.</p>
-                <a class="banner-cta" href="#todaySchedule">Check schedule</a>
-              </div>
-            </article>
+            <article class="banner-slide"><img src="https://images.unsplash.com/photo-1427504494785-3a9ca7044f45?auto=format&fit=crop&w=1800&q=85" alt="Students studying together" loading="eager"></article>
+            <article class="banner-slide"><img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1800&q=85" alt="Students learning in a classroom" loading="lazy"></article>
+            <article class="banner-slide"><img src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=1800&q=85" alt="Study materials and preparation" loading="lazy"></article>
           </div>
           <div class="banner-controls">
             <button class="banner-arrow" id="bannerPrev" aria-label="Previous banner">‹</button>
             <div class="banner-dots" id="bannerDots"></div>
             <button class="banner-arrow" id="bannerNext" aria-label="Next banner">›</button>
+          </div>
+        </section>
+
+        <section id="classCourses">
+          <div class="section-heading">
+            <div><h2>Courses for Your Class</h2><p id="courseSubtitle">Published courses available for your standard</p></div>
+          </div>
+          <div class="course-grid" id="courseGrid">
+            <div class="course-empty">Loading courses for your class...</div>
           </div>
         </section>
 
@@ -410,7 +405,7 @@
       }
       function restart() {
         clearInterval(bannerTimer);
-        bannerTimer = setInterval(() => show(bannerIndex + 1), 5500);
+        bannerTimer = setInterval(() => show(bannerIndex + 1), 3000);
       }
 
       $("bannerPrev").addEventListener("click", () => { show(bannerIndex - 1); restart(); });
@@ -462,6 +457,56 @@
       }).join("");
     }
 
+    function normalizeClassName(value) {
+      return String(value || "").trim().toLowerCase().replace(/\s+/g, " ");
+    }
+
+    async function loadClassCourses(profile) {
+      const grid = $("courseGrid");
+      const studentClass = profile.className || profile.standard || "";
+      $("courseSubtitle").textContent = studentClass
+        ? `Courses available for ${studentClass}`
+        : "Courses assigned to your class";
+
+      if (!studentClass) {
+        grid.innerHTML = '<div class="course-empty">Your class information is missing. Please contact Zenova support.</div>';
+        return;
+      }
+
+      try {
+        const snapshot = await getDocs(collection(learningDb, "learningCourses"));
+        const courses = snapshot.docs
+          .map(item => ({ id: item.id, ...item.data() }))
+          .filter(course =>
+            String(course.status || "").toLowerCase() === "published" &&
+            normalizeClassName(course.className) === normalizeClassName(studentClass)
+          );
+
+        if (!courses.length) {
+          grid.innerHTML = '<div class="course-empty">No published courses are available for your class right now. Please check again later.</div>';
+          return;
+        }
+
+        grid.innerHTML = courses.map(course => {
+          const image = /^https?:\/\//i.test(course.thumbnail || "") ? course.thumbnail : "";
+          const description = course.description || "Explore this course and begin your preparation with Zenova.";
+          return `<article class="course-card" tabindex="0" role="button" data-course-id="${escapeHTML(course.id)}">
+            ${image
+              ? `<img class="course-thumb" src="${escapeHTML(image)}" alt="${escapeHTML(course.title || "Course")}" loading="lazy">`
+              : `<div class="course-thumb" aria-label="Course thumbnail unavailable"></div>`}
+            <div class="course-body">
+              <span class="course-class">${escapeHTML(course.className || studentClass)}</span>
+              <div class="course-title">${escapeHTML(course.title || "Untitled Course")}</div>
+              <p class="course-description">${escapeHTML(description)}</p>
+            </div>
+          </article>`;
+        }).join("");
+      } catch (error) {
+        console.error("Class courses could not be loaded:", error);
+        grid.innerHTML = '<div class="course-empty">Unable to load courses. Please refresh the page.</div>';
+      }
+    }
+
     async function loadTodaysSchedule() {
       $("scheduleList").innerHTML = "<div class=\"empty-state\">Loading today's schedule...</div>";
       try {
@@ -499,6 +544,13 @@
         }
       });
     }
+
+    $("courseGrid").addEventListener("click", event => {
+      const card = event.target.closest("[data-course-id]");
+      if (!card) return;
+      $("pageMessage").textContent = "Course details and batch enrolment will open here in the next development step.";
+      $("classCourses").scrollIntoView({ behavior: "smooth", block: "start" });
+    });
 
     $("scheduleList").addEventListener("click", event => {
       const button = event.target.closest("[data-join]");
@@ -554,6 +606,7 @@
         $("sideClass").textContent = currentProfile.className || currentProfile.standard || "Zenova Student";
         $("studentCode").textContent = currentProfile.studentCode ? `STUDENT CODE: ${currentProfile.studentCode}` : "ZENOVA STUDENT";
 
+        await loadClassCourses(currentProfile);
         const photo = currentProfile.profilePhoto || user.photoURL || "";
         if (photo) {
           $("profilePhoto").src = photo;
