@@ -89,15 +89,38 @@ onAuthStateChanged(learningAuth, async (user) => {
 
     const profileSnap = await getDoc(profileRef);
 
-    if (
-      profileSnap.exists() &&
-      profileSnap.data().onboardingComplete === true
-    ) {
-      window.location.replace("../home/");
-      return;
+    // Allow signed-in students to review/update their profile.
+    // Explore Batches reads className from this same document.
+    if (profileSnap.exists()) {
+      const profile = profileSnap.data();
+
+      studentName.value = profile.studentName || profile.name || user.displayName || "";
+      dob.value = profile.dob || "";
+      phone.value = profile.phone || "";
+      alternatePhone.value = profile.alternatePhone || "";
+      fatherName.value = profile.fatherName || "";
+      motherName.value = profile.motherName || "";
+
+      const savedClass = profile.className || profile.standard || "";
+
+      if (["10th Standard", "1st PUC", "2nd PUC"].includes(savedClass)) {
+        className.value = savedClass;
+      }
+
+      midtermMarks.value = profile.midtermMarks ?? "";
+      targetMarks.value = profile.targetMarks ?? "";
     }
 
     await loadDistricts();
+
+    // Restore district after dropdown options have loaded.
+    if (profileSnap.exists()) {
+      const savedDistrict = profileSnap.data().district || "";
+
+      if (savedDistrict) {
+        district.value = savedDistrict;
+      }
+    }
 
   } catch (error) {
 
@@ -536,6 +559,13 @@ finishButton.addEventListener("click", async () => {
 
     saveStatus.textContent = "Saving student information...";
 
+    const selectedClass = className.value.trim();
+    const allowedClasses = ["10th Standard", "1st PUC", "2nd PUC"];
+
+    if (!allowedClasses.includes(selectedClass)) {
+      throw new Error("Please select a valid class.");
+    }
+
     const profileData = {
 
       uid: currentUser.uid,
@@ -556,8 +586,9 @@ finishButton.addEventListener("click", async () => {
 
       district: district.value,
 
-      className: className.value,
-      standard: className.value,
+      // These are the class fields read by Explore Batches.
+      className: selectedClass,
+      standard: selectedClass,
 
       midtermMarks: Number(midtermMarks.value),
 
@@ -573,13 +604,11 @@ finishButton.addEventListener("click", async () => {
 
       accountStatus: "active",
 
-      createdAt: serverTimestamp(),
-
       updatedAt: serverTimestamp()
 
     };
 
-    // STEP 3: Save profile in Firestore
+    // Save to learningUsers/{Google Authentication UID}
 
     await setDoc(
       doc(
