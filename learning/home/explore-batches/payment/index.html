@@ -1,0 +1,222 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#14243A">
+<title>Batch Payment | Zenova Educations</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f6fa;color:#17243a;font-family:Inter,Arial,sans-serif}
+header{background:#14243a;color:white;padding:20px 5%;display:flex;justify-content:space-between;align-items:center}
+.brand{font-weight:800;letter-spacing:2px;color:#dfbd66}
+header a{color:white;text-decoration:none;font-size:13px}
+main{max-width:760px;margin:30px auto;padding:0 16px}
+.card{background:white;border:1px solid #e5eaf1;border-radius:15px;padding:22px;margin-bottom:18px}
+h1{font-size:24px;margin:0 0 8px}
+h2{font-size:17px;margin:0 0 12px}
+.muted{font-size:13px;color:#718096;line-height:1.7}
+.batch{background:#f8f9fc;padding:14px;border-radius:10px;margin-top:15px}
+.qr-wrap{text-align:center;padding:15px}
+.qr{width:min(100%,310px);max-height:350px;object-fit:contain;border:1px solid #e5eaf1;border-radius:12px;padding:10px;background:white}
+label{display:block;font-size:13px;font-weight:700;margin:15px 0 7px}
+input{width:100%;padding:12px;border:1px solid #dce2eb;border-radius:8px;font:inherit}
+button{border:0;border-radius:8px;padding:13px 18px;background:#14243a;color:white;font-weight:700;cursor:pointer;width:100%;margin-top:16px}
+button:disabled{opacity:.5;cursor:not-allowed}
+.gold{color:#14243a;background:#d9b75c}
+.message{display:none;padding:13px;border-radius:8px;margin-top:15px;font-size:13px}
+.message.show{display:block}
+.success{background:#e8f7ed;color:#17653a}
+.error{background:#fff0f0;color:#a22}
+.notice{background:#fff8e6;border:1px solid #f1dfad;padding:13px;border-radius:9px;font-size:12px;line-height:1.6;color:#72551a}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">ZENOVA EDUCATIONS</div>
+  <a href="../">← Back to batches</a>
+</header>
+
+<main>
+  <div class="card">
+    <h1>Complete Your Batch Payment</h1>
+    <p class="muted">Review your selected batch and use the payment QR code provided below.</p>
+    <div class="batch">
+      <div class="muted">SELECTED BATCH</div>
+      <strong id="courseTitle">Loading batch...</strong>
+      <div class="muted" id="courseClass"></div>
+      <div class="muted" id="academicYear"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Scan and Pay</h2>
+    <div class="qr-wrap">
+      <img id="paymentQR" class="qr hidden" alt="Batch payment QR code">
+      <p id="qrStatus" class="muted">Loading payment QR code...</p>
+    </div>
+    <div class="notice">
+      Please verify the payment recipient and amount in your UPI app before completing the transaction. Keep your UPI transaction/reference ID.
+    </div>
+  </div>
+
+  <div class="card" id="submissionCard">
+    <h2>Submit Payment Details</h2>
+    <p class="muted">After completing the payment, enter your UPI transaction/reference ID below. This submits a payment request for verification; it does not automatically confirm admission.</p>
+
+    <label for="transactionId">UPI Transaction / UTR Reference ID *</label>
+    <input id="transactionId" type="text" maxlength="100" placeholder="Enter your transaction reference ID">
+
+    <label for="payerName">Name of person who made the payment</label>
+    <input id="payerName" type="text" maxlength="100" placeholder="Enter payer name">
+
+    <button id="submitButton" class="gold" disabled>Submit Payment Details</button>
+    <div id="message" class="message"></div>
+  </div>
+</main>
+
+<script type="module">
+import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
+import {
+  doc, getDoc, addDoc, collection, serverTimestamp
+} from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
+import { learningAuth, learningDb } from "../../../../firebase/learning-config.js";
+
+const $ = id => document.getElementById(id);
+const params = new URLSearchParams(location.search);
+const batchId = params.get("batchId");
+
+let currentUser = null;
+let batch = null;
+let paymentQR = null;
+let studentProfile = null;
+
+function showMessage(text,type="success"){
+  $("message").textContent = text;
+  $("message").className = "message show " + type;
+}
+
+function escapeHTML(value){
+  return String(value ?? "").replace(/[&<>"']/g,c=>({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"
+  })[c]);
+}
+
+async function loadPaymentPage(){
+  if(!batchId){
+    throw new Error("Batch ID is missing. Please return to Explore Batches and select a batch again.");
+  }
+
+  const [courseSnap,qrSnap,profileSnap] = await Promise.all([
+    getDoc(doc(learningDb,"learningCourses",batchId)),
+    getDoc(doc(learningDb,"learningBatchPaymentQRs",batchId)),
+    getDoc(doc(learningDb,"learningUsers",currentUser.uid))
+  ]);
+
+  if(!courseSnap.exists()) throw new Error("This batch could not be found.");
+
+  batch = {id:courseSnap.id,...courseSnap.data()};
+
+  if(String(batch.status || "").toLowerCase() !== "published"){
+    throw new Error("This batch is not currently open for admission.");
+  }
+
+  studentProfile = profileSnap.exists() ? profileSnap.data() : {};
+
+  const studentClass = studentProfile.className || studentProfile.standard || "";
+  if(studentClass && batch.className && studentClass.toLowerCase() !== batch.className.toLowerCase()){
+    throw new Error("This batch is not listed for your registered class. Please contact Zenova.");
+  }
+
+  $("courseTitle").textContent = batch.title || "Selected batch";
+  $("courseClass").textContent = batch.className || "";
+  $("academicYear").textContent = batch.academicYear || "";
+
+  if(!qrSnap.exists()){
+    $("qrStatus").textContent = "Payment QR has not been added for this batch yet. Please contact Zenova support.";
+    $("submissionCard").classList.add("hidden");
+    return;
+  }
+
+  paymentQR = qrSnap.data();
+  const imageURL = paymentQR.qrDisplayUrl || paymentQR.qrImageUrl;
+
+  if(!imageURL){
+    $("qrStatus").textContent = "The payment QR image is unavailable. Please contact Zenova.";
+    $("submissionCard").classList.add("hidden");
+    return;
+  }
+
+  $("paymentQR").src = imageURL;
+  $("paymentQR").classList.remove("hidden");
+  $("qrStatus").textContent = "Scan this QR code using your UPI application.";
+  $("submitButton").disabled = false;
+}
+
+$("submitButton").addEventListener("click",async()=>{
+  const transactionId = $("transactionId").value.trim();
+  const payerName = $("payerName").value.trim();
+
+  if(!transactionId){
+    showMessage("Please enter your UPI transaction/reference ID.","error");
+    return;
+  }
+
+  if(!currentUser || !batch || !paymentQR){
+    showMessage("Payment information is not ready. Refresh and try again.","error");
+    return;
+  }
+
+  const button = $("submitButton");
+  button.disabled = true;
+  button.textContent = "Submitting...";
+
+  try{
+    await addDoc(collection(learningDb,"learningPaymentSubmissions"),{
+      uid:currentUser.uid,
+      studentName:studentProfile.studentName || currentUser.displayName || "",
+      studentPhone:studentProfile.phone || "",
+      studentEmail:currentUser.email || "",
+      courseId:batch.id,
+      courseTitle:batch.title || "",
+      className:batch.className || "",
+      transactionId,
+      payerName,
+      status:"pending",
+      submittedAt:serverTimestamp()
+    });
+
+    showMessage("Your payment details have been submitted. Zenova will verify the transaction. Keep your transaction reference ID for future communication.");
+    $("transactionId").value = "";
+    $("payerName").value = "";
+  }catch(error){
+    console.error(error);
+    showMessage("Unable to submit payment details: " + error.message,"error");
+    button.disabled = false;
+  }finally{
+    button.textContent = "Submit Payment Details";
+  }
+});
+
+onAuthStateChanged(learningAuth,async user=>{
+  if(!user){
+    location.replace("../../../login/");
+    return;
+  }
+
+  currentUser = user;
+
+  try{
+    await loadPaymentPage();
+  }catch(error){
+    console.error(error);
+    $("courseTitle").textContent = "Unable to load payment page";
+    $("qrStatus").textContent = error.message;
+    $("submissionCard").classList.add("hidden");
+  }
+});
+</script>
+</body>
+</html>
