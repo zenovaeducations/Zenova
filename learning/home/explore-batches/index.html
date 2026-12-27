@@ -1,0 +1,1659 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#10264a">
+<title>Explore Batches | Zenova</title>
+
+<style>
+:root{
+  --navy:#10264a;
+  --deep:#0b1b35;
+  --gold:#e8c66c;
+  --ink:#172033;
+  --muted:#718096;
+  --line:#e7ebf1;
+  --page:#f5f7fb;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+
+body{
+  min-height:100vh;
+  background:var(--page);
+  color:var(--ink);
+  font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+}
+
+button,input,select{font:inherit}
+button{cursor:pointer}
+.hidden{display:none!important}
+
+#loading{
+  min-height:100vh;
+  display:grid;
+  place-items:center;
+  color:var(--muted);
+  padding:25px;
+  text-align:center;
+}
+
+.sidebar{
+  position:fixed;
+  inset:0 auto 0 0;
+  width:246px;
+  z-index:20;
+  background:var(--deep);
+  color:white;
+  padding:25px 16px;
+  display:flex;
+  flex-direction:column;
+}
+
+.brand{
+  display:flex;
+  align-items:center;
+  gap:11px;
+  padding:0 10px 30px;
+}
+
+.brand-mark{
+  width:42px;
+  height:42px;
+  border-radius:13px;
+  display:grid;
+  place-items:center;
+  color:var(--gold);
+  border:1px solid rgba(232,198,108,.42);
+  background:rgba(232,198,108,.09);
+  font-size:22px;
+  font-weight:800;
+}
+
+.brand-name{
+  font-size:19px;
+  font-weight:850;
+  letter-spacing:1.5px;
+}
+
+.brand-sub{
+  color:#aebbd0;
+  font-size:9px;
+  letter-spacing:2px;
+  margin-top:3px;
+}
+
+.nav-label{
+  color:#8192ad;
+  font-size:10px;
+  font-weight:750;
+  letter-spacing:1.5px;
+  padding:0 12px 10px;
+}
+
+.nav{display:grid;gap:6px}
+
+.nav a{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:12px 13px;
+  border-radius:10px;
+  color:#c5cfde;
+  text-decoration:none;
+  font-size:13px;
+  transition:.2s;
+}
+
+.nav a:hover,.nav a.active{
+  background:rgba(232,198,108,.12);
+  color:white;
+}
+
+.nav a.active{
+  box-shadow:inset 3px 0 var(--gold);
+}
+
+.nav-icon{
+  width:19px;
+  text-align:center;
+  font-size:16px;
+}
+
+.sidebar-bottom{
+  margin-top:auto;
+  border-top:1px solid rgba(255,255,255,.1);
+  padding:17px 9px 0;
+}
+
+.student-mini{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  min-width:0;
+}
+
+.avatar{
+  width:36px;
+  height:36px;
+  border-radius:50%;
+  object-fit:cover;
+  background:#dce4ef;
+  flex-shrink:0;
+}
+
+.mini-name{
+  font-size:12px;
+  font-weight:700;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+
+.mini-class{
+  color:#9eacc1;
+  font-size:10px;
+  margin-top:3px;
+}
+
+.logout{
+  width:100%;
+  margin-top:15px;
+  padding:10px;
+  border:1px solid rgba(255,255,255,.17);
+  border-radius:9px;
+  background:transparent;
+  color:#cbd5e1;
+  font-size:11px;
+}
+
+.main-wrap{
+  margin-left:246px;
+  min-height:100vh;
+}
+
+.topbar{
+  height:72px;
+  position:sticky;
+  top:0;
+  z-index:15;
+  background:rgba(255,255,255,.94);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 4.2%;
+}
+
+.topbar-title{
+  font-size:14px;
+  font-weight:750;
+}
+
+.topbar-right{
+  display:flex;
+  align-items:center;
+  gap:16px;
+}
+
+.date-label{
+  color:var(--muted);
+  font-size:11px;
+}
+
+.top-avatar{
+  width:36px;
+  height:36px;
+  border-radius:50%;
+  object-fit:cover;
+  background:#e7edf5;
+}
+
+.mobile-menu{
+  display:none;
+  border:0;
+  background:transparent;
+  color:var(--navy);
+  font-size:22px;
+}
+
+.content{
+  max-width:1390px;
+  margin:auto;
+  padding:30px 4.2% 55px;
+}
+
+.eyebrow{
+  color:#9a7b2d;
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:1.7px;
+  margin-bottom:8px;
+}
+
+h1{
+  font-size:clamp(23px,2.4vw,31px);
+  letter-spacing:-.8px;
+  color:var(--navy);
+}
+
+.subheading{
+  color:var(--muted);
+  font-size:13px;
+  margin-top:7px;
+  line-height:1.6;
+}
+
+.hero{
+  position:relative;
+  overflow:hidden;
+  margin:23px 0 27px;
+  padding:30px;
+  border-radius:18px;
+  color:white;
+  background:
+    radial-gradient(circle at 90% 15%,rgba(232,198,108,.2),transparent 28%),
+    linear-gradient(115deg,#0b1b35,#17365f 70%,#24456b);
+}
+
+.hero-kicker{
+  color:var(--gold);
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:2px;
+  margin-bottom:10px;
+}
+
+.hero h2{
+  font-size:clamp(22px,2.6vw,31px);
+  max-width:620px;
+  line-height:1.2;
+}
+
+.hero p{
+  color:#d1dbea;
+  font-size:12px;
+  line-height:1.6;
+  max-width:600px;
+  margin-top:10px;
+}
+
+.hero-class{
+  display:inline-flex;
+  margin-top:18px;
+  padding:9px 13px;
+  border:1px solid rgba(232,198,108,.45);
+  background:rgba(232,198,108,.1);
+  border-radius:8px;
+  color:var(--gold);
+  font-size:11px;
+  font-weight:750;
+}
+
+.section-heading{
+  display:flex;
+  align-items:end;
+  justify-content:space-between;
+  gap:12px;
+  margin:27px 0 14px;
+}
+
+.section-heading h2{
+  color:var(--navy);
+  font-size:17px;
+}
+
+.section-heading p{
+  color:var(--muted);
+  font-size:11px;
+  margin-top:5px;
+}
+
+.class-filters{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  margin:15px 0 20px;
+}
+
+.filter-chip{
+  border:1px solid #dfe5ed;
+  border-radius:30px;
+  background:white;
+  color:#637188;
+  padding:9px 14px;
+  font-size:11px;
+  font-weight:700;
+  transition:.2s;
+}
+
+.filter-chip:hover{
+  border-color:#c9ae5d;
+}
+
+.filter-chip.active{
+  background:var(--navy);
+  color:white;
+  border-color:var(--navy);
+}
+
+.search-row{
+  display:flex;
+  gap:10px;
+  margin-bottom:20px;
+}
+
+.search-box{
+  flex:1;
+  min-width:0;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:0 14px;
+  background:white;
+  border:1px solid var(--line);
+  border-radius:10px;
+}
+
+.search-box input{
+  width:100%;
+  border:0;
+  outline:none;
+  padding:13px 0;
+  background:transparent;
+  font-size:12px;
+  color:var(--ink);
+}
+
+.sort-select{
+  min-width:145px;
+  border:1px solid var(--line);
+  border-radius:10px;
+  background:white;
+  color:#526176;
+  padding:0 12px;
+  font-size:11px;
+}
+
+.course-grid{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:16px;
+}
+
+.course-card{
+  overflow:hidden;
+  border:1px solid var(--line);
+  border-radius:14px;
+  background:white;
+  box-shadow:0 5px 18px rgba(16,38,74,.035);
+  min-width:0;
+  display:flex;
+  flex-direction:column;
+  transition:.2s;
+}
+
+.course-card:hover{
+  transform:translateY(-2px);
+  box-shadow:0 12px 30px rgba(16,38,74,.09);
+}
+
+.course-image{
+  width:100%;
+  height:155px;
+  object-fit:cover;
+  background:linear-gradient(135deg,#10264a,#294a72);
+}
+
+.course-placeholder{
+  height:155px;
+  display:grid;
+  place-items:center;
+  background:linear-gradient(135deg,#0b1b35,#24456b);
+  color:var(--gold);
+  font-size:39px;
+  font-weight:800;
+}
+
+.course-body{
+  padding:16px;
+  display:flex;
+  flex-direction:column;
+  flex:1;
+}
+
+.course-top{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:8px;
+  flex-wrap:wrap;
+}
+
+.class-tag{
+  color:#927329;
+  background:#faf5e7;
+  border-radius:20px;
+  padding:5px 9px;
+  font-size:9px;
+  font-weight:800;
+}
+
+.published-tag{
+  color:#08764c;
+  background:#e6f7ef;
+  border-radius:20px;
+  padding:5px 9px;
+  font-size:9px;
+  font-weight:800;
+}
+
+.course-title{
+  color:var(--navy);
+  font-size:16px;
+  line-height:1.35;
+  margin:12px 0 7px;
+}
+
+.course-description{
+  color:var(--muted);
+  font-size:11px;
+  line-height:1.6;
+  display:-webkit-box;
+  -webkit-line-clamp:3;
+  -webkit-box-orient:vertical;
+  overflow:hidden;
+}
+
+.course-year{
+  color:#8792a3;
+  font-size:10px;
+  margin-top:11px;
+}
+
+.course-fee{
+  color:var(--navy);
+  font-size:13px;
+  font-weight:800;
+  margin-top:12px;
+}
+
+.course-fee.missing{
+  color:#9a7b2d;
+  font-size:10px;
+}
+
+.card-actions{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:8px;
+  margin-top:auto;
+  padding-top:15px;
+}
+
+.btn{
+  border:0;
+  border-radius:8px;
+  padding:11px 10px;
+  font-size:10px;
+  font-weight:800;
+  text-align:center;
+  text-decoration:none;
+}
+
+.btn-primary{
+  background:var(--navy);
+  color:white;
+}
+
+.btn-secondary{
+  background:#f0f3f8;
+  color:#334155;
+}
+
+.btn-primary:hover{background:#1c3d69}
+.btn-secondary:hover{background:#e5eaf2}
+
+.empty-state{
+  grid-column:1/-1;
+  text-align:center;
+  background:white;
+  border:1px dashed #d8dee8;
+  border-radius:13px;
+  padding:35px 18px;
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.7;
+}
+
+.details-panel{
+  display:none;
+  grid-column:1/-1;
+  background:white;
+  border:1px solid #e4e9f0;
+  border-radius:14px;
+  padding:22px;
+  margin-top:-5px;
+  box-shadow:0 8px 25px rgba(16,38,74,.045);
+}
+
+.details-panel.open{display:block}
+
+.details-head{
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-start;
+  gap:12px;
+  flex-wrap:wrap;
+  margin-bottom:18px;
+}
+
+.details-head h3{
+  color:var(--navy);
+  font-size:18px;
+}
+
+.details-head p{
+  color:var(--muted);
+  font-size:11px;
+  margin-top:5px;
+}
+
+.close-details{
+  border:1px solid var(--line);
+  background:white;
+  color:#637188;
+  border-radius:8px;
+  padding:8px 11px;
+  font-size:10px;
+}
+
+.detail-section{
+  border-top:1px solid var(--line);
+  padding:17px 0;
+}
+
+.detail-section h4{
+  color:var(--navy);
+  font-size:13px;
+  margin-bottom:11px;
+}
+
+.detail-description{
+  color:#637188;
+  font-size:12px;
+  line-height:1.7;
+  white-space:pre-wrap;
+}
+
+.subject-list{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:10px;
+}
+
+.subject-item{
+  border:1px solid var(--line);
+  border-radius:10px;
+  padding:13px;
+  min-width:0;
+}
+
+.subject-name{
+  font-size:12px;
+  color:var(--navy);
+  font-weight:800;
+}
+
+.subject-description{
+  color:var(--muted);
+  font-size:10px;
+  line-height:1.5;
+  margin-top:5px;
+}
+
+.chapter-list{
+  display:grid;
+  gap:8px;
+  margin-top:12px;
+}
+
+.chapter-item{
+  background:#f7f8fb;
+  border-radius:8px;
+  padding:10px;
+}
+
+.chapter-name{
+  color:#34445c;
+  font-size:11px;
+  font-weight:750;
+}
+
+.lesson-list{
+  margin-top:8px;
+  display:grid;
+  gap:6px;
+}
+
+.lesson-item{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  color:#718096;
+  font-size:10px;
+  padding:5px 0;
+}
+
+.lesson-type{
+  color:#927329;
+  font-size:9px;
+  font-weight:800;
+  text-transform:uppercase;
+}
+
+.live-item{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  padding:11px 0;
+  border-bottom:1px solid #f0f2f6;
+}
+
+.live-item:last-child{border-bottom:0}
+
+.live-title{
+  color:#34445c;
+  font-size:11px;
+  font-weight:750;
+}
+
+.live-meta{
+  color:var(--muted);
+  font-size:10px;
+  margin-top:4px;
+}
+
+.live-status{
+  border-radius:20px;
+  background:#fff5df;
+  color:#946b12;
+  padding:5px 8px;
+  font-size:9px;
+  font-weight:800;
+  white-space:nowrap;
+}
+
+.details-buy{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:15px;
+  flex-wrap:wrap;
+  background:#f7f8fb;
+  border-radius:11px;
+  padding:15px;
+  margin-top:12px;
+}
+
+.details-buy strong{
+  color:var(--navy);
+  font-size:15px;
+}
+
+.details-buy span{
+  color:var(--muted);
+  font-size:10px;
+  display:block;
+  margin-top:4px;
+}
+
+.details-buy .btn{min-width:150px}
+
+.bottom-nav{display:none}
+
+#pageMessage{
+  margin-top:15px;
+  font-size:11px;
+  color:#b7791f;
+}
+
+@media(max-width:1050px){
+  .course-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
+@media(max-width:700px){
+  .sidebar{
+    width:270px;
+    transform:translateX(-100%);
+    transition:transform .25s;
+    box-shadow:12px 0 30px rgba(0,0,0,.18);
+  }
+
+  .sidebar.open{transform:translateX(0)}
+  .main-wrap{margin-left:0}
+
+  .topbar{
+    height:61px;
+    padding:0 17px;
+  }
+
+  .mobile-menu{display:block}
+  .topbar-title{margin-right:auto;margin-left:12px}
+  .date-label{display:none}
+
+  .content{padding:23px 16px 90px}
+  .hero{padding:23px}
+  .course-grid{grid-template-columns:1fr}
+  .subject-list{grid-template-columns:1fr}
+  .search-row{flex-direction:column}
+  .sort-select{padding:12px}
+  .course-image,.course-placeholder{height:175px}
+
+  .bottom-nav{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    position:fixed;
+    z-index:18;
+    bottom:0;
+    left:0;
+    right:0;
+    background:rgba(255,255,255,.97);
+    backdrop-filter:blur(12px);
+    border-top:1px solid var(--line);
+    padding:8px 5px calc(8px + env(safe-area-inset-bottom));
+  }
+
+  .bottom-nav a{
+    text-decoration:none;
+    color:#718096;
+    display:grid;
+    gap:3px;
+    justify-items:center;
+    font-size:9px;
+  }
+
+  .bottom-nav a.active{
+    color:var(--navy);
+    font-weight:800;
+  }
+
+  .bottom-nav b{font-size:17px;font-weight:500}
+}
+
+@media(max-width:390px){
+  .card-actions{grid-template-columns:1fr}
+}
+</style>
+</head>
+
+<body>
+
+<div id="loading">Loading your Zenova batches...</div>
+
+<div id="dashboard" class="hidden">
+
+<aside class="sidebar" id="sidebar">
+
+  <div class="brand">
+    <div class="brand-mark">Z</div>
+    <div>
+      <div class="brand-name">ZENOVA</div>
+      <div class="brand-sub">EDUCATIONS</div>
+    </div>
+  </div>
+
+  <div class="nav-label">STUDENT MENU</div>
+
+  <nav class="nav">
+    <a href="../"><span class="nav-icon">⌂</span>Home</a>
+    <a href="../learning/"><span class="nav-icon">▤</span>My Learning</a>
+    <a class="active" href="./"><span class="nav-icon">▣</span>Explore Batches</a>
+    <a href="../live-classes/"><span class="nav-icon">◉</span>Live Classes</a>
+    <a href="../tests/"><span class="nav-icon">✓</span>Tests & Exams</a>
+    <a href="../materials/"><span class="nav-icon">▧</span>Study Materials</a>
+    <a href="../performance/"><span class="nav-icon">▥</span>My Performance</a>
+    <a href="../zenova-ai/"><span class="nav-icon">✧</span>Zenova AI</a>
+    <a href="../profile/"><span class="nav-icon">◎</span>My Profile</a>
+  </nav>
+
+  <div class="sidebar-bottom">
+    <div class="student-mini">
+      <img class="avatar" id="sidePhoto" alt="">
+      <div style="min-width:0">
+        <div class="mini-name" id="sideName">Student</div>
+        <div class="mini-class" id="sideClass">Zenova Student</div>
+      </div>
+    </div>
+    <button class="logout" id="logoutButton">Log out of Zenova</button>
+  </div>
+
+</aside>
+
+<div class="main-wrap">
+
+<header class="topbar">
+  <button class="mobile-menu" id="mobileMenu">☰</button>
+  <div class="topbar-title">Explore Batches</div>
+  <div class="topbar-right">
+    <span class="date-label" id="todayLabel"></span>
+    <img class="top-avatar" id="profilePhoto" alt="Student profile">
+  </div>
+</header>
+
+<main class="content">
+
+  <div class="eyebrow">ZENOVA LEARNING</div>
+  <h1>Explore Batches</h1>
+  <p class="subheading">
+    Discover the right learning programme and take the next step
+    towards your academic goals.
+  </p>
+
+  <section class="hero">
+    <div class="hero-kicker">YOUR LEARNING JOURNEY</div>
+    <h2>Choose your batch. Build your future.</h2>
+    <p>
+      Explore structured courses, subjects, chapters, lessons and
+      live learning programmes from Zenova Educations.
+    </p>
+    <div class="hero-class" id="heroClass">YOUR CLASS</div>
+  </section>
+
+  <section>
+    <div class="section-heading">
+      <div>
+        <h2>Explore by Class</h2>
+        <p>Your class is selected automatically. You can explore others too.</p>
+      </div>
+    </div>
+
+    <div class="class-filters" id="classFilters">
+      <button class="filter-chip active" data-class="__MY_CLASS__">
+        My Class
+      </button>
+      <button class="filter-chip" data-class="10th Standard">10th Standard</button>
+      <button class="filter-chip" data-class="1st PUC">1st PUC</button>
+      <button class="filter-chip" data-class="2nd PUC">2nd PUC</button>
+      <button class="filter-chip" data-class="KCET">KCET</button>
+      <button class="filter-chip" data-class="NEET">NEET</button>
+      <button class="filter-chip" data-class="JEE">JEE</button>
+      <button class="filter-chip" data-class="Other">Other</button>
+      <button class="filter-chip" data-class="__ALL__">All Classes</button>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-heading">
+      <div>
+        <h2 id="courseHeading">Recommended for Your Class</h2>
+        <p id="courseSubheading">Published batches available for you.</p>
+      </div>
+    </div>
+
+    <div class="search-row">
+      <label class="search-box">
+        <span>⌕</span>
+        <input id="searchInput" type="search"
+          placeholder="Search course or batch name...">
+      </label>
+
+      <select class="sort-select" id="sortSelect">
+        <option value="name">Sort: Course name</option>
+        <option value="year">Sort: Academic year</option>
+      </select>
+    </div>
+
+    <div class="course-grid" id="courseGrid">
+      <div class="empty-state">Loading published courses...</div>
+    </div>
+
+    <div id="pageMessage"></div>
+  </section>
+
+  <section id="detailsPanel" class="details-panel">
+    <div id="detailsContent"></div>
+  </section>
+
+</main>
+</div>
+
+<nav class="bottom-nav">
+  <a href="../"><b>⌂</b>Home</a>
+  <a href="../learning/"><b>▤</b>Learning</a>
+  <a class="active" href="./"><b>▣</b>Explore</a>
+  <a href="../profile/"><b>◎</b>Profile</a>
+</nav>
+
+</div>
+
+<script type="module">
+
+import {
+  onAuthStateChanged,
+  signOut
+} from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
+
+import {
+  collection,
+  doc,
+  getDoc,
+  getDocs
+} from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
+
+import {
+  learningAuth,
+  learningDb
+} from "../../../firebase/learning-config.js";
+
+
+const $ = id => document.getElementById(id);
+
+let studentProfile = null;
+let studentClass = "";
+let courses = [];
+let subjects = [];
+let chapters = [];
+let lessons = [];
+let liveClasses = [];
+let selectedFilter = "__MY_CLASS__";
+let openedCourseId = null;
+
+
+/* ----------------------------------
+   Helpers
+---------------------------------- */
+
+function escapeHTML(value){
+  return String(value ?? "").replace(/[&<>"']/g,char=>({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#039;"
+  })[char]);
+}
+
+function normalize(value){
+  return String(value || "")
+    .trim()
+    .toLowerCase()
+    .replace(/\s+/g," ");
+}
+
+function formatDate(value){
+  if(!value) return "Date not announced";
+  const date = new Date(value + "T00:00:00");
+  if(Number.isNaN(date.getTime())) return value;
+  return date.toLocaleDateString(undefined,{
+    day:"numeric",
+    month:"short",
+    year:"numeric"
+  });
+}
+
+function formatTime(value){
+  if(!value) return "";
+  const parts = String(value).split(":");
+  if(parts.length < 2) return value;
+
+  const date = new Date();
+  date.setHours(Number(parts[0]),Number(parts[1]),0,0);
+
+  return date.toLocaleTimeString([],{
+    hour:"numeric",
+    minute:"2-digit"
+  });
+}
+
+
+/* ----------------------------------
+   Load academic collections
+---------------------------------- */
+
+async function loadAcademicData(){
+
+  const [
+    courseSnap,
+    subjectSnap,
+    chapterSnap,
+    lessonSnap,
+    liveSnap
+  ] = await Promise.all([
+
+    getDocs(collection(learningDb,"learningCourses")),
+
+    getDocs(collection(learningDb,"learningSubjects")),
+
+    getDocs(collection(learningDb,"learningChapters")),
+
+    getDocs(collection(learningDb,"learningLessons")),
+
+    getDocs(collection(learningDb,"learningLiveClasses"))
+
+  ]);
+
+  courses = courseSnap.docs.map(d=>({
+    id:d.id,
+    ...d.data()
+  }));
+
+  subjects = subjectSnap.docs.map(d=>({
+    id:d.id,
+    ...d.data()
+  }));
+
+  chapters = chapterSnap.docs.map(d=>({
+    id:d.id,
+    ...d.data()
+  }));
+
+  lessons = lessonSnap.docs.map(d=>({
+    id:d.id,
+    ...d.data()
+  }));
+
+  liveClasses = liveSnap.docs.map(d=>({
+    id:d.id,
+    ...d.data()
+  }));
+
+}
+
+
+/* ----------------------------------
+   Class filter
+---------------------------------- */
+
+function setFilter(value){
+
+  selectedFilter = value;
+
+  document.querySelectorAll(".filter-chip").forEach(button=>{
+    button.classList.toggle(
+      "active",
+      button.dataset.class === value
+    );
+  });
+
+  const heading = $("courseHeading");
+  const subheading = $("courseSubheading");
+
+  if(value === "__MY_CLASS__"){
+    heading.textContent = "Recommended for Your Class";
+    subheading.textContent = `Published batches for ${studentClass}.`;
+  }else if(value === "__ALL__"){
+    heading.textContent = "All Published Batches";
+    subheading.textContent = "Explore published courses across all classes.";
+  }else{
+    heading.textContent = `Batches for ${value}`;
+    subheading.textContent = `Published courses listed under ${value}.`;
+  }
+
+  closeDetails();
+  renderCourses();
+
+}
+
+
+function getVisibleCourses(){
+
+  let result = courses.filter(course =>
+    String(course.status || "").toLowerCase() === "published"
+  );
+
+  if(selectedFilter === "__MY_CLASS__"){
+    result = result.filter(course =>
+      normalize(course.className) === normalize(studentClass)
+    );
+  }else if(selectedFilter !== "__ALL__"){
+    result = result.filter(course =>
+      normalize(course.className) === normalize(selectedFilter)
+    );
+  }
+
+  const search = $("searchInput").value.trim().toLowerCase();
+
+  if(search){
+    result = result.filter(course =>
+      (course.title || "").toLowerCase().includes(search) ||
+      (course.description || "").toLowerCase().includes(search) ||
+      (course.className || "").toLowerCase().includes(search)
+    );
+  }
+
+  if($("sortSelect").value === "name"){
+    result.sort((a,b)=>
+      String(a.title || "").localeCompare(String(b.title || ""))
+    );
+  }else{
+    result.sort((a,b)=>
+      String(b.academicYear || "").localeCompare(String(a.academicYear || ""))
+    );
+  }
+
+  return result;
+}
+
+
+/* ----------------------------------
+   Course cards
+---------------------------------- */
+
+function renderCourses(){
+
+  const grid = $("courseGrid");
+  const visible = getVisibleCourses();
+
+  if(!visible.length){
+
+    grid.innerHTML = `
+      <div class="empty-state">
+        <div style="font-size:27px;margin-bottom:10px">▣</div>
+        <strong>No published batches found.</strong>
+        <br>
+        Try another class filter or check again later.
+      </div>
+    `;
+
+    return;
+  }
+
+  grid.innerHTML = visible.map(course=>{
+
+    const image = /^https?:\/\//i.test(course.thumbnail || "")
+      ? `<img class="course-image"
+          src="${escapeHTML(course.thumbnail)}"
+          alt="${escapeHTML(course.title || "Course")}"
+          loading="lazy">`
+      : `<div class="course-placeholder">Z</div>`;
+
+    return `
+      <article class="course-card">
+
+        ${image}
+
+        <div class="course-body">
+
+          <div class="course-top">
+            <span class="class-tag">
+              ${escapeHTML(course.className || "Course")}
+            </span>
+            <span class="published-tag">PUBLISHED</span>
+          </div>
+
+          <h3 class="course-title">
+            ${escapeHTML(course.title || "Untitled Course")}
+          </h3>
+
+          <p class="course-description">
+            ${escapeHTML(course.description || "Explore this Zenova academic programme.")}
+          </p>
+
+          <div class="course-year">
+            Academic Year: ${escapeHTML(course.academicYear || "Not specified")}
+          </div>
+
+          <div class="course-fee missing">
+            Fee information will be shown after Admin configures the batch fee.
+          </div>
+
+          <div class="card-actions">
+            <button class="btn btn-secondary"
+              data-details="${escapeHTML(course.id)}">
+              View Details
+            </button>
+
+            <button class="btn btn-primary"
+              data-buy="${escapeHTML(course.id)}">
+              Buy Now
+            </button>
+          </div>
+
+        </div>
+
+      </article>
+    `;
+
+  }).join("");
+
+}
+
+
+/* ----------------------------------
+   Course details in same page
+---------------------------------- */
+
+function closeDetails(){
+  openedCourseId = null;
+  $("detailsPanel").classList.remove("open");
+  $("detailsContent").innerHTML = "";
+}
+
+
+function showDetails(courseId){
+
+  const course = courses.find(c=>c.id === courseId);
+
+  if(!course) return;
+
+  if(openedCourseId === courseId){
+    closeDetails();
+    return;
+  }
+
+  openedCourseId = courseId;
+
+  const courseSubjects = subjects
+    .filter(s =>
+      s.courseId === courseId &&
+      String(s.status || "").toLowerCase() === "published"
+    )
+    .sort((a,b)=>Number(a.order || 0)-Number(b.order || 0));
+
+  const courseChapters = chapters
+    .filter(c =>
+      c.courseId === courseId &&
+      String(c.status || "").toLowerCase() === "published"
+    )
+    .sort((a,b)=>Number(a.order || 0)-Number(b.order || 0));
+
+  const courseLessons = lessons
+    .filter(l =>
+      l.courseId === courseId &&
+      String(l.status || "").toLowerCase() === "published"
+    )
+    .sort((a,b)=>Number(a.order || 0)-Number(b.order || 0));
+
+  const courseLiveClasses = liveClasses
+    .filter(c =>
+      c.courseId === courseId &&
+      !["draft","cancelled"].includes(
+        String(c.status || "").toLowerCase()
+      )
+    )
+    .sort((a,b)=>
+      `${a.classDate || ""} ${a.startTime || ""}`.localeCompare(
+        `${b.classDate || ""} ${b.startTime || ""}`
+      )
+    );
+
+
+  const subjectHTML = courseSubjects.length
+    ? courseSubjects.map(subject=>{
+
+        const subjectChapters = courseChapters.filter(
+          chapter=>chapter.subjectId === subject.id
+        );
+
+        const chapterHTML = subjectChapters.length
+          ? subjectChapters.map(chapter=>{
+
+              const chapterLessons = courseLessons.filter(
+                lesson=>lesson.chapterId === chapter.id
+              );
+
+              return `
+                <div class="chapter-item">
+                  <div class="chapter-name">
+                    ${escapeHTML(chapter.name || "Chapter")}
+                  </div>
+
+                  ${
+                    chapter.description
+                      ? `<p class="subject-description">${escapeHTML(chapter.description)}</p>`
+                      : ""
+                  }
+
+                  <div class="lesson-list">
+
+                    ${
+                      chapterLessons.length
+                      ? chapterLessons.map(lesson=>`
+                        <div class="lesson-item">
+                          <span>▶</span>
+                          <span>${escapeHTML(lesson.title || "Lesson")}</span>
+                          <span class="lesson-type">${escapeHTML(lesson.type || "")}</span>
+                        </div>
+                      `).join("")
+                      : `<div class="lesson-item">Lessons will be added soon.</div>`
+                    }
+
+                  </div>
+                </div>
+              `;
+
+            }).join("")
+          : `<div class="subject-description">Chapters will be added soon.</div>`;
+
+        return `
+          <div class="subject-item">
+
+            <div class="subject-name">
+              ${escapeHTML(subject.name || "Subject")}
+            </div>
+
+            ${
+              subject.description
+                ? `<div class="subject-description">${escapeHTML(subject.description)}</div>`
+                : ""
+            }
+
+            <div class="chapter-list">
+              ${chapterHTML}
+            </div>
+
+          </div>
+        `;
+
+      }).join("")
+    : `<div class="detail-description">Subjects for this course will be available soon.</div>`;
+
+
+  const liveHTML = courseLiveClasses.length
+    ? courseLiveClasses.map(live=>`
+        <div class="live-item">
+
+          <div>
+            <div class="live-title">
+              ${escapeHTML(live.title || "Live Class")}
+            </div>
+
+            <div class="live-meta">
+              ${escapeHTML(live.subjectName || "")}
+              ${live.teacherName ? " · " + escapeHTML(live.teacherName) : ""}
+              · ${escapeHTML(formatDate(live.classDate))}
+              · ${escapeHTML(formatTime(live.startTime))}
+            </div>
+          </div>
+
+          <span class="live-status">
+            ${escapeHTML(live.status || "Scheduled")}
+          </span>
+
+        </div>
+      `).join("")
+    : `<div class="detail-description">No live classes have been scheduled for this course yet.</div>`;
+
+
+  $("detailsContent").innerHTML = `
+
+    <div class="details-head">
+      <div>
+        <h3>${escapeHTML(course.title || "Course Details")}</h3>
+        <p>
+          ${escapeHTML(course.className || "")}
+          · ${escapeHTML(course.academicYear || "")}
+        </p>
+      </div>
+
+      <button class="close-details" id="closeDetails">
+        Close ×
+      </button>
+    </div>
+
+    <div class="detail-section">
+      <h4>About this course</h4>
+      <p class="detail-description">
+        ${escapeHTML(course.description || "Course description has not been added yet.")}
+      </p>
+    </div>
+
+    <div class="detail-section">
+      <h4>Subjects and syllabus</h4>
+      <div class="subject-list">
+        ${subjectHTML}
+      </div>
+    </div>
+
+    <div class="detail-section">
+      <h4>Scheduled live classes</h4>
+      ${liveHTML}
+    </div>
+
+    <div class="details-buy">
+      <div>
+        <strong>Ready to join this batch?</strong>
+        <span>Continue to the secure payment submission page.</span>
+      </div>
+
+      <button class="btn btn-primary" data-buy="${escapeHTML(course.id)}">
+        Buy Now
+      </button>
+    </div>
+
+  `;
+
+  $("detailsPanel").classList.add("open");
+
+  $("detailsPanel").scrollIntoView({
+    behavior:"smooth",
+    block:"start"
+  });
+
+}
+
+
+/* ----------------------------------
+   Payment navigation
+---------------------------------- */
+
+function goToPayment(courseId){
+
+  const course = courses.find(c=>c.id === courseId);
+
+  if(!course) return;
+
+  if(String(course.status || "").toLowerCase() !== "published"){
+    alert("This course is not currently available.");
+    return;
+  }
+
+  const eligible = normalize(course.className) === normalize(studentClass);
+
+  if(!eligible){
+    alert(
+      "This batch is listed for " +
+      (course.className || "another class") +
+      ". Your registered class is " + studentClass +
+      ". Please contact Zenova for eligibility confirmation."
+    );
+    return;
+  }
+
+  window.location.href =
+    `./payment/?batchId=${encodeURIComponent(courseId)}`;
+
+}
+
+
+/* ----------------------------------
+   Event handlers
+---------------------------------- */
+
+$("courseGrid").addEventListener("click",event=>{
+
+  const detailButton = event.target.closest("[data-details]");
+  const buyButton = event.target.closest("[data-buy]");
+
+  if(detailButton){
+    showDetails(detailButton.dataset.details);
+  }
+
+  if(buyButton){
+    goToPayment(buyButton.dataset.buy);
+  }
+
+});
+
+
+$("detailsContent").addEventListener("click",event=>{
+
+  if(event.target.closest("#closeDetails")){
+    closeDetails();
+  }
+
+  const buyButton = event.target.closest("[data-buy]");
+
+  if(buyButton){
+    goToPayment(buyButton.dataset.buy);
+  }
+
+});
+
+
+$("classFilters").addEventListener("click",event=>{
+
+  const button = event.target.closest("[data-class]");
+
+  if(!button) return;
+
+  setFilter(button.dataset.class);
+
+});
+
+
+$("searchInput").addEventListener("input",renderCourses);
+$("sortSelect").addEventListener("change",renderCourses);
+
+
+$("mobileMenu").addEventListener("click",()=>{
+  $("sidebar").classList.toggle("open");
+});
+
+
+document.addEventListener("click",event=>{
+
+  if(
+    window.innerWidth <= 700 &&
+    $("sidebar").classList.contains("open") &&
+    !$("sidebar").contains(event.target) &&
+    !$("mobileMenu").contains(event.target)
+  ){
+    $("sidebar").classList.remove("open");
+  }
+
+});
+
+
+$("logoutButton").addEventListener("click",async()=>{
+
+  try{
+    await signOut(learningAuth);
+    window.location.replace("../../login/");
+  }catch(error){
+    console.error(error);
+    alert("Unable to log out. Please try again.");
+  }
+
+});
+
+
+/* ----------------------------------
+   Authentication and profile
+---------------------------------- */
+
+onAuthStateChanged(learningAuth,async user=>{
+
+  if(!user){
+    window.location.replace("../../login/");
+    return;
+  }
+
+  try{
+
+    const profileSnap = await getDoc(
+      doc(learningDb,"learningUsers",user.uid)
+    );
+
+    if(!profileSnap.exists()){
+      window.location.replace("../../onboarding/");
+      return;
+    }
+
+    studentProfile = profileSnap.data();
+
+    if(
+      studentProfile.accountStatus &&
+      studentProfile.accountStatus !== "active"
+    ){
+      $("loading").textContent =
+        "Your account is inactive. Please contact Zenova support.";
+      return;
+    }
+
+    if(studentProfile.onboardingComplete !== true){
+      window.location.replace("../../onboarding/");
+      return;
+    }
+
+    studentClass =
+      studentProfile.className ||
+      studentProfile.standard ||
+      "";
+
+    const studentName =
+      studentProfile.studentName || "Student";
+
+    $("sideName").textContent = studentName;
+
+    $("sideClass").textContent =
+      studentClass || "Class not selected";
+
+    $("heroClass").textContent =
+      studentClass
+        ? "YOUR CLASS: " + studentClass
+        : "SELECT YOUR CLASS";
+
+    const photo =
+      studentProfile.profilePhoto ||
+      user.photoURL ||
+      "";
+
+    if(photo){
+      $("sidePhoto").src = photo;
+      $("profilePhoto").src = photo;
+    }
+
+    $("todayLabel").textContent =
+      new Date().toLocaleDateString(undefined,{
+        weekday:"short",
+        day:"numeric",
+        month:"short",
+        year:"numeric"
+      });
+
+    if(!studentClass){
+
+      $("loading").textContent =
+        "Your class is missing from your student profile. Please complete the class selection in onboarding.";
+
+      return;
+    }
+
+    await loadAcademicData();
+
+    $("loading").classList.add("hidden");
+    $("dashboard").classList.remove("hidden");
+
+    setFilter("__MY_CLASS__");
+
+  }catch(error){
+
+    console.error("Explore batches error:",error);
+
+    $("loading").textContent =
+      "Unable to load batches. Please refresh the page or check Firestore read permissions.";
+
+  }
+
+});
+
+</script>
+
+</body>
+</html>
