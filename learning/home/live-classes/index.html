@@ -56,13 +56,18 @@
     .brand-sub { color: #aebbd0; font-size: 9px; letter-spacing: 2px; margin-top: 3px; }
     .nav-label { color: #8192ad; font-size: 10px; font-weight: 750; letter-spacing: 1.5px; padding: 0 12px 10px; }
     .nav { display: grid; gap: 6px; }
-    .nav button {
+    .nav button, .nav .nav-link {
       width: 100%; display: flex; align-items: center; gap: 12px; text-align: left;
       padding: 12px 13px; border: 0; border-radius: 10px; background: transparent;
       color: #c5cfde; cursor: pointer; font-size: 13px; transition: .2s;
+      text-decoration: none; line-height: 1.35; font-family: inherit;
     }
-    .nav button:hover, .nav button.active { background: rgba(232,198,108,.12); color: #fff; }
-    .nav button.active { box-shadow: inset 3px 0 var(--gold); }
+    .nav button:hover, .nav button.active, .nav .nav-link:hover, .nav .nav-link.active {
+      background: rgba(232,198,108,.12); color: #fff;
+    }
+    .nav button.active, .nav .nav-link.active { box-shadow: inset 3px 0 var(--gold); }
+    .nav .nav-link:visited { color: #c5cfde; }
+    .nav .nav-link.active:visited, .nav .nav-link:hover { color: #fff; }
     .nav-icon { width: 19px; text-align: center; font-size: 16px; }
     .sidebar-bottom { margin-top: auto; border-top: 1px solid rgba(255,255,255,.1); padding: 17px 9px 0; }
     .student-mini { display: flex; align-items: center; gap: 10px; min-width: 0; }
