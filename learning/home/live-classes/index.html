@@ -1,12 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#10264a">
-  <title>My Learning | Zenova</title>
-
-  <style>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><meta name="theme-color" content="#10264a"><title>Live Classes | Zenova</title><style>
     :root {
       --navy: #10264a;
       --navy-deep: #0b1b35;
@@ -231,284 +224,98 @@
       .quick-card span { font-size: 9px; }
       .schedule-list { padding-left: 12px; padding-right: 12px; }
     }
-
-    /* My Learning content only; shared dashboard shell remains unchanged. */
-    .learning-intro { display:flex; justify-content:space-between; align-items:flex-end; gap:16px; margin-bottom:22px; }
-    .learning-intro p { color:var(--muted); font-size:13px; line-height:1.6; margin-top:7px; }
-    .learning-count { border:1px solid #e8dfc6; background:#fffdf7; color:#7e6527; border-radius:10px; padding:10px 13px; font-size:11px; font-weight:750; white-space:nowrap; }
-    .learning-panel { background:var(--surface); border:1px solid var(--line); border-radius:16px; box-shadow:var(--shadow); padding:22px; margin-bottom:20px; }
-    .panel-heading { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:17px; }
-    .panel-heading h2 { color:var(--navy); font-size:17px; }
-    .panel-heading p { color:var(--muted); font-size:11px; margin-top:5px; }
-    .batch-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; }
-    .batch-card { border:1px solid var(--line); border-radius:13px; overflow:hidden; background:#fff; }
-    .batch-thumb { width:100%; aspect-ratio:16/7; display:grid; place-items:center; background:linear-gradient(135deg,var(--navy),#244a79); color:var(--gold); font-size:34px; overflow:hidden; }
-    .batch-thumb img { width:100%; height:100%; object-fit:cover; }
-    .batch-body { padding:16px; }
-    .batch-kicker { color:#9a7b2d; font-size:9px; font-weight:850; letter-spacing:1.2px; text-transform:uppercase; }
-    .batch-body h3 { color:var(--navy); font-size:16px; margin-top:7px; }
-    .batch-meta { color:var(--muted); font-size:11px; margin-top:7px; line-height:1.6; }
-    .batch-actions { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-top:15px; }
-    .gold-button,.back-button { border:0; border-radius:9px; padding:10px 14px; background:var(--navy); color:#fff; font-size:11px; font-weight:800; cursor:pointer; }
-    .gold-button:hover { background:var(--navy-deep); }
-    .subtle-button { border:1px solid var(--line); border-radius:9px; padding:9px 12px; background:#fff; color:var(--navy); font-size:11px; font-weight:750; cursor:pointer; }
-    .crumbs { display:flex; align-items:center; flex-wrap:wrap; gap:8px; color:var(--muted); font-size:11px; margin:0 0 16px; }
-    .crumbs button { border:0; background:none; color:#8a6d28; font:inherit; font-weight:800; cursor:pointer; }
-    .learning-list { display:grid; gap:10px; }
-    .learning-row { display:flex; align-items:center; gap:13px; padding:14px; border:1px solid var(--line); border-radius:11px; background:#fff; }
-    .learning-row-icon { width:42px; height:42px; flex:0 0 42px; display:grid; place-items:center; border-radius:11px; background:var(--gold-soft); color:var(--navy); font-size:19px; }
-    .learning-row-copy { min-width:0; flex:1; }
-    .learning-row-copy strong { color:var(--navy); font-size:13px; }
-    .learning-row-copy p { color:var(--muted); font-size:10px; line-height:1.5; margin-top:4px; }
-    .empty-learning { border:1px dashed #d8dfeb; border-radius:12px; text-align:center; padding:36px 18px; color:var(--muted); }
-    .empty-learning .empty-symbol { color:#b18d3c; font-size:30px; margin-bottom:10px; }
-    .empty-learning strong { display:block; color:var(--navy); font-size:14px; margin-bottom:6px; }
-    .empty-learning p { font-size:11px; line-height:1.6; }
-    .lesson-player { margin-top:16px; border:1px solid var(--line); border-radius:13px; overflow:hidden; background:#0b1b35; }
-    .lesson-player iframe,.lesson-player video { display:block; width:100%; aspect-ratio:16/9; border:0; background:#000; }
-    .lesson-player-info { background:#fff; padding:14px 16px; }
-    .lesson-player-info strong { color:var(--navy); font-size:13px; }
-    .lesson-player-info p { color:var(--muted); font-size:11px; margin-top:5px; }
-    .loading-inline { color:var(--muted); font-size:12px; padding:22px 4px; }
-    @media(max-width:700px){ .learning-intro{align-items:flex-start;flex-direction:column}.batch-grid{grid-template-columns:1fr}.learning-panel{padding:16px}.learning-row{align-items:flex-start;flex-wrap:wrap}.learning-row .gold-button{margin-left:55px} }
-  </style>
-</head>
-
-<body>
-  <div id="loading"><div><span class="loader-dot"></span>Loading your Zenova dashboard...</div></div>
-
-  <div id="dashboard" class="app-shell hidden">
-    <aside class="sidebar" id="sidebar">
-      <div class="brand">
-        <div class="brand-mark">Z</div>
-        <div><div class="brand-name">ZENOVA</div><div class="brand-sub">EDUCATIONS</div></div>
-      </div>
-
-      <div class="nav-label">STUDENT MENU</div>
-      <nav class="nav" aria-label="Student navigation">
-        <button data-section="home"><span class="nav-icon">⌂</span>Home</button>
-        <button class="active" data-section="learning"><span class="nav-icon">▤</span>My Learning</button>
-        <button data-section="batches"><span class="nav-icon">▣</span>Explore Batches</button>
-        <button data-section="live"><span class="nav-icon">◉</span>Live Classes</button>
-        <button data-section="tests"><span class="nav-icon">✓</span>Tests & Exams</button>
-        <button data-section="materials"><span class="nav-icon">▧</span>Study Materials</button>
-        <button data-section="performance"><span class="nav-icon">▥</span>My Performance</button>
-        <button data-section="ai"><span class="nav-icon">✧</span>Zenova AI</button>
-        <button data-section="profile"><span class="nav-icon">◎</span>My Profile</button>
-      </nav>
-
-      <div class="sidebar-bottom">
-        <div class="student-mini">
-          <img class="avatar" id="sidePhoto" alt="">
-          <div style="min-width:0">
-            <div class="mini-name" id="sideName">Student</div>
-            <div class="mini-class" id="sideClass">Zenova Student</div>
-          </div>
-        </div>
-        <button class="logout" id="logoutButton">Log out of Zenova</button>
-      </div>
-    </aside>
-
-    <div class="main-wrap">
-      <header class="topbar">
-        <button class="mobile-menu" id="mobileMenu" aria-label="Open menu">☰</button>
-        <div class="topbar-title">Student Dashboard</div>
-        <div class="topbar-right">
-          <span class="date-label" id="todayLabel"></span>
-          <img class="top-avatar" id="profilePhoto" alt="Student profile">
-        </div>
-      </header>
-
-      <main class="content">
-        <section class="learning-intro">
-          <div>
-            <div class="eyebrow">YOUR ACADEMIC CLASSROOM</div>
-            <h1>My Learning</h1>
-            <p>Open your enrolled batch, explore subjects and chapters, and continue your lessons.</p>
-          </div>
-          <div class="learning-count" id="batchCount">LOADING BATCHES</div>
-        </section>
-
-        <section class="learning-panel" id="batchPanel">
-          <div class="panel-heading"><div><h2>Your Enrolled Batches</h2><p>Only batches approved by Zenova will appear here.</p></div></div>
-          <div id="batchGrid" class="batch-grid"><div class="loading-inline">Loading your enrolled batches...</div></div>
-        </section>
-
-        <section class="learning-panel hidden" id="coursePanel">
-          <div class="crumbs" id="courseCrumbs"><button type="button" data-back="batches">My Learning</button><span>›</span><span id="crumbCourse">Course</span></div>
-          <div class="panel-heading"><div><h2 id="courseHeading">Course subjects</h2><p id="courseSubheading">Choose a subject to begin learning.</p></div><button class="subtle-button" type="button" id="backToBatches">← All batches</button></div>
-          <div id="subjectList" class="learning-list"><div class="loading-inline">Loading subjects...</div></div>
-        </section>
-
-        <section class="learning-panel hidden" id="chapterPanel">
-          <div class="crumbs"><button type="button" id="crumbBackCourse">My Learning</button><span>›</span><button type="button" id="crumbBackSubjects">Subjects</button><span>›</span><span id="crumbSubject">Subject</span></div>
-          <div class="panel-heading"><div><h2 id="chapterHeading">Chapters</h2><p>Choose a chapter to view its lessons.</p></div></div>
-          <div id="chapterList" class="learning-list"><div class="loading-inline">Loading chapters...</div></div>
-        </section>
-
-        <section class="learning-panel hidden" id="lessonPanel">
-          <div class="crumbs"><button type="button" id="crumbLessonsHome">My Learning</button><span>›</span><button type="button" id="crumbLessonsCourse">Course</button><span>›</span><button type="button" id="crumbLessonsSubject">Subject</button><span>›</span><span id="crumbChapter">Chapter</span></div>
-          <div class="panel-heading"><div><h2 id="lessonHeading">Lessons</h2><p>Open a lesson to study its content.</p></div></div>
-          <div id="lessonList" class="learning-list"><div class="loading-inline">Loading lessons...</div></div>
-          <div id="lessonPlayer" class="hidden"></div>
-        </section>
-      </main>
-    </div>
-
-    <nav class="bottom-nav" aria-label="Mobile navigation">
-      <button data-section="home"><b>⌂</b>Home</button>
-      <button class="active" data-section="learning"><b>▤</b>Learning</button>
-      <button data-section="live"><b>◉</b>Live</button>
-      <button data-section="profile"><b>◎</b>Profile</button>
-    </nav>
-  </div>
-
-  <script type="module">
-    import { onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
-    import { collection, doc, getDoc, getDocs, query, where } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
-    import { learningAuth, learningDb } from "../../../firebase/learning-config.js";
-
-    const $ = id => document.getElementById(id);
-    let profile = null, activeCourse = null, activeSubject = null, activeChapter = null;
-    const courseCache = new Map();
-    const esc = value => String(value ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-    const visible = id => $(id).classList.remove("hidden");
-    const hide = id => $(id).classList.add("hidden");
-
-    function setSection(section) {
-      document.querySelectorAll(".nav button, .bottom-nav button").forEach(button => button.classList.toggle("active", button.dataset.section === section));
-      if (window.innerWidth <= 700) $("sidebar").classList.remove("open");
-    }
-    function showOnly(panel) {
-      ["batchPanel","coursePanel","chapterPanel","lessonPanel"].forEach(id => id === panel ? visible(id) : hide(id));
-    }
-    function emptyState(title, message, icon="▤") {
-      return `<div class="empty-learning"><div class="empty-symbol">${icon}</div><strong>${esc(title)}</strong><p>${esc(message)}</p></div>`;
-    }
-    function courseImage(course) {
-      const src = course.thumbnail || course.imageUrl || "";
-      return src ? `<img src="${esc(src)}" alt="${esc(course.title || "Course")}" loading="lazy">` : "Z";
-    }
-    function renderBatches(courses) {
-      $("batchCount").textContent = `${courses.length} ${courses.length === 1 ? "BATCH" : "BATCHES"}`;
-      if (!courses.length) {
-        $("batchGrid").className = "";
-        $("batchGrid").innerHTML = emptyState("No enrolled batches yet","Once your payment is approved by Zenova, your batch will appear here. Visit Explore Batches to discover available courses.","▣");
-        return;
-      }
-      $("batchGrid").className = "batch-grid";
-      $("batchGrid").innerHTML = courses.map(course => `
-        <article class="batch-card">
-          <div class="batch-thumb">${courseImage(course)}</div>
-          <div class="batch-body"><div class="batch-kicker">${esc(course.className || profile.className || "ZENOVA COURSE")}</div>
-            <h3>${esc(course.title || "Learning Batch")}</h3>
-            <div class="batch-meta">${esc(course.academicYear || "")} ${course.startDate ? ` · Starts ${esc(course.startDate)}` : ""}</div>
-            <div class="batch-actions"><span class="batch-meta">Access active</span><button class="gold-button" type="button" data-open-course="${esc(course.id)}">Start Learning →</button></div>
-          </div>
-        </article>`).join("");
-    }
-    async function loadEnrolledBatches(uid) {
-      $("batchGrid").innerHTML = '<div class="loading-inline">Checking your batch access...</div>';
-      try {
-        const enrollSnap = await getDocs(query(collection(learningDb,"learningBatchEnrollments"),where("uid","==",uid)));
-        const active = enrollSnap.docs.map(d=>({id:d.id,...d.data()})).filter(e => e.accessGranted === true && String(e.status || "").toLowerCase() === "active");
-        const courseIds = [...new Set(active.map(e=>e.courseId || e.batchId).filter(Boolean))];
-        const courses = [];
-        for (const id of courseIds) {
-          try {
-            const snap = await getDoc(doc(learningDb,"learningCourses",id));
-            if (snap.exists()) { const course={id:snap.id,...snap.data()}; courseCache.set(id,course); courses.push(course); }
-          } catch (err) { console.warn("Could not read enrolled course",id,err); }
-        }
-        renderBatches(courses);
-      } catch (error) {
-        console.error("Enrolled batches load failed:",error);
-        $("batchCount").textContent = "UNAVAILABLE";
-        $("batchGrid").innerHTML = emptyState("Unable to load your batches","Please refresh the page. If the issue continues, contact Zenova support about your account access.","!");
-      }
-    }
-    async function loadSubjects(course) {
-      activeCourse=course; showOnly("coursePanel");
-      $("crumbCourse").textContent=course.title || "Course";
-      $("courseHeading").textContent=course.title || "Course subjects";
-      $("courseSubheading").textContent="Choose a subject to begin learning.";
-      $("subjectList").innerHTML='<div class="loading-inline">Loading subjects...</div>';
-      try {
-        const snap=await getDocs(query(collection(learningDb,"learningSubjects"),where("courseId","==",course.id),where("status","==","published")));
-        const items=snap.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(Number(a.order)||0)-(Number(b.order)||0));
-        $("subjectList").innerHTML=items.length?items.map((x,i)=>`<article class="learning-row"><div class="learning-row-icon">▤</div><div class="learning-row-copy"><strong>${esc(x.name || `Subject ${i+1}`)}</strong><p>${esc(x.description || "Open this subject to view its chapters.")}</p></div><button class="gold-button" data-open-subject="${esc(x.id)}" type="button">View Chapters →</button></article>`).join(""):emptyState("Subjects are not published yet","Your subjects will appear here when Zenova publishes them for this batch.");
-        window._zenovaSubjects=items;
-      } catch(error) { console.error(error); $("subjectList").innerHTML=emptyState("Unable to load subjects","Please refresh and try again.","!"); }
-    }
-    async function loadChapters(subject) {
-      activeSubject=subject; showOnly("chapterPanel");
-      $("crumbSubject").textContent=subject.name || "Subject"; $("chapterHeading").textContent=subject.name || "Chapters";
-      $("chapterList").innerHTML='<div class="loading-inline">Loading chapters...</div>';
-      try {
-        const snap=await getDocs(query(collection(learningDb,"learningChapters"),where("courseId","==",activeCourse.id),where("subjectId","==",subject.id),where("status","==","published")));
-        const items=snap.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(Number(a.order)||0)-(Number(b.order)||0));
-        $("chapterList").innerHTML=items.length?items.map((x,i)=>`<article class="learning-row"><div class="learning-row-icon">${i+1}</div><div class="learning-row-copy"><strong>${esc(x.name || `Chapter ${i+1}`)}</strong><p>${esc(x.description || "View lessons in this chapter.")}</p></div><button class="gold-button" data-open-chapter="${esc(x.id)}" type="button">Open Lessons →</button></article>`).join(""):emptyState("Chapters are not published yet","Published chapters for this subject will appear here.");
-        window._zenovaChapters=items;
-      } catch(error) { console.error(error); $("chapterList").innerHTML=emptyState("Unable to load chapters","Please refresh and try again.","!"); }
-    }
-    async function loadLessons(chapter) {
-      activeChapter=chapter; showOnly("lessonPanel");
-      $("crumbChapter").textContent=chapter.name || "Chapter"; $("lessonHeading").textContent=chapter.name || "Lessons";
-      $("lessonList").innerHTML='<div class="loading-inline">Loading lessons...</div>'; hide("lessonPlayer");
-      try {
-        const snap=await getDocs(query(collection(learningDb,"learningLessons"),where("courseId","==",activeCourse.id),where("subjectId","==",activeSubject.id),where("chapterId","==",chapter.id),where("status","==","published")));
-        const items=snap.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(Number(a.order)||0)-(Number(b.order)||0));
-        $("lessonList").innerHTML=items.length?items.map((x,i)=>`<article class="learning-row"><div class="learning-row-icon">${String(x.type||"video").toLowerCase()==="video"?"▶":"▧"}</div><div class="learning-row-copy"><strong>${esc(x.title || `Lesson ${i+1}`)}</strong><p>${esc(x.description || (x.type || "Lesson"))}</p></div><button class="gold-button" data-open-lesson="${esc(x.id)}" type="button">Open Lesson →</button></article>`).join(""):emptyState("Lessons are not published yet","Lessons will appear here when they are published for this chapter.");
-        window._zenovaLessons=items;
-      } catch(error) { console.error(error); $("lessonList").innerHTML=emptyState("Unable to load lessons","Please refresh and try again.","!"); }
-    }
-    function playLesson(lesson) {
-      const url=String(lesson.contentUrl || lesson.videoUrl || "").trim();
-      if (!url) { alert("This lesson does not have a content link yet."); return; }
-      const safe=esc(url); let media="";
-      const yt=url.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|live\/)|youtu\.be\/)([A-Za-z0-9_-]{6,})/i);
-      if (yt) media=`<iframe src="https://www.youtube-nocookie.com/embed/${yt[1]}" title="${esc(lesson.title||"Lesson video")}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>`;
-      else if (/\.(mp4|webm|ogg)(\?.*)?$/i.test(url)) media=`<video controls playsinline controlsList="nodownload" src="${safe}"></video>`;
-      else media=`<div class="lesson-player-info"><strong>Open lesson content</strong><p>This content is hosted externally. Use the button below to open it.</p><a class="gold-button" href="${safe}" target="_blank" rel="noopener noreferrer">Open Content ↗</a></div>`;
-      $("lessonPlayer").innerHTML=`<div class="lesson-player">${media}<div class="lesson-player-info"><strong>${esc(lesson.title||"Lesson")}</strong><p>${esc(lesson.description||"")}</p></div></div>`;
-      visible("lessonPlayer"); $("lessonPlayer").scrollIntoView({behavior:"smooth",block:"start"});
-    }
-    function returnBatches(){showOnly("batchPanel");}
-    function returnCourse(){loadSubjects(activeCourse);}
-    function returnSubject(){loadChapters(activeSubject);}
-
-    document.querySelectorAll("[data-section]").forEach(button=>button.addEventListener("click",()=>{
-      const section=button.dataset.section; setSection(section);
-      const routes={home:"../",batches:"../explore-batches/",live:"../live-classes/",tests:"../tests/",materials:"../materials/",performance:"../performance/",ai:"../zenova-ai/",profile:"../profile/"};
-      if(section==="learning"){returnBatches();return;}
-      if(routes[section]) window.location.href=routes[section];
-    }));
-    $("mobileMenu").addEventListener("click",()=>$("sidebar").classList.toggle("open"));
-    document.addEventListener("click",e=>{if(window.innerWidth<=700 && $("sidebar").classList.contains("open") && !$("sidebar").contains(e.target) && !$("mobileMenu").contains(e.target)) $("sidebar").classList.remove("open");});
-    $("batchGrid").addEventListener("click",e=>{const b=e.target.closest("[data-open-course]");if(b){const course=courseCache.get(b.dataset.openCourse);if(course)loadSubjects(course);}});
-    $("subjectList").addEventListener("click",e=>{const b=e.target.closest("[data-open-subject]");if(b){const x=(window._zenovaSubjects||[]).find(v=>v.id===b.dataset.openSubject);if(x)loadChapters(x);}});
-    $("chapterList").addEventListener("click",e=>{const b=e.target.closest("[data-open-chapter]");if(b){const x=(window._zenovaChapters||[]).find(v=>v.id===b.dataset.openChapter);if(x)loadLessons(x);}});
-    $("lessonList").addEventListener("click",e=>{const b=e.target.closest("[data-open-lesson]");if(b){const x=(window._zenovaLessons||[]).find(v=>v.id===b.dataset.openLesson);if(x)playLesson(x);}});
-    $("backToBatches").addEventListener("click",returnBatches);
-    $("courseCrumbs").addEventListener("click",e=>{if(e.target.closest('[data-back="batches"]'))returnBatches();});
-    $("crumbBackCourse").addEventListener("click",returnBatches); $("crumbBackSubjects").addEventListener("click",returnCourse);
-    $("crumbLessonsHome").addEventListener("click",returnBatches); $("crumbLessonsCourse").addEventListener("click",returnCourse); $("crumbLessonsSubject").addEventListener("click",returnSubject);
-    $("logoutButton").addEventListener("click",async()=>{try{await signOut(learningAuth);window.location.replace("../login/");}catch(e){console.error(e);alert("Unable to log out. Please try again.");}});
-    $("todayLabel").textContent=new Date().toLocaleDateString(undefined,{weekday:"short",day:"numeric",month:"short",year:"numeric"});
-
-    onAuthStateChanged(learningAuth,async user=>{
-      if(!user){window.location.replace("../login/");return;}
-      try{
-        const snap=await getDoc(doc(learningDb,"learningUsers",user.uid));
-        if(!snap.exists()){window.location.replace("../onboarding/");return;}
-        profile=snap.data();
-        if(profile.accountStatus && profile.accountStatus!=="active"){ $("loading").textContent="Your account is inactive. Please contact Zenova support.";return; }
-        if(profile.onboardingComplete!==true){window.location.replace("../onboarding/");return;}
-        const name=profile.studentName||"Student"; $("sideName").textContent=name; $("sideClass").textContent=profile.className||profile.standard||"Zenova Student";
-        const photo=profile.profilePhoto||user.photoURL||""; if(photo){$("profilePhoto").src=photo;$("sidePhoto").src=photo;}
-        $("loading").classList.add("hidden"); $("dashboard").classList.remove("hidden"); await loadEnrolledBatches(user.uid);
-      }catch(error){console.error("My Learning page error:",error);$("loading").textContent="Unable to load My Learning. Please refresh.";}
-    });
-  </script>
-</body>
-</html>
+  
+    .page-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:22px}
+    .page-head p{color:var(--muted);font-size:13px;margin-top:7px;line-height:1.6}
+    .today-pill{background:#fffdf7;border:1px solid #e8dfc6;color:#7e6527;padding:10px 13px;border-radius:10px;font-size:11px;white-space:nowrap}
+    .section-block{margin:26px 0}
+    .section-heading{display:flex;justify-content:space-between;align-items:end;gap:12px;margin-bottom:13px}
+    .section-heading h2{font-size:17px;color:var(--navy);letter-spacing:-.3px}
+    .section-heading p{font-size:11px;color:var(--muted);margin-top:5px}
+    .live-feature{position:relative;overflow:hidden;background:linear-gradient(115deg,#0b1b35,#173b67 72%,#284b70);color:#fff;border-radius:17px;padding:24px;box-shadow:var(--shadow);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:center}
+    .live-feature:after{content:"";position:absolute;width:230px;height:230px;border:1px solid rgba(232,198,108,.18);border-radius:50%;right:9%;top:-145px;pointer-events:none}
+    .live-kicker{color:var(--gold);font-size:10px;font-weight:850;letter-spacing:1.7px;margin-bottom:12px}
+    .live-feature h2{font-size:clamp(20px,2.2vw,28px);line-height:1.25;margin-bottom:9px;max-width:700px}
+    .live-feature p{font-size:12px;color:#d1dbea;line-height:1.7}
+    .live-meta{display:flex;flex-wrap:wrap;gap:8px 17px;margin-top:15px;color:#dbe4f1;font-size:11px}
+    .live-meta span{display:flex;align-items:center;gap:6px}
+    .live-actions{display:flex;align-items:center;gap:10px;position:relative;z-index:1}
+    .join-btn{border:0;background:var(--gold);color:#142747;border-radius:9px;padding:12px 17px;font-size:11px;font-weight:850;cursor:pointer;white-space:nowrap}
+    .join-btn:hover{filter:brightness(1.04);transform:translateY(-1px)}
+    .live-dot{display:inline-flex;align-items:center;gap:7px;color:#ffe3e3;font-size:10px;font-weight:850;letter-spacing:1px}
+    .live-dot:before{content:"";width:8px;height:8px;border-radius:50%;background:#ff6262;box-shadow:0 0 0 4px #ff626226;animation:pulse 1.1s infinite alternate}
+    .filters{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 14px}
+    .filter-btn{border:1px solid var(--line);background:#fff;color:#65748a;padding:8px 13px;border-radius:8px;font-size:11px;font-weight:700;cursor:pointer}
+    .filter-btn.active{background:var(--navy);border-color:var(--navy);color:#fff}
+    .class-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+    .class-card{background:#fff;border:1px solid var(--line);border-radius:13px;padding:16px;box-shadow:0 5px 18px rgba(16,38,74,.035);min-width:0}
+    .card-top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
+    .subject-tag{font-size:10px;font-weight:800;color:#8b702d;background:var(--gold-soft);padding:6px 9px;border-radius:7px}
+    .status{font-size:9px;font-weight:850;text-transform:uppercase;letter-spacing:.5px;padding:6px 8px;border-radius:20px;background:#edf2fa;color:#617086;white-space:nowrap}
+    .status.live{background:#fff0f0;color:#c43f45}.status.upcoming{background:#fff6df;color:#9b741d}.status.completed{background:#eaf6ef;color:#21804e}.status.cancelled{background:#fceeee;color:#b33c3c}
+    .class-card h3{font-size:14px;color:var(--ink);margin-bottom:7px;line-height:1.4}
+    .class-description{font-size:11px;color:var(--muted);line-height:1.6;min-height:18px}
+    .card-details{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:15px 0;padding:12px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+    .detail-label{font-size:9px;color:#8b96a7;text-transform:uppercase;letter-spacing:.7px;margin-bottom:4px}.detail-value{font-size:11px;color:#334155;font-weight:700}
+    .card-bottom{display:flex;align-items:center;justify-content:space-between;gap:10px}
+    .teacher{font-size:10px;color:var(--muted)}
+    .card-action{border:1px solid #e5d59f;background:#fffdf7;color:#7d6427;border-radius:8px;padding:8px 11px;font-size:10px;font-weight:800;cursor:pointer;text-decoration:none}
+    .card-action.primary-action{background:var(--navy);border-color:var(--navy);color:#fff}
+    .empty-state{background:#fff;border:1px dashed #dce3ed;border-radius:13px;padding:28px 18px;text-align:center;color:var(--muted);font-size:12px;line-height:1.7;grid-column:1/-1}
+    .empty-state strong{display:block;color:var(--ink);font-size:13px;margin-bottom:5px}
+    .schedule-table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+    .schedule-table th,.schedule-table td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);font-size:11px}
+    .schedule-table th{color:#718096;background:#fafbfd;font-size:9px;text-transform:uppercase;letter-spacing:.8px}
+    .schedule-table tr:last-child td{border-bottom:0}
+    .recording-link{color:#8b702d;font-weight:800;text-decoration:none;font-size:10px}
+    .notice{background:#fffdf7;border:1px solid #efe3bd;color:#806a32;padding:12px 14px;border-radius:10px;font-size:11px;line-height:1.6;margin-top:15px}
+    .error-note{color:#b33c3c}
+    @media(max-width:900px){.class-grid{grid-template-columns:1fr}}
+    @media(max-width:700px){.page-head{align-items:flex-start;flex-direction:column}.live-feature{grid-template-columns:1fr;padding:20px}.live-actions{justify-content:flex-start}.schedule-table{display:block;overflow-x:auto;white-space:nowrap}}
+</style></head><body>
+<div id="loading"><div><span class="loader-dot"></span>Loading your Zenova classroom...</div></div>
+<div id="dashboard" class="app-shell hidden">
+<aside class="sidebar" id="sidebar"><div class="brand"><div class="brand-mark">Z</div><div><div class="brand-name">ZENOVA</div><div class="brand-sub">EDUCATIONS</div></div></div>
+<div class="nav-label">STUDENT MENU</div><nav class="nav" aria-label="Student navigation">
+<a href="../" class="nav-link"><span class="nav-icon">⌂</span>Home</a>
+<a href="../learning/" class="nav-link"><span class="nav-icon">▤</span>My Learning</a>
+<a href="../explore-batches/" class="nav-link"><span class="nav-icon">▣</span>Explore Batches</a>
+<a href="./" class="nav-link active" aria-current="page"><span class="nav-icon">◉</span>Live Classes</a>
+<a href="../tests/" class="nav-link"><span class="nav-icon">✓</span>Tests &amp; Exams</a>
+<a href="../materials/" class="nav-link"><span class="nav-icon">▧</span>Study Materials</a>
+<a href="../performance/" class="nav-link"><span class="nav-icon">▥</span>My Performance</a>
+<a href="../zenova-ai/" class="nav-link"><span class="nav-icon">✧</span>Zenova AI</a>
+<a href="../profile/" class="nav-link"><span class="nav-icon">◎</span>My Profile</a></nav>
+<div class="sidebar-bottom"><div class="student-mini"><img class="avatar" id="sidePhoto" alt=""><div style="min-width:0"><div class="mini-name" id="sideName">Student</div><div class="mini-class" id="sideClass">Zenova Student</div></div></div><button class="logout" id="logoutButton">Log out of Zenova</button></div></aside>
+<div class="main-wrap"><header class="topbar"><button class="mobile-menu" id="mobileMenu" aria-label="Open menu">☰</button><div class="topbar-title">Live Classes</div><div class="topbar-right"><span class="date-label" id="todayLabel"></span><img class="top-avatar" id="profilePhoto" alt="Student profile"></div></header>
+<main class="content"><div class="page-head"><div><div class="eyebrow">YOUR VIRTUAL CLASSROOM</div><h1>Live Classes</h1><p>Join your scheduled classes, meet your teachers and continue learning.</p></div><div class="today-pill" id="todayPill">Today's classes</div></div>
+<section class="section-block"><div class="section-heading"><div><h2>Live Now</h2><p>Classes currently being conducted</p></div><span class="live-dot" id="liveCount">LIVE</span></div><div id="liveNow" class="class-grid"><div class="empty-state">Checking for live classes...</div></div></section>
+<section class="section-block"><div class="section-heading"><div><h2>Find a Class</h2><p>Browse your batch's class schedule</p></div></div><div class="filters" id="filters"><button class="filter-btn active" data-filter="all">All Classes</button><button class="filter-btn" data-filter="upcoming">Upcoming</button><button class="filter-btn" data-filter="completed">Completed</button><button class="filter-btn" data-filter="recordings">Recordings</button></div><div id="classList" class="class-grid"><div class="empty-state">Loading your classes...</div></div></section>
+<section class="section-block"><div class="section-heading"><div><h2>Today's Schedule</h2><p>Your classes arranged by start time</p></div></div><div id="todaySchedule"><div class="empty-state">Loading today's schedule...</div></div></section>
+<div class="notice">Your live classes are displayed according to the batches in which your admission has been approved. If a class is missing, please contact Zenova support.</div>
+</main></div></div>
+<script type="module">
+import { onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
+import { collection, doc, getDoc, getDocs, query, where } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
+import { learningAuth, learningDb } from "../../../firebase/learning-config.js";
+const $=id=>document.getElementById(id);let allClasses=[];let activeFilter='all';let studentBatchIds=[];
+const dateKey=(d=new Date())=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function fmtTime(v){if(!v)return 'Time not set';const [h,m]=String(v).split(':').map(Number);if(Number.isNaN(h)||Number.isNaN(m))return esc(v);const d=new Date();d.setHours(h,m,0,0);return d.toLocaleTimeString([],{hour:'numeric',minute:'2-digit'});}
+function fmtDate(v){if(!v)return 'Date not set';const d=new Date(v+'T00:00:00');return Number.isNaN(d.getTime())?esc(v):d.toLocaleDateString([],{day:'numeric',month:'short',year:'numeric'});}
+function statusOf(c){return String(c.status||'scheduled').toLowerCase();}
+function isRecording(c){return Boolean(c.recordingUrl||c.recordingURL||c.recordingLink);}
+function validUrl(v){return /^https?:\/\//i.test(String(v||''));}
+function actionFor(c){const s=statusOf(c);if(s==='live'&&validUrl(c.liveUrl))return `<a class="card-action primary-action" href="${esc(c.liveUrl)}" target="_blank" rel="noopener noreferrer">Join Live Class ↗</a>`;if(isRecording(c)&&validUrl(c.recordingUrl||c.recordingURL||c.recordingLink))return `<a class="card-action" href="${esc(c.recordingUrl||c.recordingURL||c.recordingLink)}" target="_blank" rel="noopener noreferrer">Watch Recording ↗</a>`;if(s==='live')return '<span class="card-action">Joining unavailable</span>';if(s==='completed')return '<span class="card-action">Class completed</span>';if(s==='cancelled')return '<span class="card-action">Cancelled</span>';return '<span class="card-action">Upcoming</span>';}
+function card(c){const s=statusOf(c),label=s==='live'?'LIVE NOW':s==='completed'?'COMPLETED':s==='cancelled'?'CANCELLED':'UPCOMING';const cls=s==='live'?'live':s==='completed'?'completed':s==='cancelled'?'cancelled':'upcoming';return `<article class="class-card"><div class="card-top"><span class="subject-tag">${esc(c.subjectName||'CLASS')}</span><span class="status ${cls}">${label}</span></div><h3>${esc(c.title||c.subjectName||'Live Class')}</h3><div class="class-description">${esc([c.courseName,c.chapterName].filter(Boolean).join(' · ')||c.description||'Scheduled learning session')}</div><div class="card-details"><div><div class="detail-label">Date</div><div class="detail-value">${fmtDate(c.classDate)}</div></div><div><div class="detail-label">Time</div><div class="detail-value">${fmtTime(c.startTime)} – ${fmtTime(c.endTime)}</div></div></div><div class="card-bottom"><span class="teacher">Teacher: ${esc(c.teacherName||'Zenova Faculty')}</span>${actionFor(c)}</div></article>`;}
+function empty(msg){return `<div class="empty-state"><strong>${esc(msg)}</strong>Your scheduled classes will appear here when published by Zenova.</div>`;}
+function render(){const today=dateKey();const visible=allClasses.filter(c=>!['draft','cancelled'].includes(statusOf(c)));const live=visible.filter(c=>statusOf(c)==='live');$('liveCount').textContent=live.length?`${live.length} LIVE`:'NO LIVE CLASS';$('liveNow').innerHTML=live.length?live.map(card).join(''):empty('No class is live right now.');let filtered=visible;if(activeFilter==='upcoming')filtered=visible.filter(c=>statusOf(c)==='scheduled');if(activeFilter==='completed')filtered=visible.filter(c=>statusOf(c)==='completed');if(activeFilter==='recordings')filtered=visible.filter(isRecording);filtered.sort((a,b)=>`${a.classDate||''} ${a.startTime||''}`.localeCompare(`${b.classDate||''} ${b.startTime||''}`));$('classList').innerHTML=filtered.length?filtered.map(card).join(''):empty(activeFilter==='recordings'?'No recordings published yet.':activeFilter==='upcoming'?'No upcoming classes found.':activeFilter==='completed'?'No completed classes found.':'No classes have been scheduled for your batch yet.');const todays=visible.filter(c=>c.classDate===today).sort((a,b)=>String(a.startTime||'').localeCompare(String(b.startTime||'')));$('todaySchedule').innerHTML=todays.length?`<table class="schedule-table"><thead><tr><th>Time</th><th>Class</th><th>Subject</th><th>Status</th></tr></thead><tbody>${todays.map(c=>`<tr><td>${fmtTime(c.startTime)} – ${fmtTime(c.endTime)}</td><td><strong>${esc(c.title||'Live Class')}</strong></td><td>${esc(c.subjectName||'—')}</td><td><span class="status ${statusOf(c)==='live'?'live':statusOf(c)==='completed'?'completed':'upcoming'}">${esc(statusOf(c))}</span></td></tr>`).join('')}</tbody></table>`:empty('No classes scheduled for today.');}
+$('filters').addEventListener('click',e=>{const b=e.target.closest('[data-filter]');if(!b)return;activeFilter=b.dataset.filter;document.querySelectorAll('.filter-btn').forEach(x=>x.classList.toggle('active',x===b));render();});
+$('mobileMenu').addEventListener('click',()=>$('sidebar').classList.toggle('open'));document.addEventListener('click',e=>{if(window.innerWidth<=700&&$('sidebar').classList.contains('open')&&!$('sidebar').contains(e.target)&&!$('mobileMenu').contains(e.target))$('sidebar').classList.remove('open');});
+$('logoutButton').addEventListener('click',async()=>{try{await signOut(learningAuth);location.replace('../login/');}catch(e){console.error(e);alert('Unable to log out. Please try again.');}});
+$('todayLabel').textContent=new Date().toLocaleDateString([],{weekday:'short',day:'numeric',month:'short',year:'numeric'});$('todayPill').textContent=new Date().toLocaleDateString([],{weekday:'long',day:'numeric',month:'long'});
+onAuthStateChanged(learningAuth,async user=>{if(!user){location.replace('../login/');return;}try{const profileSnap=await getDoc(doc(learningDb,'learningUsers',user.uid));const profile=profileSnap.exists()?profileSnap.data():{};const name=profile.name||profile.studentName||profile.fullName||user.displayName||'Student';$('sideName').textContent=name;$('sideClass').textContent=profile.className||profile.standard||'Zenova Student';const photo=profile.photoURL||profile.profilePhoto||profile.photoUrl||user.photoURL||'';if(photo){$('sidePhoto').src=photo;$('profilePhoto').src=photo;}else{$('sidePhoto').style.visibility='hidden';$('profilePhoto').style.visibility='hidden';}
+const enrollSnap=await getDocs(query(collection(learningDb,'learningBatchEnrollments'),where('uid','==',user.uid)));studentBatchIds=enrollSnap.docs.map(d=>d.data()).filter(x=>x.accessGranted===true&&String(x.status||'').toLowerCase()==='active').map(x=>x.courseId).filter(Boolean);if(!studentBatchIds.length){allClasses=[];render();$('classList').innerHTML=empty('No approved batch found yet.');$('liveNow').innerHTML=empty('Your live classes will appear after batch approval.');$('todaySchedule').innerHTML=empty('No approved batch is linked to your account.');$('loading').classList.add('hidden');$('dashboard').classList.remove('hidden');return;}
+const snap=await getDocs(collection(learningDb,'learningLiveClasses'));allClasses=snap.docs.map(d=>({id:d.id,...d.data()})).filter(c=>studentBatchIds.includes(c.courseId));render();$('loading').classList.add('hidden');$('dashboard').classList.remove('hidden');
+}catch(error){console.error('Live classes load failed:',error);$('loading').innerHTML=`<div class="empty-state error-note"><strong>Unable to load Live Classes</strong>${esc(error.code||error.message||'Please refresh and try again.')}<br><button class="join-btn" onclick="location.reload()" style="margin-top:12px">Try Again</button></div>`;}});
+</script></body></html>
