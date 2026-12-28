@@ -187,7 +187,7 @@ button:disabled{
 table{
   width:100%;
   border-collapse:collapse;
-  min-width:700px;
+  min-width:900px;
 }
 
 th,td{
@@ -218,7 +218,7 @@ td{color:#334155}
   color:#9b6a10;
 }
 
-.empty{
+.fee-preview{font-size:12px;color:#64748b;margin-top:7px}.field-hint{font-size:10px;color:#8a95a5;margin-top:6px}.empty{
   text-align:center;
   padding:35px;
   color:#8a95a5;
@@ -346,6 +346,23 @@ td{color:#334155}
           >
         </div>
 
+        <div class="field">
+          <label>Batch Fee (₹) *</label>
+          <input id="fee" type="number" min="0" step="1" required placeholder="Example: 12000">
+          <div class="field-hint">The regular course fee shown to students.</div>
+        </div>
+
+        <div class="field">
+          <label>Discounted Fee (₹) — optional</label>
+          <input id="discountedFee" type="number" min="0" step="1" placeholder="Example: 9900">
+          <div class="field-hint">Leave blank if there is no discount.</div>
+        </div>
+
+        <div class="field">
+          <label>Batch Start Date</label>
+          <input id="startDate" type="date">
+        </div>
+
         <div class="field full">
           <label>Course Thumbnail URL</label>
           <input
@@ -427,6 +444,8 @@ td{color:#334155}
             <th>Course Name</th>
             <th>Class</th>
             <th>Academic Year</th>
+            <th>Batch Fee</th>
+            <th>Start Date</th>
             <th>Status</th>
             <th>Actions</th>
           </tr>
@@ -434,7 +453,7 @@ td{color:#334155}
 
         <tbody id="courseRows">
           <tr>
-            <td colspan="5" class="empty">
+            <td colspan="7" class="empty">
               Loading courses...
             </td>
           </tr>
@@ -620,7 +639,7 @@ async function loadCourses(){
 
     $("courseRows").innerHTML = `
       <tr>
-        <td colspan="5" class="empty">
+        <td colspan="7" class="empty">
           Unable to load courses. Check Firestore permissions.
         </td>
       </tr>
@@ -676,7 +695,7 @@ function renderCourses(){
 
     $("courseRows").innerHTML = `
       <tr>
-        <td colspan="5" class="empty">
+        <td colspan="7" class="empty">
           No courses found.
         </td>
       </tr>
@@ -706,6 +725,13 @@ function renderCourses(){
         <td>
           ${escapeHTML(course.academicYear || "-")}
         </td>
+
+        <td>
+          <strong>₹${Number(course.discountedFee ?? course.fee ?? 0).toLocaleString("en-IN")}</strong>
+          ${course.discountedFee != null && course.discountedFee !== "" ? `<div class="field-hint"><s>₹${Number(course.fee || 0).toLocaleString("en-IN")}</s></div>` : ""}
+        </td>
+
+        <td>${escapeHTML(course.startDate || "To be announced")}</td>
 
         <td>
           <span class="status ${status==="draft"?"draft":""}">
@@ -778,6 +804,19 @@ $("courseForm").addEventListener("submit",async event=>{
 
   }
 
+  const regularFee = Number($("fee").value);
+  const discountedFee = $("discountedFee").value === "" ? null : Number($("discountedFee").value);
+
+  if(!Number.isFinite(regularFee) || regularFee < 0){
+    showMessage("Enter a valid batch fee.",true);
+    return;
+  }
+
+  if(discountedFee !== null && (!Number.isFinite(discountedFee) || discountedFee < 0 || discountedFee > regularFee)){
+    showMessage("Discounted fee must be valid and cannot be greater than the regular fee.",true);
+    return;
+  }
+
   const courseData = {
 
     title,
@@ -785,6 +824,12 @@ $("courseForm").addEventListener("submit",async event=>{
     className,
 
     academicYear,
+
+    fee:regularFee,
+
+    discountedFee:discountedFee,
+
+    startDate:$("startDate").value || "",
 
     thumbnail:$("thumbnail").value.trim(),
 
@@ -874,6 +919,12 @@ $("courseRows").addEventListener("click",async event=>{
     $("className").value = course.className || "";
 
     $("academicYear").value = course.academicYear || "";
+
+    $("fee").value = course.fee ?? course.courseFee ?? course.price ?? "";
+
+    $("discountedFee").value = course.discountedFee ?? "";
+
+    $("startDate").value = course.startDate || course.startOn || course.batchStartDate || "";
 
     $("thumbnail").value = course.thumbnail || "";
 
