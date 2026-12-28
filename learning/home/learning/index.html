@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Learning | Zenova Educations</title>
+<style>
+:root{--navy:#071b49;--blue:#1747a6;--gold:#d8ad4b;--ink:#18243b;--muted:#718096;--bg:#f4f7fc;--line:#e5eaf2;--white:#fff;--green:#16845b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Inter,Arial,sans-serif;color:var(--ink)}
+button{font:inherit;cursor:pointer}.app{min-height:100vh;display:grid;grid-template-columns:250px 1fr}
+.sidebar{background:linear-gradient(180deg,#071b49,#102e68);color:#fff;padding:25px 17px;display:flex;flex-direction:column}
+.brand{padding:5px 12px 28px;border-bottom:1px solid #ffffff22;margin-bottom:22px}.brand-mark{width:39px;height:39px;border:2px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:var(--gold);font-weight:800;margin-bottom:9px}.brand strong{letter-spacing:2px;font-size:17px}.brand small{display:block;color:#c8d4eb;letter-spacing:2px;font-size:9px;margin-top:4px}
+.nav-label{font-size:10px;letter-spacing:1.6px;color:#9eb0d0;padding:0 12px 10px}.nav a{display:flex;gap:12px;align-items:center;padding:12px;border-radius:10px;color:#dce5f5;text-decoration:none;font-size:13px;margin:3px 0}.nav a.active,.nav a:hover{background:#ffffff18;color:#fff}.nav .ico{width:20px;text-align:center;font-size:17px}.side-bottom{margin-top:auto;padding:15px 12px;color:#aebfdd;font-size:11px;line-height:1.6}
+.main{min-width:0}.topbar{height:72px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 34px}.topbar span{font-size:13px;color:var(--muted)}.user{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:700}.avatar{width:34px;height:34px;border-radius:50%;background:#eaf0fc;color:var(--blue);display:grid;place-items:center}
+.content{max-width:1240px;margin:auto;padding:30px 34px 60px}.eyebrow{font-size:11px;color:var(--blue);font-weight:800;letter-spacing:1.6px}.heading{display:flex;justify-content:space-between;gap:15px;align-items:flex-end;margin:8px 0 24px}.heading h1{font-size:29px;margin:0;color:var(--navy)}.heading p{margin:8px 0 0;color:var(--muted);font-size:13px}.back{border:1px solid var(--line);background:#fff;border-radius:9px;padding:10px 14px;color:var(--navy);font-weight:700}
+.welcome{background:linear-gradient(115deg,#0a2258,#1d4caa);color:white;border-radius:18px;padding:24px 27px;display:flex;justify-content:space-between;align-items:center;margin-bottom:25px;overflow:hidden;position:relative}.welcome:after{content:"Z";position:absolute;right:45px;top:-40px;font-size:170px;font-weight:900;color:#ffffff0c}.welcome h2{font-size:20px;margin:0 0 8px}.welcome p{font-size:13px;color:#d5e0f4;margin:0}.welcome .pill{position:relative;z-index:1;border:1px solid #ffffff55;border-radius:30px;padding:9px 14px;font-size:11px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:25px}.stat{background:#fff;border:1px solid var(--line);border-radius:13px;padding:17px}.stat small{color:var(--muted);font-size:11px}.stat strong{display:block;font-size:24px;color:var(--navy);margin-top:7px}
+.section-title{display:flex;justify-content:space-between;align-items:center;margin:25px 0 14px}.section-title h3{font-size:16px;margin:0;color:var(--navy)}.section-title span{font-size:11px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.course-card,.item-card,.player-card,.empty,.notice{background:#fff;border:1px solid var(--line);border-radius:14px}.course-card{overflow:hidden}.course-banner{height:112px;background:linear-gradient(120deg,#10295f,#3568c0);display:flex;align-items:center;justify-content:space-between;padding:20px;color:white}.course-banner .symbol{font-size:44px;opacity:.28;font-weight:900}.course-banner small{font-size:10px;letter-spacing:1.4px;color:#d8e4fb}.course-banner h3{margin:8px 0 0;font-size:19px}.course-body{padding:17px}.meta{font-size:11px;color:var(--muted);margin-bottom:15px}.primary{border:0;background:var(--blue);color:white;border-radius:9px;padding:10px 14px;font-size:12px;font-weight:700}.secondary{border:1px solid var(--line);background:#fff;color:var(--navy);border-radius:9px;padding:10px 14px;font-size:12px;font-weight:700}
+.item-card{padding:17px;display:flex;align-items:center;gap:14px;text-align:left;width:100%;color:var(--ink)}.item-icon{width:43px;height:43px;flex:0 0 43px;border-radius:12px;background:#edf2ff;color:var(--blue);display:grid;place-items:center;font-size:19px}.item-copy{min-width:0;flex:1}.item-copy strong{display:block;font-size:14px;color:var(--navy)}.item-copy small{display:block;color:var(--muted);font-size:11px;margin-top:5px}.chev{color:#8b9ab1;font-size:20px}
+.player-card{padding:18px}.video-wrap{position:relative;width:100%;aspect-ratio:16/9;background:#08162e;border-radius:11px;overflow:hidden}.video-wrap iframe,.video-wrap video{width:100%;height:100%;border:0}.player-title{font-size:18px;color:var(--navy);margin:16px 0 6px}.player-desc{font-size:12px;color:var(--muted);line-height:1.6}
+.empty,.notice{padding:28px;text-align:center}.empty .big{font-size:34px}.empty h3{margin:10px 0 7px;color:var(--navy)}.empty p{font-size:12px;color:var(--muted);line-height:1.6;max-width:520px;margin:0 auto 15px}.notice{text-align:left;color:#7a5b14;background:#fff9e9;border-color:#f2e3b9;font-size:12px;line-height:1.6;margin-bottom:15px}
+.breadcrumb{font-size:11px;color:var(--muted);margin:0 0 17px}.breadcrumb button{border:0;background:none;color:var(--blue);padding:0;font-size:11px}
+.loader{padding:35px;text-align:center;color:var(--muted);font-size:13px}.error{color:#b42318}
+.mobile-nav{display:none}
+@media(max-width:850px){.app{grid-template-columns:1fr}.sidebar{display:none}.topbar{padding:0 18px;height:62px}.content{padding:22px 17px 90px}.grid{grid-template-columns:1fr}.stats{gap:8px}.stat{padding:13px}.stat strong{font-size:20px}.heading h1{font-size:24px}.welcome{padding:20px}.welcome .pill{display:none}.mobile-nav{display:flex;position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);justify-content:space-around;padding:10px 5px calc(10px + env(safe-area-inset-bottom));z-index:10}.mobile-nav a{color:#60708a;text-decoration:none;text-align:center;font-size:10px}.mobile-nav a.active{color:var(--blue);font-weight:800}.mobile-nav b{display:block;font-size:18px;margin-bottom:3px}}
+@media(min-width:851px){.content{padding-top:35px}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+  <div class="brand"><div class="brand-mark">Z</div><strong>ZENOVA</strong><small>EDUCATIONS</small></div>
+  <div class="nav-label">STUDENT MENU</div>
+  <nav class="nav">
+    <a href="../" ><span class="ico">⌂</span>Home</a>
+    <a class="active" href="./"><span class="ico">▤</span>My Learning</a>
+    <a href="../explore-batches/"><span class="ico">▣</span>Explore Batches</a>
+    <a href="../live-classes/"><span class="ico">◉</span>Live Classes</a>
+    <a href="../tests/"><span class="ico">✓</span>Tests & Exams</a>
+    <a href="../materials/"><span class="ico">▧</span>Study Materials</a>
+    <a href="../performance/"><span class="ico">▥</span>My Performance</a>
+    <a href="../zenova-ai/"><span class="ico">✧</span>Zenova AI</a>
+    <a href="../profile/"><span class="ico">◎</span>My Profile</a>
+  </nav>
+  <div class="side-bottom">Your goals. Your effort. Your future.<br>Learn with Zenova.</div>
+</aside>
+<main class="main">
+  <header class="topbar"><span>ZENOVA LEARNING PLATFORM</span><div class="user"><div class="avatar" id="avatar">S</div><span id="studentName">Student</span></div></header>
+  <div class="content">
+    <div class="eyebrow">MY ACADEMIC SPACE</div>
+    <div class="heading"><div><h1 id="pageTitle">My Learning</h1><p id="pageSubtitle">Continue your enrolled batch and lessons.</p></div><button class="back" id="backBtn" hidden>← Back</button></div>
+    <section class="welcome"><div><h2>Welcome back to your learning journey</h2><p>Every lesson completed takes you one step closer to your goal.</p></div><div class="pill">ZENOVA STUDENT</div></section>
+    <div id="view"><div class="loader">Loading your enrolled batches…</div></div>
+  </div>
+</main>
+</div>
+<nav class="mobile-nav">
+<a href="../"><b>⌂</b>Home</a><a class="active" href="./"><b>▤</b>Learning</a><a href="../live-classes/"><b>◉</b>Live</a><a href="../profile/"><b>◎</b>Profile</a>
+</nav>
+<script type="module">
+import { learningAuth, learningDb } from "../../../firebase/learning-config.js";
+import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
+import { collection, doc, getDoc, getDocs, query, where } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
+
+const $ = (id) => document.getElementById(id);
+const view = $("view");
+let activeUser = null;
+let currentCourse = null;
+let currentSubject = null;
+let currentChapter = null;
+let trail = [];
+const esc = (s="") => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const setHeading = (title, subtitle) => { $("pageTitle").textContent=title; $("pageSubtitle").textContent=subtitle; };
+function setBack(show){$("backBtn").hidden=!show;}
+function showError(message){view.innerHTML=`<div class="empty"><div class="big">!</div><h3>Unable to load this section</h3><p class="error">${esc(message)}</p><button class="secondary" onclick="location.reload()">Try again</button></div>`;}
+function empty(title, message, link=false){view.innerHTML=`<div class="empty"><div class="big">▤</div><h3>${esc(title)}</h3><p>${esc(message)}</p>${link?'<a class="primary" style="display:inline-block;text-decoration:none" href="../explore-batches/">Explore Batches</a>':''}</div>`;}
+function getCourseId(enrollment){return enrollment.courseId || enrollment.batchId || enrollment.learningCourseId || "";}
+function activeEnrollment(data){return data.accessGranted===true || ["active","approved","enrolled"].includes(String(data.status||"").toLowerCase());}
+async function loadCourses(){
+  setHeading("My Learning","Your active batches, subjects, chapters and lessons."); setBack(false);
+  view.innerHTML='<div class="loader">Finding your active batches…</div>';
+  const q = query(collection(learningDb,"learningBatchEnrollments"),where("uid","==",activeUser.uid));
+  const snap = await getDocs(q);
+  const enrollments = snap.docs.map(d=>({id:d.id,...d.data()})).filter(activeEnrollment);
+  const unique = [...new Map(enrollments.map(e=>[getCourseId(e),e])).values()].filter(e=>getCourseId(e));
+  if(!unique.length){empty("No active batch yet","Once your payment is approved by the Zenova team, your batch will appear here. You can explore available batches in the meantime.",true);return;}
+  const cards = await Promise.all(unique.map(async e=>{
+    const id=getCourseId(e); let c={};
+    try{const cs=await getDoc(doc(learningDb,"learningCourses",id));if(cs.exists())c=cs.data();}catch(err){console.warn("Course read:",err);}
+    return {id,e,c};
+  }));
+  view.innerHTML=`<div class="stats">
+    <div class="stat"><small>ACTIVE BATCHES</small><strong>${cards.length}</strong></div>
+    <div class="stat"><small>YOUR STANDARD</small><strong style="font-size:16px">${esc(profileClass||"Student")}</strong></div>
+    <div class="stat"><small>LEARNING STATUS</small><strong style="font-size:16px;color:var(--green)">Active</strong></div>
+  </div><div class="section-title"><h3>Your Enrolled Batches</h3><span>${cards.length} batch${cards.length===1?"":"es"}</span></div>
+  <div class="grid">${cards.map(({id,e,c})=>`<article class="course-card">
+    <div class="course-banner"><div><small>ZENOVA LEARNING PROGRAM</small><h3>${esc(c.title||e.courseTitle||"Your Learning Batch")}</h3></div><div class="symbol">Z</div></div>
+    <div class="course-body"><div class="meta">${esc(c.className||e.className||"")} ${c.academicYear||e.academicYear?" • "+esc(c.academicYear||e.academicYear):""}</div>
+    <button class="primary" data-course="${esc(id)}">Continue Learning →</button></div></article>`).join("")}</div>`;
+  view.querySelectorAll("[data-course]").forEach(b=>b.addEventListener("click",()=>openSubjects(b.dataset.course)));
+}
+let profileClass="";
+async function openSubjects(courseId){
+  currentCourse=courseId;currentSubject=null;currentChapter=null;
+  const courseSnap=await getDoc(doc(learningDb,"learningCourses",courseId));
+  const course=courseSnap.exists()?courseSnap.data():{};
+  setHeading(course.title||"Your Batch","Choose a subject to continue learning.");setBack(true);
+  view.innerHTML='<div class="loader">Loading subjects…</div>';
+  const q=query(collection(learningDb,"learningSubjects"),where("courseId","==",courseId),where("status","==","published"));
+  const snap=await getDocs(q);const items=snap.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(a.order||0)-(b.order||0));
+  if(!items.length){empty("Subjects are being prepared","There are no published subjects in this batch yet. Please check again later.");return;}
+  view.innerHTML=`<div class="breadcrumb"><button id="crumbHome">My Learning</button> / ${esc(course.title||"Batch")} / Subjects</div>
+  <div class="section-title"><h3>Choose Your Subject</h3><span>${items.length} subjects</span></div><div class="grid">${items.map(s=>`<button class="item-card" data-subject="${esc(s.id)}"><span class="item-icon">▤</span><span class="item-copy"><strong>${esc(s.name||"Subject")}</strong><small>${esc(s.description||"View chapters and lessons")}</small></span><span class="chev">›</span></button>`).join("")}</div>`;
+  $("crumbHome").onclick=loadCourses;
+  view.querySelectorAll("[data-subject]").forEach(b=>b.onclick=()=>openChapters(b.dataset.subject,items.find(x=>x.id===b.dataset.subject)));
+}
+async function openChapters(subjectId,subject){
+  currentSubject=subject;currentChapter=null;setHeading(subject.name||"Subject","Select a chapter to start or continue.");setBack(true);
+  view.innerHTML='<div class="loader">Loading chapters…</div>';
+  const q=query(collection(learningDb,"learningChapters"),where("courseId","==",currentCourse),where("subjectId","==",subjectId),where("status","==","published"));
+  const snap=await getDocs(q);const items=snap.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(a.order||0)-(b.order||0));
+  if(!items.length){empty("No published chapters yet","Chapters will appear here when they are published by your academic team.");return;}
+  view.innerHTML=`<div class="breadcrumb"><button id="crumbHome">My Learning</button> / <button id="crumbSubject">${esc(subject.name||"Subject")}</button> / Chapters</div>
+  <div class="section-title"><h3>${esc(subject.name||"Subject")} Chapters</h3><span>${items.length} chapters</span></div><div class="grid">${items.map((c,i)=>`<button class="item-card" data-chapter="${esc(c.id)}"><span class="item-icon">${String(i+1).padStart(2,"0")}</span><span class="item-copy"><strong>${esc(c.name||"Chapter")}</strong><small>${esc(c.description||"Open lessons")}</small></span><span class="chev">›</span></button>`).join("")}</div>`;
+  $("crumbHome").onclick=loadCourses;$("crumbSubject").onclick=()=>openChapters(subjectId,subject);
+  view.querySelectorAll("[data-chapter]").forEach(b=>b.onclick=()=>openLessons(b.dataset.chapter,items.find(x=>x.id===b.dataset.chapter)));
+}
+async function openLessons(chapterId,chapter){
+  currentChapter=chapter;setHeading(chapter.name||"Chapter","Select a lesson. Complete the lessons in the order recommended by your teacher.");setBack(true);
+  view.innerHTML='<div class="loader">Loading lessons…</div>';
+  const q=query(collection(learningDb,"learningLessons"),where("courseId","==",currentCourse),where("subjectId","==",currentSubject.id),where("chapterId","==",chapterId),where("status","==","published"));
+  const snap=await getDocs(q);const items=snap.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(a.order||0)-(b.order||0));
+  if(!items.length){empty("Lessons are being prepared","No published lessons are available in this chapter yet.");return;}
+  view.innerHTML=`<div class="breadcrumb"><button id="crumbHome">My Learning</button> / <button id="crumbSubject">${esc(currentSubject.name||"Subject")}</button> / <button id="crumbChapter">${esc(chapter.name||"Chapter")}</button> / Lessons</div>
+  <div class="section-title"><h3>Lessons in this Chapter</h3><span>${items.length} lessons</span></div><div style="display:grid;gap:12px">${items.map((l,i)=>`<button class="item-card" data-lesson="${esc(l.id)}"><span class="item-icon">${l.type==="video"?"▶":l.type==="pdf"?"▧":"▤"}</span><span class="item-copy"><strong>${i+1}. ${esc(l.title||"Lesson")}</strong><small>${esc((l.type||"lesson").toUpperCase())}${l.description?" • "+esc(l.description):""}</small></span><span class="chev">›</span></button>`).join("")}</div>`;
+  $("crumbHome").onclick=loadCourses;$("crumbSubject").onclick=()=>openChapters(currentSubject.id,currentSubject);$("crumbChapter").onclick=()=>openLessons(chapterId,chapter);
+  view.querySelectorAll("[data-lesson]").forEach(b=>b.onclick=()=>playLesson(items.find(x=>x.id===b.dataset.lesson),items));
+}
+function youtubeEmbed(url){
+  try{const u=new URL(url);let id="";
+    if(u.hostname.includes("youtu.be"))id=u.pathname.slice(1);
+    else if(u.hostname.includes("youtube.com"))id=u.searchParams.get("v")||u.pathname.split("/").filter(Boolean).pop();
+    return id?`https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}`:null;
+  }catch{return null;}
+}
+function playLesson(lesson,all){
+  setHeading(lesson.title||"Lesson","Now viewing your selected lesson.");setBack(true);
+  const url=lesson.contentUrl||lesson.videoUrl||lesson.url||"";
+  const yt=youtubeEmbed(url);
+  let media='<div style="color:#dce5f5;text-align:center;padding:55px 15px;font-size:13px">No lesson content URL has been added yet.</div>';
+  if(url&&yt)media=`<iframe src="${esc(yt)}" title="${esc(lesson.title||"Lesson")}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>`;
+  else if(url&&/\.(mp4|webm|ogg)(\?.*)?$/i.test(url))media=`<video controls playsinline controlsList="nodownload" src="${esc(url)}"></video>`;
+  else if(url)media=`<div style="display:grid;place-items:center;height:100%;padding:20px;text-align:center;color:#fff"><div><div style="font-size:35px">↗</div><p>Open lesson content in a new tab</p><a class="primary" style="display:inline-block;text-decoration:none" target="_blank" rel="noopener" href="${esc(url)}">Open Lesson</a></div></div>`;
+  view.innerHTML=`<div class="breadcrumb"><button id="crumbHome">My Learning</button> / ${esc(currentSubject.name||"Subject")} / ${esc(currentChapter.name||"Chapter")} / Lesson</div>
+  <div class="player-card"><div class="video-wrap">${media}</div><h2 class="player-title">${esc(lesson.title||"Lesson")}</h2><div class="player-desc">${esc(lesson.description||"Study this lesson carefully. Use the chapter list to move to another lesson.")}</div></div>
+  <div class="section-title"><h3>Other Lessons in This Chapter</h3><span>${all.length} lessons</span></div>
+  <div style="display:grid;gap:10px">${all.filter(x=>x.id!==lesson.id).map((l,i)=>`<button class="item-card" data-other="${esc(l.id)}"><span class="item-icon">${l.type==="video"?"▶":"▤"}</span><span class="item-copy"><strong>${esc(l.title||"Lesson")}</strong><small>${esc((l.type||"lesson").toUpperCase())}</small></span><span class="chev">›</span></button>`).join("")}</div>`;
+  $("crumbHome").onclick=loadCourses;
+  view.querySelectorAll("[data-other]").forEach(b=>b.onclick=()=>playLesson(all.find(x=>x.id===b.dataset.other),all));
+}
+$("backBtn").addEventListener("click",()=>{
+  if(currentChapter)openChapters(currentSubject.id,currentSubject);
+  else if(currentSubject)openSubjects(currentCourse);
+  else loadCourses();
+});
+onAuthStateChanged(learningAuth,async user=>{
+  if(!user){location.href="../../login/";return;}
+  activeUser=user;
+  try{
+    const profile=await getDoc(doc(learningDb,"learningUsers",user.uid));
+    const data=profile.exists()?profile.data():{};
+    const name=data.name||data.fullName||user.displayName||"Student";
+    profileClass=data.className||data.standard||"";
+    $("studentName").textContent=name;$("avatar").textContent=name.trim().charAt(0).toUpperCase()||"S";
+    await loadCourses();
+  }catch(err){console.error(err);showError(err.code==="permission-denied"?"Firestore permission denied. Check the student read/list rules for learningBatchEnrollments and published academic content.":err.message||"Please try again.");}
+});
+</script>
+</body>
+</html>
