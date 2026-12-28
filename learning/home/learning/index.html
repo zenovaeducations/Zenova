@@ -366,7 +366,7 @@
   <script type="module">
     import { onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
     import { collection, doc, getDoc, getDocs, query, where } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
-    import { learningAuth, learningDb } from "../../firebase/learning-config.js";
+    import { learningAuth, learningDb } from "../../../firebase/learning-config.js";
 
     const $ = id => document.getElementById(id);
     let profile = null, activeCourse = null, activeSubject = null, activeChapter = null;
