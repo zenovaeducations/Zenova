@@ -1108,6 +1108,124 @@ h1 {
 }
 
 
+
+
+/* BIG NEW YEAR CELEBRATION LAYER */
+.newyear-celebration {
+  position:fixed;
+  inset:0;
+  z-index:50;
+  overflow:hidden;
+  pointer-events:none;
+  isolation:isolate;
+}
+.newyear-celebration::before {
+  content:"";
+  position:absolute;
+  inset:-20%;
+  opacity:.65;
+  background-image:
+    radial-gradient(circle,#ffd76c 0 2px,transparent 3px),
+    radial-gradient(circle,#fff2c2 0 1.5px,transparent 2.5px),
+    radial-gradient(circle,#e7a7ff 0 2px,transparent 3px),
+    radial-gradient(circle,#9edcff 0 2px,transparent 3px),
+    radial-gradient(circle,#ff9fbd 0 2px,transparent 3px);
+  background-size:97px 113px,137px 151px,173px 127px,211px 181px,149px 197px;
+  background-position:0 0,31px 47px,73px 19px,17px 91px,111px 63px;
+  animation:nyConfettiFall 13s linear infinite;
+}
+.newyear-celebration::after {
+  content:"HAPPY NEW YEAR 2027";
+  position:absolute;
+  left:50%;
+  top:16%;
+  transform:translate(-50%,-50%);
+  width:max-content;
+  max-width:90vw;
+  padding:clamp(12px,2vw,22px) clamp(18px,4vw,42px);
+  border:1px solid rgba(255,225,153,.72);
+  border-radius:18px;
+  background:linear-gradient(135deg,rgba(8,20,45,.93),rgba(44,31,67,.91));
+  box-shadow:0 0 35px rgba(245,207,112,.32),0 16px 45px rgba(0,0,0,.2);
+  color:#fff0b9;
+  font-size:clamp(22px,4.5vw,54px);
+  font-weight:950;
+  letter-spacing:clamp(2px,.65vw,8px);
+  text-align:center;
+  text-shadow:0 0 12px rgba(255,218,130,.75),0 3px 18px rgba(0,0,0,.4);
+  white-space:normal;
+  animation:nyTitlePulse 2.4s ease-in-out infinite;
+}
+.ny-balloons {
+  position:absolute;
+  inset:0;
+}
+.ny-balloon {
+  position:absolute;
+  bottom:-190px;
+  width:clamp(34px,4vw,62px);
+  height:clamp(45px,5.5vw,78px);
+  border-radius:52% 52% 48% 48%;
+  opacity:.88;
+  box-shadow:inset -9px -8px 13px rgba(0,0,0,.15),inset 8px 8px 13px rgba(255,255,255,.25),0 8px 20px rgba(0,0,0,.12);
+  animation:nyBalloonRise var(--rise,17s) linear infinite;
+  animation-delay:var(--delay,0s);
+}
+.ny-balloon::before {
+  content:"";
+  position:absolute;
+  left:50%;
+  bottom:-7px;
+  transform:translateX(-50%);
+  border-left:6px solid transparent;
+  border-right:6px solid transparent;
+  border-top:9px solid var(--balloon-color,#d85c7d);
+}
+.ny-balloon::after {
+  content:"";
+  position:absolute;
+  left:50%;
+  top:100%;
+  width:1px;
+  height:clamp(70px,10vw,145px);
+  background:rgba(255,255,255,.48);
+  transform-origin:top;
+  animation:nyStringSway 2.8s ease-in-out infinite alternate;
+}
+.ny-balloon:nth-child(1){left:5%;--balloon-color:#e85c7a;background:radial-gradient(circle at 30% 25%,#ffd6df,#ed5475 55%,#a92850);--rise:19s;--delay:-3s}
+.ny-balloon:nth-child(2){left:16%;width:45px;height:60px;--balloon-color:#d9a83e;background:radial-gradient(circle at 30% 25%,#fff0bb,#efc04f 55%,#a7771d);--rise:23s;--delay:-14s}
+.ny-balloon:nth-child(3){left:29%;--balloon-color:#4b8dc5;background:radial-gradient(circle at 30% 25%,#d9f2ff,#4b9bd6 55%,#24517f);--rise:17s;--delay:-8s}
+.ny-balloon:nth-child(4){left:43%;width:48px;height:65px;--balloon-color:#8b65bd;background:radial-gradient(circle at 30% 25%,#eee0ff,#a17bd2 55%,#61428e);--rise:22s;--delay:-17s}
+.ny-balloon:nth-child(5){left:57%;--balloon-color:#d9a83e;background:radial-gradient(circle at 30% 25%,#fff0bb,#efc04f 55%,#a7771d);--rise:20s;--delay:-5s}
+.ny-balloon:nth-child(6){left:70%;width:46px;height:62px;--balloon-color:#269b82;background:radial-gradient(circle at 30% 25%,#d8fff2,#42b99d 55%,#176b60);--rise:18s;--delay:-11s}
+.ny-balloon:nth-child(7){left:83%;--balloon-color:#e85c7a;background:radial-gradient(circle at 30% 25%,#ffd6df,#ed5475 55%,#a92850);--rise:24s;--delay:-19s}
+.ny-balloon:nth-child(8){left:94%;width:42px;height:57px;--balloon-color:#4b8dc5;background:radial-gradient(circle at 30% 25%,#d9f2ff,#4b9bd6 55%,#24517f);--rise:21s;--delay:-9s}
+@keyframes nyBalloonRise {
+  0%{transform:translate3d(0,0,0) rotate(-7deg)}
+  25%{transform:translate3d(24px,-30vh,0) rotate(5deg)}
+  50%{transform:translate3d(-16px,-60vh,0) rotate(-4deg)}
+  75%{transform:translate3d(20px,-90vh,0) rotate(7deg)}
+  100%{transform:translate3d(-8px,-125vh,0) rotate(-5deg)}
+}
+@keyframes nyStringSway {from{transform:rotate(-8deg)}to{transform:rotate(8deg)}}
+@keyframes nyConfettiFall {
+  from{transform:translate3d(0,-3%,0) rotate(0deg)}
+  to{transform:translate3d(-3%,12%,0) rotate(8deg)}
+}
+@keyframes nyTitlePulse {
+  0%,100%{filter:brightness(1);box-shadow:0 0 25px rgba(245,207,112,.22),0 16px 45px rgba(0,0,0,.2)}
+  50%{filter:brightness(1.25);box-shadow:0 0 55px rgba(245,207,112,.55),0 16px 45px rgba(0,0,0,.2)}
+}
+@media(max-width:700px) {
+  .newyear-celebration::after {top:12%;letter-spacing:2px}
+  .ny-balloon:nth-child(even){display:none}
+}
+@media(prefers-reduced-motion:reduce) {
+  .newyear-celebration::before,.newyear-celebration::after,.ny-balloon,.ny-balloon::after {
+    animation:none!important;
+  }
+}
+
 </style>
 </head>
 
@@ -2135,6 +2253,16 @@ onAuthStateChanged(learningAuth,async user => {
 });
 
 </script>
+
+
+<div class="newyear-celebration" aria-hidden="true">
+  <div class="ny-balloons">
+    <span class="ny-balloon"></span><span class="ny-balloon"></span>
+    <span class="ny-balloon"></span><span class="ny-balloon"></span>
+    <span class="ny-balloon"></span><span class="ny-balloon"></span>
+    <span class="ny-balloon"></span><span class="ny-balloon"></span>
+  </div>
+</div>
 
 </body>
 </html>
