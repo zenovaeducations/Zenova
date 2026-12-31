@@ -835,6 +835,279 @@ h1 {
     padding-right:12px;
   }
 }
+
+
+/* =========================================================
+   ZENOVA NEW YEAR CELEBRATION THEME — 2027
+   UI-only overrides. Existing HTML structure and JavaScript
+   functionality are intentionally preserved.
+   ========================================================= */
+
+:root {
+  --navy:#101d3b;
+  --navy-deep:#08142d;
+  --gold:#f5cf70;
+  --ink:#18233b;
+  --muted:#68758c;
+  --line:#e9e1cc;
+  --page:#fffaf0;
+  --shadow:0 14px 38px rgba(22,29,57,.10);
+}
+
+body {
+  background:
+    radial-gradient(ellipse at 85% 4%, rgba(245,207,112,.17), transparent 25%),
+    radial-gradient(ellipse at 10% 35%, rgba(224,190,116,.10), transparent 28%),
+    #fffaf0;
+}
+
+.sidebar {
+  background:
+    radial-gradient(circle at 50% 0%, rgba(245,207,112,.13), transparent 30%),
+    linear-gradient(165deg,#101d3b 0%,#09142b 72%,#171b39 100%);
+  border-right:1px solid rgba(245,207,112,.22);
+}
+
+.brand-mark {
+  border-radius:15px;
+  color:#fff2c7;
+  border:1px solid rgba(255,224,151,.65);
+  background:linear-gradient(145deg,#a77a25,#f1d27e 48%,#8e6722);
+  box-shadow:0 5px 18px rgba(245,207,112,.20);
+  text-shadow:0 1px 3px rgba(0,0,0,.3);
+}
+
+.brand-name {
+  color:#fff7df;
+  letter-spacing:2px;
+}
+
+.brand-sub { color:#d5c49a; }
+
+.nav a:hover,
+.nav a.active {
+  background:linear-gradient(90deg,rgba(245,207,112,.19),rgba(245,207,112,.06));
+  color:#fff6d9;
+}
+
+.nav a.active {
+  box-shadow:inset 3px 0 #f5cf70, 0 4px 15px rgba(0,0,0,.10);
+}
+
+.topbar {
+  background:rgba(255,252,244,.94);
+  border-bottom:1px solid #eee3c9;
+}
+
+.topbar-title { color:#18284a; }
+
+.content {
+  position:relative;
+}
+
+.eyebrow {
+  color:#a17a27;
+  letter-spacing:2.2px;
+}
+
+h1 {
+  color:#13264a;
+}
+
+.welcome-copy { color:#69758a; }
+
+.student-code {
+  border:1px solid #e7d39a;
+  background:linear-gradient(135deg,#fffdf5,#fff3ce);
+  color:#88651e;
+  box-shadow:0 5px 16px rgba(157,119,39,.07);
+}
+
+/* Celebration hero carousel */
+.banner-carousel {
+  min-height:218px;
+  border:1px solid rgba(245,207,112,.45);
+  border-radius:20px;
+  background:#0b1732;
+  box-shadow:0 17px 42px rgba(11,23,50,.18);
+}
+
+.banner-slide {
+  min-height:218px;
+  background:
+    radial-gradient(circle at 82% 22%,rgba(255,218,126,.28) 0 2px,transparent 3px),
+    radial-gradient(circle at 90% 48%,rgba(255,244,203,.85) 0 1px,transparent 2px),
+    radial-gradient(circle at 73% 72%,rgba(245,207,112,.65) 0 1.5px,transparent 3px),
+    radial-gradient(ellipse at 82% 50%,rgba(148,102,34,.32),transparent 38%),
+    linear-gradient(112deg,#08142d 0%,#142b51 52%,#33264a 100%);
+}
+
+.banner-slide::before {
+  content:"";
+  position:absolute;
+  width:280px;
+  height:280px;
+  right:5%;
+  top:-32px;
+  border-radius:50%;
+  opacity:.8;
+  background:
+    radial-gradient(circle,rgba(255,235,174,.95) 0 1px,transparent 2px) 12px 20px/37px 37px,
+    radial-gradient(circle,rgba(245,207,112,.85) 0 1.5px,transparent 3px) 0 0/53px 53px;
+  mask-image:radial-gradient(circle,black 0%,transparent 72%);
+  pointer-events:none;
+}
+
+.banner-slide::after {
+  width:230px;
+  height:230px;
+  right:8%;
+  top:-92px;
+  border:1px solid rgba(255,220,139,.45);
+  box-shadow:
+    0 0 0 16px rgba(245,207,112,.07),
+    0 0 0 34px rgba(245,207,112,.045),
+    0 0 0 55px rgba(245,207,112,.025),
+    0 0 45px rgba(245,207,112,.16);
+}
+
+.banner-kicker {
+  color:#ffe39a;
+  letter-spacing:2.5px;
+}
+
+.banner-slide h2 {
+  color:#fff8e5;
+  text-shadow:0 3px 18px rgba(0,0,0,.22);
+}
+
+.banner-slide p { color:#e2e6f0; }
+
+.banner-cta {
+  background:linear-gradient(135deg,#f5d987,#d9ad4d);
+  color:#182542;
+  border:1px solid rgba(255,246,211,.65);
+  box-shadow:0 5px 16px rgba(0,0,0,.15);
+}
+
+.banner-arrow {
+  border-color:rgba(255,230,168,.45);
+  background:rgba(255,244,213,.13);
+}
+
+.banner-dot.active { background:#ffdf91; }
+
+/* Section styling */
+.section-heading h2 { color:#17294b; }
+
+.section-heading p { color:#7b8494; }
+
+.section-link { color:#a17a27; }
+
+.schedule-panel,
+.course-card,
+.quick-card {
+  border-color:#eee4cf;
+  box-shadow:0 7px 22px rgba(31,43,69,.045);
+}
+
+.schedule-panel {
+  background:linear-gradient(145deg,#fff,#fffdf8);
+}
+
+.schedule-top {
+  background:linear-gradient(90deg,#fffaf0,#fff);
+  border-bottom-color:#f0e7d5;
+}
+
+.schedule-line {
+  background:linear-gradient(180deg,#f5d987,#b98a35);
+}
+
+.status.scheduled {
+  background:#fff5dc;
+  color:#926b20;
+}
+
+.status.live {
+  background:#e5f8ed;
+  color:#08764c;
+}
+
+.join-btn,
+.course-action {
+  background:linear-gradient(135deg,#142b51,#0a1832);
+  box-shadow:0 4px 12px rgba(16,38,74,.13);
+}
+
+.course-card {
+  overflow:hidden;
+  border-radius:16px;
+}
+
+.course-image,
+.course-image-placeholder {
+  background:linear-gradient(135deg,#0b1732,#34466a);
+}
+
+.course-title { color:#17294b; }
+
+.course-class { color:#a17a27; }
+
+.quick-card {
+  background:linear-gradient(145deg,#fff 0%,#fffdf7 100%);
+  border-radius:15px;
+}
+
+.quick-card:hover {
+  border-color:#d9bd75;
+  box-shadow:0 12px 28px rgba(126,94,31,.10);
+}
+
+.quick-icon {
+  background:linear-gradient(145deg,#fff4d4,#f3e2b3);
+  color:#87631f;
+  border:1px solid #f0dfb4;
+}
+
+.sidebar-bottom { border-top-color:rgba(245,207,112,.18); }
+
+.logout {
+  border-color:rgba(245,207,112,.26);
+  color:#f2e5c4;
+}
+
+.bottom-nav {
+  background:rgba(255,252,244,.97);
+  border-top-color:#eee3c9;
+}
+
+.bottom-nav a.active { color:#9a7428; }
+
+@media(max-width:700px) {
+  .banner-carousel,
+  .banner-slide {
+    min-height:205px;
+  }
+
+  .banner-slide {
+    background:
+      radial-gradient(circle at 88% 25%,rgba(255,218,126,.22) 0 2px,transparent 3px),
+      radial-gradient(ellipse at 88% 50%,rgba(148,102,34,.32),transparent 42%),
+      linear-gradient(112deg,#08142d 0%,#142b51 58%,#33264a 100%);
+  }
+
+  .banner-slide::before {
+    right:-75px;
+    top:-22px;
+  }
+
+  .banner-slide::after {
+    right:-70px;
+  }
+}
+
+
 </style>
 </head>
 
