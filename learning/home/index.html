@@ -836,340 +836,201 @@ h1 {
   }
 }
 
-
 /* =========================================================
-   ZENOVA NEW YEAR CELEBRATION THEME — 2027
-   UI-only overrides. Existing HTML structure and JavaScript
-   functionality are intentionally preserved.
+   ZENOVA 2027 — PREMIUM CORPORATE NEW YEAR EXPERIENCE
+   Existing dashboard CSS/markup/Firebase logic retained.
    ========================================================= */
-
 :root {
-  --navy:#101d3b;
-  --navy-deep:#08142d;
-  --gold:#f5cf70;
-  --ink:#18233b;
-  --muted:#68758c;
-  --line:#e9e1cc;
-  --page:#fffaf0;
-  --shadow:0 14px 38px rgba(22,29,57,.10);
+  --ny-ink:#071329;
+  --ny-navy:#0b1d3b;
+  --ny-gold:#e9c879;
+  --ny-cream:#fff4d7;
 }
-
-body {
-  background:
-    radial-gradient(ellipse at 85% 4%, rgba(245,207,112,.17), transparent 25%),
-    radial-gradient(ellipse at 10% 35%, rgba(224,190,116,.10), transparent 28%),
-    #fffaf0;
-}
-
-.sidebar {
-  background:
-    radial-gradient(circle at 50% 0%, rgba(245,207,112,.13), transparent 30%),
-    linear-gradient(165deg,#101d3b 0%,#09142b 72%,#171b39 100%);
-  border-right:1px solid rgba(245,207,112,.22);
-}
-
-.brand-mark {
-  border-radius:15px;
-  color:#fff2c7;
-  border:1px solid rgba(255,224,151,.65);
-  background:linear-gradient(145deg,#a77a25,#f1d27e 48%,#8e6722);
-  box-shadow:0 5px 18px rgba(245,207,112,.20);
-  text-shadow:0 1px 3px rgba(0,0,0,.3);
-}
-
-.brand-name {
-  color:#fff7df;
-  letter-spacing:2px;
-}
-
-.brand-sub { color:#d5c49a; }
-
-.nav a:hover,
-.nav a.active {
-  background:linear-gradient(90deg,rgba(245,207,112,.19),rgba(245,207,112,.06));
-  color:#fff6d9;
-}
-
-.nav a.active {
-  box-shadow:inset 3px 0 #f5cf70, 0 4px 15px rgba(0,0,0,.10);
-}
-
-.topbar {
-  background:rgba(255,252,244,.94);
-  border-bottom:1px solid #eee3c9;
-}
-
-.topbar-title { color:#18284a; }
-
-.content {
-  position:relative;
-}
-
-.eyebrow {
-  color:#a17a27;
-  letter-spacing:2.2px;
-}
-
-h1 {
-  color:#13264a;
-}
-
-.welcome-copy { color:#69758a; }
-
-.student-code {
-  border:1px solid #e7d39a;
-  background:linear-gradient(135deg,#fffdf5,#fff3ce);
-  color:#88651e;
-  box-shadow:0 5px 16px rgba(157,119,39,.07);
-}
-
-/* Celebration hero carousel */
-.banner-carousel {
-  min-height:218px;
-  border:1px solid rgba(245,207,112,.45);
-  border-radius:20px;
-  background:#0b1732;
-  box-shadow:0 17px 42px rgba(11,23,50,.18);
-}
-
-.banner-slide {
-  min-height:218px;
-  background:
-    radial-gradient(circle at 82% 22%,rgba(255,218,126,.28) 0 2px,transparent 3px),
-    radial-gradient(circle at 90% 48%,rgba(255,244,203,.85) 0 1px,transparent 2px),
-    radial-gradient(circle at 73% 72%,rgba(245,207,112,.65) 0 1.5px,transparent 3px),
-    radial-gradient(ellipse at 82% 50%,rgba(148,102,34,.32),transparent 38%),
-    linear-gradient(112deg,#08142d 0%,#142b51 52%,#33264a 100%);
-}
-
-.banner-slide::before {
-  content:"";
-  position:absolute;
-  width:280px;
-  height:280px;
-  right:5%;
-  top:-32px;
-  border-radius:50%;
-  opacity:.8;
-  background:
-    radial-gradient(circle,rgba(255,235,174,.95) 0 1px,transparent 2px) 12px 20px/37px 37px,
-    radial-gradient(circle,rgba(245,207,112,.85) 0 1.5px,transparent 3px) 0 0/53px 53px;
-  mask-image:radial-gradient(circle,black 0%,transparent 72%);
-  pointer-events:none;
-}
-
-.banner-slide::after {
-  width:230px;
-  height:230px;
-  right:8%;
-  top:-92px;
-  border:1px solid rgba(255,220,139,.45);
-  box-shadow:
-    0 0 0 16px rgba(245,207,112,.07),
-    0 0 0 34px rgba(245,207,112,.045),
-    0 0 0 55px rgba(245,207,112,.025),
-    0 0 45px rgba(245,207,112,.16);
-}
-
-.banner-kicker {
-  color:#ffe39a;
-  letter-spacing:2.5px;
-}
-
-.banner-slide h2 {
-  color:#fff8e5;
-  text-shadow:0 3px 18px rgba(0,0,0,.22);
-}
-
-.banner-slide p { color:#e2e6f0; }
-
-.banner-cta {
-  background:linear-gradient(135deg,#f5d987,#d9ad4d);
-  color:#182542;
-  border:1px solid rgba(255,246,211,.65);
-  box-shadow:0 5px 16px rgba(0,0,0,.15);
-}
-
-.banner-arrow {
-  border-color:rgba(255,230,168,.45);
-  background:rgba(255,244,213,.13);
-}
-
-.banner-dot.active { background:#ffdf91; }
-
-/* Section styling */
-.section-heading h2 { color:#17294b; }
-
-.section-heading p { color:#7b8494; }
-
-.section-link { color:#a17a27; }
-
-.schedule-panel,
-.course-card,
-.quick-card {
-  border-color:#eee4cf;
-  box-shadow:0 7px 22px rgba(31,43,69,.045);
-}
-
-.schedule-panel {
-  background:linear-gradient(145deg,#fff,#fffdf8);
-}
-
-.schedule-top {
-  background:linear-gradient(90deg,#fffaf0,#fff);
-  border-bottom-color:#f0e7d5;
-}
-
-.schedule-line {
-  background:linear-gradient(180deg,#f5d987,#b98a35);
-}
-
-.status.scheduled {
-  background:#fff5dc;
-  color:#926b20;
-}
-
-.status.live {
-  background:#e5f8ed;
-  color:#08764c;
-}
-
-.join-btn,
-.course-action {
-  background:linear-gradient(135deg,#142b51,#0a1832);
-  box-shadow:0 4px 12px rgba(16,38,74,.13);
-}
-
-.course-card {
-  overflow:hidden;
-  border-radius:16px;
-}
-
-.course-image,
-.course-image-placeholder {
-  background:linear-gradient(135deg,#0b1732,#34466a);
-}
-
-.course-title { color:#17294b; }
-
-.course-class { color:#a17a27; }
-
-.quick-card {
-  background:linear-gradient(145deg,#fff 0%,#fffdf7 100%);
-  border-radius:15px;
-}
-
-.quick-card:hover {
-  border-color:#d9bd75;
-  box-shadow:0 12px 28px rgba(126,94,31,.10);
-}
-
-.quick-icon {
-  background:linear-gradient(145deg,#fff4d4,#f3e2b3);
-  color:#87631f;
-  border:1px solid #f0dfb4;
-}
-
-.sidebar-bottom { border-top-color:rgba(245,207,112,.18); }
-
-.logout {
-  border-color:rgba(245,207,112,.26);
-  color:#f2e5c4;
-}
-
-.bottom-nav {
-  background:rgba(255,252,244,.97);
-  border-top-color:#eee3c9;
-}
-
-.bottom-nav a.active { color:#9a7428; }
-
-@media(max-width:700px) {
-  .banner-carousel,
-  .banner-slide {
-    min-height:205px;
-  }
-
-  .banner-slide {
-    background:
-      radial-gradient(circle at 88% 25%,rgba(255,218,126,.22) 0 2px,transparent 3px),
-      radial-gradient(ellipse at 88% 50%,rgba(148,102,34,.32),transparent 42%),
-      linear-gradient(112deg,#08142d 0%,#142b51 58%,#33264a 100%);
-  }
-
-  .banner-slide::before {
-    right:-75px;
-    top:-22px;
-  }
-
-  .banner-slide::after {
-    right:-70px;
-  }
-}
-
-
-
-
-/* BIG NEW YEAR CELEBRATION LAYER */
-.newyear-celebration {
+.ny-experience {
   position:fixed;
   inset:0;
-  z-index:50;
+  z-index:9999;
+  display:grid;
+  place-items:center;
   overflow:hidden;
-  pointer-events:none;
+  color:#fff;
+  background:
+    radial-gradient(ellipse at 50% 48%,rgba(43,65,102,.55),transparent 42%),
+    radial-gradient(ellipse at 50% 100%,rgba(120,81,36,.18),transparent 45%),
+    linear-gradient(135deg,#050d1e 0%,#0b1d3b 52%,#090f25 100%);
   isolation:isolate;
+  opacity:1;
+  visibility:visible;
+  transition:opacity .9s ease,visibility .9s ease;
 }
-.newyear-celebration::before {
+.ny-experience.ny-dismissed {
+  opacity:0;
+  visibility:hidden;
+  pointer-events:none;
+}
+.ny-experience::before,
+.ny-experience::after {
   content:"";
   position:absolute;
-  inset:-20%;
-  opacity:.65;
-  background-image:
-    radial-gradient(circle,#ffd76c 0 2px,transparent 3px),
-    radial-gradient(circle,#fff2c2 0 1.5px,transparent 2.5px),
-    radial-gradient(circle,#e7a7ff 0 2px,transparent 3px),
-    radial-gradient(circle,#9edcff 0 2px,transparent 3px),
-    radial-gradient(circle,#ff9fbd 0 2px,transparent 3px);
-  background-size:97px 113px,137px 151px,173px 127px,211px 181px,149px 197px;
-  background-position:0 0,31px 47px,73px 19px,17px 91px,111px 63px;
-  animation:nyConfettiFall 13s linear infinite;
-}
-.newyear-celebration::after {
-  content:"HAPPY NEW YEAR 2027";
-  position:absolute;
+  width:min(76vw,780px);
+  aspect-ratio:1;
+  border:1px solid rgba(233,200,121,.12);
+  border-radius:50%;
   left:50%;
-  top:16%;
-  transform:translate(-50%,-50%);
-  width:max-content;
-  max-width:90vw;
-  padding:clamp(12px,2vw,22px) clamp(18px,4vw,42px);
-  border:1px solid rgba(255,225,153,.72);
-  border-radius:18px;
-  background:linear-gradient(135deg,rgba(8,20,45,.93),rgba(44,31,67,.91));
-  box-shadow:0 0 35px rgba(245,207,112,.32),0 16px 45px rgba(0,0,0,.2);
-  color:#fff0b9;
-  font-size:clamp(22px,4.5vw,54px);
-  font-weight:950;
-  letter-spacing:clamp(2px,.65vw,8px);
-  text-align:center;
-  text-shadow:0 0 12px rgba(255,218,130,.75),0 3px 18px rgba(0,0,0,.4);
-  white-space:normal;
-  animation:nyTitlePulse 2.4s ease-in-out infinite;
+  top:48%;
+  transform:translate(-50%,-50%) scale(.7);
+  box-shadow:0 0 0 38px rgba(233,200,121,.025),0 0 0 86px rgba(233,200,121,.018);
+  animation:nyOrbit 12s ease-in-out infinite alternate;
+  pointer-events:none;
 }
-.ny-balloons {
+.ny-experience::after {
+  width:min(54vw,560px);
+  animation-delay:-4s;
+  opacity:.55;
+}
+.ny-canvas {
   position:absolute;
   inset:0;
+  width:100%;
+  height:100%;
+  z-index:1;
+  pointer-events:none;
 }
+.ny-grain {
+  position:absolute;
+  inset:0;
+  z-index:2;
+  opacity:.12;
+  pointer-events:none;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.25'/%3E%3C/svg%3E");
+}
+.ny-content {
+  position:relative;
+  z-index:4;
+  width:min(900px,92vw);
+  text-align:center;
+  padding:30px 18px 55px;
+  transform:translateY(24px);
+  opacity:0;
+  animation:nyReveal 1.1s .35s cubic-bezier(.2,.75,.25,1) forwards;
+}
+.ny-overline {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:13px;
+  margin-bottom:24px;
+  color:#e8d6a9;
+  font-size:clamp(9px,1.2vw,12px);
+  font-weight:750;
+  letter-spacing:clamp(2px,.45vw,5px);
+  text-transform:uppercase;
+}
+.ny-overline::before,.ny-overline::after {
+  content:"";
+  width:clamp(24px,5vw,65px);
+  height:1px;
+  background:linear-gradient(90deg,transparent,#d7b96d);
+}
+.ny-overline::after { transform:rotate(180deg); }
+.ny-year-wrap {
+  position:relative;
+  display:inline-block;
+  margin:0 auto 5px;
+}
+.ny-year {
+  position:relative;
+  display:block;
+  font-size:clamp(104px,22vw,260px);
+  line-height:.83;
+  font-weight:950;
+  letter-spacing:-.085em;
+  padding-right:.085em;
+  color:transparent;
+  background:linear-gradient(180deg,#fff8dc 2%,#f0d58e 24%,#c99a42 54%,#fff0bd 74%,#9b6c25 100%);
+  -webkit-background-clip:text;
+  background-clip:text;
+  filter:drop-shadow(0 8px 0 rgba(65,42,11,.35)) drop-shadow(0 0 28px rgba(233,200,121,.28));
+  opacity:0;
+  transform:scale(.72);
+  animation:nyYearImpact 1.25s .65s cubic-bezier(.16,1.2,.3,1) forwards;
+}
+.ny-year::after {
+  content:"";
+  position:absolute;
+  top:-10%;
+  bottom:-10%;
+  left:-45%;
+  width:24%;
+  transform:skewX(-20deg);
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.72),transparent);
+  animation:nyMetalSweep 1.5s 1.55s ease-out forwards;
+}
+.ny-title {
+  margin:25px 0 12px;
+  color:#fff8e9;
+  font-size:clamp(27px,5.2vw,62px);
+  line-height:1.05;
+  font-weight:850;
+  letter-spacing:clamp(2px,.65vw,8px);
+  text-shadow:0 4px 26px rgba(0,0,0,.38);
+  opacity:0;
+  transform:translateY(18px);
+  animation:nyTextIn .8s 1.5s ease forwards;
+}
+.ny-subtitle {
+  color:#d6ddeb;
+  font-size:clamp(12px,1.65vw,17px);
+  line-height:1.7;
+  letter-spacing:.6px;
+  opacity:0;
+  animation:nyTextIn .8s 1.9s ease forwards;
+}
+.ny-rule {
+  width:0;
+  height:1px;
+  margin:24px auto 18px;
+  background:linear-gradient(90deg,transparent,#e9c879,transparent);
+  animation:nyRuleGrow .9s 2.1s ease forwards;
+}
+.ny-brandline {
+  color:#e9c879;
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:3.5px;
+  opacity:0;
+  animation:nyTextIn .8s 2.35s ease forwards;
+}
+.ny-skip {
+  position:absolute;
+  z-index:8;
+  right:24px;
+  bottom:22px;
+  padding:10px 17px;
+  border:1px solid rgba(233,200,121,.42);
+  border-radius:999px;
+  color:#f7e9c4;
+  background:rgba(8,19,40,.48);
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:.7px;
+  cursor:pointer;
+  backdrop-filter:blur(10px);
+  transition:background .2s,border-color .2s;
+}
+.ny-skip:hover { background:rgba(233,200,121,.14);border-color:#e9c879; }
 .ny-balloon {
   position:absolute;
-  bottom:-190px;
-  width:clamp(34px,4vw,62px);
-  height:clamp(45px,5.5vw,78px);
-  border-radius:52% 52% 48% 48%;
-  opacity:.88;
-  box-shadow:inset -9px -8px 13px rgba(0,0,0,.15),inset 8px 8px 13px rgba(255,255,255,.25),0 8px 20px rgba(0,0,0,.12);
-  animation:nyBalloonRise var(--rise,17s) linear infinite;
-  animation-delay:var(--delay,0s);
+  z-index:3;
+  bottom:-180px;
+  left:var(--x);
+  width:var(--w);
+  height:calc(var(--w)*1.28);
+  border-radius:52% 48% 48% 52%;
+  opacity:0;
+  background:radial-gradient(ellipse at 30% 23%,rgba(255,255,255,.85),rgba(255,255,255,.12) 13%,transparent 27%),linear-gradient(125deg,var(--light),var(--tone) 56%,var(--shade));
+  box-shadow:inset -10px -12px 18px rgba(0,0,0,.18),0 10px 24px rgba(0,0,0,.16);
+  animation:nyBalloonFloat var(--duration) var(--delay) ease-in-out infinite;
 }
 .ny-balloon::before {
   content:"";
@@ -1179,51 +1040,50 @@ h1 {
   transform:translateX(-50%);
   border-left:6px solid transparent;
   border-right:6px solid transparent;
-  border-top:9px solid var(--balloon-color,#d85c7d);
+  border-top:10px solid var(--tone);
 }
 .ny-balloon::after {
   content:"";
   position:absolute;
-  left:50%;
   top:100%;
+  left:50%;
   width:1px;
-  height:clamp(70px,10vw,145px);
-  background:rgba(255,255,255,.48);
+  height:clamp(55px,9vw,120px);
+  background:linear-gradient(rgba(255,255,255,.55),rgba(255,255,255,.04));
   transform-origin:top;
-  animation:nyStringSway 2.8s ease-in-out infinite alternate;
+  animation:nyString 2.5s ease-in-out infinite alternate;
 }
-.ny-balloon:nth-child(1){left:5%;--balloon-color:#e85c7a;background:radial-gradient(circle at 30% 25%,#ffd6df,#ed5475 55%,#a92850);--rise:19s;--delay:-3s}
-.ny-balloon:nth-child(2){left:16%;width:45px;height:60px;--balloon-color:#d9a83e;background:radial-gradient(circle at 30% 25%,#fff0bb,#efc04f 55%,#a7771d);--rise:23s;--delay:-14s}
-.ny-balloon:nth-child(3){left:29%;--balloon-color:#4b8dc5;background:radial-gradient(circle at 30% 25%,#d9f2ff,#4b9bd6 55%,#24517f);--rise:17s;--delay:-8s}
-.ny-balloon:nth-child(4){left:43%;width:48px;height:65px;--balloon-color:#8b65bd;background:radial-gradient(circle at 30% 25%,#eee0ff,#a17bd2 55%,#61428e);--rise:22s;--delay:-17s}
-.ny-balloon:nth-child(5){left:57%;--balloon-color:#d9a83e;background:radial-gradient(circle at 30% 25%,#fff0bb,#efc04f 55%,#a7771d);--rise:20s;--delay:-5s}
-.ny-balloon:nth-child(6){left:70%;width:46px;height:62px;--balloon-color:#269b82;background:radial-gradient(circle at 30% 25%,#d8fff2,#42b99d 55%,#176b60);--rise:18s;--delay:-11s}
-.ny-balloon:nth-child(7){left:83%;--balloon-color:#e85c7a;background:radial-gradient(circle at 30% 25%,#ffd6df,#ed5475 55%,#a92850);--rise:24s;--delay:-19s}
-.ny-balloon:nth-child(8){left:94%;width:42px;height:57px;--balloon-color:#4b8dc5;background:radial-gradient(circle at 30% 25%,#d9f2ff,#4b9bd6 55%,#24517f);--rise:21s;--delay:-9s}
-@keyframes nyBalloonRise {
-  0%{transform:translate3d(0,0,0) rotate(-7deg)}
-  25%{transform:translate3d(24px,-30vh,0) rotate(5deg)}
-  50%{transform:translate3d(-16px,-60vh,0) rotate(-4deg)}
-  75%{transform:translate3d(20px,-90vh,0) rotate(7deg)}
-  100%{transform:translate3d(-8px,-125vh,0) rotate(-5deg)}
+.ny-balloon.b1{--x:4%;--w:45px;--tone:#b93d58;--light:#ffd1d8;--shade:#6f1831;--duration:19s;--delay:-3s}
+.ny-balloon.b2{--x:14%;--w:61px;--tone:#bd8b32;--light:#fff0bd;--shade:#77501a;--duration:24s;--delay:-13s}
+.ny-balloon.b3{--x:27%;--w:38px;--tone:#3e78a9;--light:#d7f1ff;--shade:#183b67;--duration:21s;--delay:-8s}
+.ny-balloon.b4{--x:72%;--w:54px;--tone:#9870b9;--light:#f0ddff;--shade:#50306f;--duration:22s;--delay:-17s}
+.ny-balloon.b5{--x:85%;--w:64px;--tone:#bd8b32;--light:#fff0bd;--shade:#77501a;--duration:20s;--delay:-6s}
+.ny-balloon.b6{--x:94%;--w:39px;--tone:#248d7a;--light:#d7fff1;--shade:#145044;--duration:25s;--delay:-19s}
+@keyframes nyReveal{to{opacity:1;transform:translateY(0)}}
+@keyframes nyYearImpact{0%{opacity:0;transform:scale(.72);filter:blur(12px)}70%{opacity:1;transform:scale(1.045)}100%{opacity:1;transform:scale(1);filter:drop-shadow(0 8px 0 rgba(65,42,11,.35)) drop-shadow(0 0 28px rgba(233,200,121,.28))}}
+@keyframes nyMetalSweep{0%{left:-45%;opacity:0}20%{opacity:1}100%{left:130%;opacity:0}}
+@keyframes nyTextIn{to{opacity:1;transform:translateY(0)}}
+@keyframes nyRuleGrow{to{width:min(360px,65vw)}}
+@keyframes nyOrbit{to{transform:translate(-50%,-50%) scale(1.08) rotate(18deg)}}
+@keyframes nyBalloonFloat{
+  0%{opacity:0;transform:translate3d(0,0,0) rotate(-8deg)}
+  8%{opacity:.9}
+  50%{transform:translate3d(30px,-62vh,0) rotate(8deg)}
+  92%{opacity:.85}
+  100%{opacity:0;transform:translate3d(-20px,-135vh,0) rotate(-7deg)}
 }
-@keyframes nyStringSway {from{transform:rotate(-8deg)}to{transform:rotate(8deg)}}
-@keyframes nyConfettiFall {
-  from{transform:translate3d(0,-3%,0) rotate(0deg)}
-  to{transform:translate3d(-3%,12%,0) rotate(8deg)}
+@keyframes nyString{from{transform:rotate(-9deg)}to{transform:rotate(9deg)}}
+@media(max-width:600px){
+  .ny-content{padding-bottom:75px}
+  .ny-overline{margin-bottom:28px}
+  .ny-title{letter-spacing:2px;margin-top:24px}
+  .ny-skip{right:50%;transform:translateX(50%);bottom:18px;white-space:nowrap}
+  .ny-balloon.b2,.ny-balloon.b5{--w:42px}
 }
-@keyframes nyTitlePulse {
-  0%,100%{filter:brightness(1);box-shadow:0 0 25px rgba(245,207,112,.22),0 16px 45px rgba(0,0,0,.2)}
-  50%{filter:brightness(1.25);box-shadow:0 0 55px rgba(245,207,112,.55),0 16px 45px rgba(0,0,0,.2)}
-}
-@media(max-width:700px) {
-  .newyear-celebration::after {top:12%;letter-spacing:2px}
-  .ny-balloon:nth-child(even){display:none}
-}
-@media(prefers-reduced-motion:reduce) {
-  .newyear-celebration::before,.newyear-celebration::after,.ny-balloon,.ny-balloon::after {
-    animation:none!important;
-  }
+@media(prefers-reduced-motion:reduce){
+  .ny-experience *,.ny-experience::before,.ny-experience::after{animation:none!important;transition:none!important}
+  .ny-content{opacity:1;transform:none}
+  .ny-year,.ny-title,.ny-subtitle,.ny-brandline{opacity:1;transform:none}
 }
 
 </style>
@@ -2255,14 +2115,120 @@ onAuthStateChanged(learningAuth,async user => {
 </script>
 
 
-<div class="newyear-celebration" aria-hidden="true">
-  <div class="ny-balloons">
-    <span class="ny-balloon"></span><span class="ny-balloon"></span>
-    <span class="ny-balloon"></span><span class="ny-balloon"></span>
-    <span class="ny-balloon"></span><span class="ny-balloon"></span>
-    <span class="ny-balloon"></span><span class="ny-balloon"></span>
+<!-- Premium New Year 2027 intro. Separate from the existing dashboard logic. -->
+<section class="ny-experience" id="nyExperience" aria-label="Happy New Year 2027 celebration">
+  <canvas class="ny-canvas" id="nyFireworks" aria-hidden="true"></canvas>
+  <div class="ny-grain" aria-hidden="true"></div>
+  <span class="ny-balloon b1" aria-hidden="true"></span>
+  <span class="ny-balloon b2" aria-hidden="true"></span>
+  <span class="ny-balloon b3" aria-hidden="true"></span>
+  <span class="ny-balloon b4" aria-hidden="true"></span>
+  <span class="ny-balloon b5" aria-hidden="true"></span>
+  <span class="ny-balloon b6" aria-hidden="true"></span>
+  <div class="ny-content">
+    <div class="ny-overline">ZENOVA EDUCATIONS PRESENTS</div>
+    <div class="ny-year-wrap"><span class="ny-year">2027</span></div>
+    <h2 class="ny-title">HAPPY NEW YEAR</h2>
+    <p class="ny-subtitle">A new year. A new beginning. A brighter future.</p>
+    <div class="ny-rule"></div>
+    <div class="ny-brandline">DREAM • LEARN • ACHIEVE</div>
   </div>
-</div>
+  <button class="ny-skip" id="nySkip" type="button">ENTER ZENOVA&nbsp; →</button>
+</section>
+<script>
+/* Isolated canvas fireworks. Does not touch Firebase or dashboard handlers. */
+(() => {
+  const layer = document.getElementById("nyExperience");
+  const canvas = document.getElementById("nyFireworks");
+  const skip = document.getElementById("nySkip");
+  if (!layer || !canvas || !skip) return;
+
+  const ctx = canvas.getContext("2d");
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let width = 0, height = 0, raf = 0, running = true;
+  let particles = [], rockets = [], lastLaunch = 0;
+  const palette = ["#f5d98f","#fff1c7","#d9b66d","#f3a9b7","#a8d9ee","#d6c0f4"];
+
+  function resize() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    width = window.innerWidth; height = window.innerHeight;
+    canvas.width = Math.floor(width*dpr);
+    canvas.height = Math.floor(height*dpr);
+    canvas.style.width = width+"px";
+    canvas.style.height = height+"px";
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+  }
+  function launch() {
+    rockets.push({
+      x: width*(.16+Math.random()*.68),
+      y: height*(.72+Math.random()*.22),
+      vx:(Math.random()-.5)*1.2,
+      vy:-(5+Math.random()*3.2),
+      target:height*(.12+Math.random()*.38),
+      color:palette[Math.floor(Math.random()*palette.length)],
+      trail:[]
+    });
+  }
+  function burst(x,y,color) {
+    const count = 64 + Math.floor(Math.random()*45);
+    for(let i=0;i<count;i++){
+      const a=(Math.PI*2*i)/count + Math.random()*.08;
+      const speed=1.1+Math.random()*4.1;
+      particles.push({
+        x,y,vx:Math.cos(a)*speed,vy:Math.sin(a)*speed,
+        gravity:.025+Math.random()*.035,
+        alpha:1,decay:.008+Math.random()*.009,
+        radius:.8+Math.random()*1.7,color,
+        twinkle:Math.random()>.65
+      });
+    }
+  }
+  function draw(now) {
+    if(!running || layer.classList.contains("ny-dismissed")) return;
+    ctx.clearRect(0,0,width,height);
+    if(now-lastLaunch>650+Math.random()*650){launch();lastLaunch=now;}
+
+    rockets=rockets.filter(r=>{
+      r.trail.push({x:r.x,y:r.y});
+      if(r.trail.length>7)r.trail.shift();
+      r.x+=r.vx;r.y+=r.vy;r.vy+=.045;
+      ctx.beginPath();
+      r.trail.forEach((p,i)=>{if(i===0)ctx.moveTo(p.x,p.y);else ctx.lineTo(p.x,p.y)});
+      ctx.strokeStyle=r.color;ctx.globalAlpha=.55;ctx.lineWidth=1.5;ctx.stroke();ctx.globalAlpha=1;
+      if(r.y<=r.target || r.vy>-.2){burst(r.x,r.y,r.color);return false;}
+      return true;
+    });
+
+    particles=particles.filter(p=>{
+      p.x+=p.vx;p.y+=p.vy;p.vy+=p.gravity;p.vx*=.992;p.alpha-=p.decay;
+      if(p.alpha<=0)return false;
+      ctx.globalAlpha=Math.max(0,p.alpha);
+      ctx.fillStyle=p.color;
+      ctx.shadowBlur=p.twinkle?12:5;ctx.shadowColor=p.color;
+      ctx.beginPath();ctx.arc(p.x,p.y,p.radius,0,Math.PI*2);ctx.fill();
+      ctx.shadowBlur=0;ctx.globalAlpha=1;
+      return true;
+    });
+    raf=requestAnimationFrame(draw);
+  }
+  function close() {
+    layer.classList.add("ny-dismissed");
+    running=false;
+    cancelAnimationFrame(raf);
+    window.setTimeout(()=>layer.remove(),1000);
+  }
+  skip.addEventListener("click",close);
+  window.addEventListener("resize",resize);
+  resize();
+  if(reduceMotion) {
+    layer.classList.add("ny-dismissed");
+    window.setTimeout(()=>layer.remove(),950);
+  } else {
+    raf=requestAnimationFrame(draw);
+    window.setTimeout(close,10500);
+  }
+})();
+</script>
 
 </body>
 </html>
