@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#10264a">
+<title>Zenova Book Store</title>
+<style>
+:root{--navy:#10264a;--deep:#091a34;--gold:#e8c66c;--ink:#18243a;--muted:#718096;--line:#e6eaf0;--bg:#f5f7fb;--green:#08764c;--shadow:0 18px 48px rgba(16,38,74,.09)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}.hiddaxen{display:none!important}
+.topbar{height:70px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 max(22px,calc((100vw - 1180px)/2));position:sticky;top:0;z-index:10}.brand{display:flex;align-items:center;gap:11px;color:var(--navy);font-weight:900;letter-spacing:1.5px}.brand-mark{width:39px;height:39px;border-radius:12px;background:var(--navy);color:var(--gold);display:grid;place-items:center;font-size:21px}.top-link{color:var(--navy);font-size:13px;text-decoration:none;font-weight:700}
+.wrap{max-width:1180px;margin:auto;padding:34px 22px 70px}.crumb{font-size:12px;color:var(--muted);margin-bottom:22px}.crumb a{color:#987629;text-decoration:none}.hero{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:22px;padding:34px;box-shadow:var(--shadow)}.book-stage{min-height:430px;border-radius:18px;background:radial-gradient(circle at 50% 40%,#fff 0,#f2f5fa 55%,#e8edf5 100%);display:grid;place-items:center;overflow:hidden}.book-stage img{width:min(82%,390px);max-height:390px;object-fit:contain;filter:drop-shadow(0 22px 22px rgba(20,35,60,.2))}.book-placeholder{font-size:90px;color:#b4c0d2}.eyebrow{color:#9a792d;font-size:11px;font-weight:850;letter-spacing:2px;text-transform:uppercase}.product h1{font-size:clamp(30px,4vw,44px);line-height:1.12;color:var(--navy);margin:12px 0}.desc{font-size:13px;color:var(--muted);line-height:1.8;white-space:pre-line}.price{font-size:32px;font-weight:900;color:var(--navy);margin:24px 0 6px}.price-note{font-size:11px;color:var(--muted)}.qty-row{display:flex;align-items:center;gap:12px;margin:22px 0}.qty{display:flex;align-items:center;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff}.qty button{border:0;background:#f3f5f8;width:38px;height:38px;font-size:18px;color:var(--navy)}.qty span{width:42px;text-align:center;font-weight:800}.primary{border:0;border-radius:10px;background:linear-gradient(135deg,#17345e,#0b1b35);color:#fff;padding:14px 22px;font-weight:800;box-shadow:0 8px 18px rgba(16,38,74,.16)}.primary:disabled{opacity:.5;cursor:not-allowed}.secondary{border:1px solid #d9e0ea;border-radius:9px;background:#fff;color:var(--navy);padding:11px 15px;font-weight:750}.trust{display:flex;gap:18px;flex-wrap:wrap;color:#66758b;font-size:11px;margin-top:20px}.trust span:before{content:"✓";color:var(--green);font-weight:900;margin-right:6px}
+.section{margin-top:30px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:26px;box-shadow:0 8px 24px rgba(16,38,74,.04)}.section h2{font-size:20px;color:var(--navy);margin:0 0 6px}.sub{color:var(--muted);font-size:12px;line-height:1.6;margin:0 0 20px}.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.step{background:#f8f9fc;border:1px solid var(--line);border-radius:12px;padding:15px}.step b{display:block;color:var(--navy);font-size:12px;margin-bottom:5px}.step span{font-size:11px;color:var(--muted);line-height:1.5}
+.checkout-grid{display:grid;grid-template-columns:1fr 340px;gap:22px;align-items:start}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.field{display:flex;flex-direction:column;gap:7px}.field.full{grid-column:1/-1}.field label{font-size:11px;font-weight:800;color:#42516a}.field input,.field select,.field textarea{width:100%;border:1px solid #dce2eb;border-radius:9px;padding:12px 13px;background:#fff;color:var(--ink);outline:none;font-size:13px}.field input:focus,.field select:focus,.field textarea:focus{border-color:#b99548;box-shadow:0 0 0 3px rgba(232,198,108,.16)}.field textarea{min-height:82px;resize:vertical}.required{color:#c0392b}.summary{position:sticky;top:90px}.summary-line{display:flex;justify-content:space-between;gap:10px;padding:11px 0;border-bottom:1px solid #eef0f4;font-size:12px;color:#657187}.summary-line strong{color:var(--navy)}.summary-total{display:flex;justify-content:space-between;padding:17px 0;font-size:15px;font-weight:900;color:var(--navy)}
+.qr-box{border:1px dashed #cbd4e1;border-radius:14px;padding:18px;text-align:center;background:#fbfcfe}.qr-box img{width:min(100%,260px);max-height:280px;object-fit:contain;background:#fff;border-radius:8px}.qr-missing{padding:35px 10px;color:#8a96a8;font-size:12px}.qr-instructions{font-size:12px;color:#59677c;line-height:1.65;margin:12px 0}.upload{border:1px dashed #c5cfdd;border-radius:11px;padding:15px;background:#fafbfd}.preview{width:100%;max-height:230px;object-fit:contain;margin-top:10px;border-radius:8px}.status-msg{font-size:12px;line-height:1.5;margin-top:12px}.success{color:var(--green)}.error{color:#b42318}.notice{background:#fff8e6;border:1px solid #f1dfad;color:#735719;border-radius:10px;padding:12px;font-size:11px;line-height:1.55;margin-top:14px}
+#orderSuccess{border:1px solid #bfe4d1;background:#f0fbf5;border-radius:15px;padding:22px;color:#155c3e}#orderSuccess h3{margin:0 0 8px}
+@media(max-width:850px){.hero{gap:25px;padding:23px}.book-stage{min-height:330px}.checkout-grid{grid-template-columns:1fr}.summary{position:static}}
+@media(max-width:600px){.wrap{padding:20px 13px 45px}.hero{grid-template-columns:1fr;padding:14px;gap:20px}.book-stage{min-height:280px}.book-stage img{max-height:270px}.product{padding:4px 5px 12px}.section{padding:18px 14px}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.steps{grid-template-columns:1fr}.topbar{padding:0 15px;height:62px}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><div class="brand-mark">Z</div><span>ZENOVA <small style="font-size:9px;letter-spacing:2px;color:#8b7540">BOOK STORE</small></span></div>
+  <a class="top-link" href="../">← Back to Learning</a>
+</header>
+<main class="wrap">
+  <div class="crumb"><a href="../">Home</a> / Book Store / Product</div>
+  <section class="hero">
+    <div class="book-stage">
+      <img id="bookImage" src="./book.png" alt="Zenova book" onerror="this.style.display='none';document.getElementById('bookFallback').classList.remove('hidden')">
+      <div id="bookFallback" class="book-placeholder hidden">📘</div>
+    </div>
+    <div class="product">
+      <div class="eyebrow">ZENOVA LEARNING ESSENTIALS</div>
+      <h1 id="bookTitle">Zenova Scholars – The Last 500 Hours</h1>
+      <p class="desc" id="bookDescription"></p>
+      <div class="price" id="priceText">₹0</div>
+      <div class="price-note">Final amount is calculated from the quantity selected.</div>
+      <div class="qty-row"><b style="font-size:12px">Quantity</b><div class="qty"><button id="minusQty" type="button" aria-label="Decrease quantity">−</button><span id="quantity">1</span><button id="plusQty" type="button" aria-label="Increase quantity">+</button></div></div>
+      <button class="primary" id="buyButton" type="button">Proceed to order →</button>
+      <div class="trust"><span>Secure order record</span><span>Payment verification</span><span>Delivery details saved</span></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>How ordering works</h2><p class="sub">Complete your delivery details, pay using the Zenova QR code and submit your payment proof.</p>
+    <div class="steps">
+      <div class="step"><b>01 · Enter delivery details</b><span>Provide your contact number and complete shipping address.</span></div>
+      <div class="step"><b>02 · Scan and pay</b><span>Download the QR image, scan it in your UPI app and pay the displayed amount.</span></div>
+      <div class="step"><b>03 · Upload proof</b><span>Upload your payment screenshot and submit the order for verification.</span></div>
+    </div>
+  </section>
+
+  <section class="section hidden" id="checkoutSection">
+    <h2>Delivery & payment</h2><p class="sub">Enter accurate details so Zenova can contact you and deliver the book.</p>
+    <div class="checkout-grid">
+      <div>
+        <form id="orderForm">
+          <div class="form-grid">
+            <div class="field"><label>Student / Customer name <i class="required">*</i></label><input name="customerName" id="customerName" required maxlength="100" autocomplete="name"></div>
+            <div class="field"><label>Phone number <i class="required">*</i></label><input name="phone" id="phone" required inputmode="numeric" pattern="[0-9]{10}" maxlength="10" placeholder="10-digit mobile number"></div>
+            <div class="field"><label>Alternate phone number</label><input name="alternatePhone" id="alternatePhone" inputmode="numeric" pattern="[0-9]{10}" maxlength="10"></div>
+            <div class="field"><label>Email address</label><input name="email" id="email" type="email" autocomplete="email"></div>
+            <div class="field full"><label>House / street / full address <i class="required">*</i></label><textarea name="address" id="address" required maxlength="500" autocomplete="street-address" placeholder="House number, street, area and nearby landmark"></textarea></div>
+            <div class="field"><label>Village / City <i class="required">*</i></label><input name="city" id="city" required></div>
+            <div class="field"><label>Taluk <i class="required">*</i></label><input name="taluk" id="taluk" required></div>
+            <div class="field"><label>District <i class="required">*</i></label><input name="district" id="district" required></div>
+            <div class="field"><label>State <i class="required">*</i></label><input name="state" id="state" value="Karnataka" required></div>
+            <div class="field"><label>PIN code <i class="required">*</i></label><input name="pincode" id="pincode" required inputmode="numeric" pattern="[0-9]{6}" maxlength="6" placeholder="6-digit PIN code"></div>
+            <div class="field"><label>Landmark</label><input name="landmark" id="landmark" placeholder="Nearby landmark"></div>
+          </div>
+        </form>
+
+        <div class="section" style="padding:18px;margin-top:20px;box-shadow:none">
+          <h2 style="font-size:17px">Pay using UPI QR</h2>
+          <p class="sub">Download this QR code, scan it using any supported UPI app and pay the exact order total.</p>
+          <div class="qr-box">
+            <img id="payImage" src="./pay.png" alt="Zenova payment QR code" onerror="this.style.display='none';document.getElementById('qrFallback').classList.remove('hidden')">
+            <div id="qrFallback" class="qr-missing hidden">pay.png not found. Upload your payment QR image beside this HTML file.</div>
+            <div style="font-size:11px;color:#68758c;margin-top:8px">Zenova official payment QR</div>
+            <button class="secondary" type="button" id="downloadQR" style="margin-top:12px">↓ Download QR code</button>
+          </div>
+          <p class="qr-instructions"><b>Payment instructions:</b> Open your UPI app → Scan the downloaded QR → Verify the recipient → Pay the exact amount shown in the order summary → Take a screenshot of the successful payment.</p>
+          <div class="form-grid">
+            <div class="field"><label>UPI transaction ID / UTR <i class="required">*</i></label><input id="transactionId" required maxlength="80" placeholder="Enter UTR / transaction reference"></div>
+            <div class="field"><label>Name shown in payment app <i class="required">*</i></label><input id="payerName" required maxlength="100" placeholder="Payer name"></div>
+            <div class="field full"><label>Payment screenshot <i class="required">*</i></label>
+              <div class="upload"><input type="file" id="paymentScreenshot" accept="image/png,image/jpeg,image/webp" required><div style="font-size:10px;color:#7b8798;margin-top:6px">Upload a clear screenshot of the successful payment. JPG, PNG or WebP; maximum 8 MB.</div><img id="screenshotPreview" class="preview hidden" alt="Payment screenshot preview"></div>
+            </div>
+          </div>
+          <div class="notice">Please verify the QR recipient and amount before paying. Never share your UPI PIN or OTP. Your order remains pending until Zenova verifies the payment.</div>
+          <button class="primary" id="submitOrder" type="button" style="width:100%;margin-top:18px">Submit book order</button>
+          <div id="formMessage" class="status-msg" role="status"></div>
+        </div>
+      </div>
+
+      <aside class="section summary">
+        <h2 style="font-size:17px">Order summary</h2>
+        <div class="summary-line"><span>Book</span><strong id="summaryTitle">Zenova Study Book</strong></div>
+        <div class="summary-line"><span>Unit price</span><strong id="summaryUnit">₹0</strong></div>
+        <div class="summary-line"><span>Quantity</span><strong id="summaryQty">1</strong></div>
+        <div class="summary-line"><span>Delivery</span><strong id="deliveryText">Confirmed by Zenova</strong></div>
+        <div class="summary-total"><span>Total payable</span><span id="summaryTotal">₹0</span></div>
+        <p style="font-size:10px;color:#78859a;line-height:1.6">Delivery charges, if applicable, will be confirmed by Zenova before dispatch. Pay only the amount communicated by Zenova.</p>
+      </aside>
+    </div>
+  </section>
+
+  <section id="orderSuccess" class="hidden" style="margin-top:24px">
+    <h3>Order submitted successfully</h3>
+    <p id="successText" style="font-size:13px;line-height:1.6;margin:0"></p>
+  </section>
+</main>
+
+<script type="module">
+import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
+import { addDoc, collection, doc, getDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
+import { learningAuth, learningDb } from "../../../firebase/learning-config.js";
+
+/* ===================== STORE CONFIGURATION =====================
+   Book price is configured below as ₹290.
+   Keep the payment QR image as pay.png beside this HTML file.
+   Keep the product image as book.png beside this HTML file.
+   Do not put a private ImgBB account password here.
+   =============================================================== */
+const BOOK_TITLE = "Zenova Scholars – The Last 500 Hours";
+const BOOK_PRICE = 290;
+const BOOK_DESCRIPTION = `THE LAST 500 HOURS
+THE ULTIMATE SSLC 625/625 MISSION 2026–27
+ZENOVA EDUCATIONS
+
+The final stage of your SSLC journey begins now. The next 500 hours are not just about studying; they are about discipline, determination, consistency and transforming your preparation into exceptional results.
+
+The Last 500 Hours is a specially designed academic preparation and execution book for SSLC students appearing for the Karnataka SSLC Board Examination 2027. It provides a structured, date-wise study plan covering all six subjects: Mathematics, Science, Social Science, Kannada, English and Hindi.
+
+Designed around the three preparatory examinations and the final board examination, this book helps students utilise every available preparation day effectively. It provides dedicated daily study targets, intensive Saturday practice sessions, Sunday self-evaluation, chapter-wise revision, question-solving exercises and systematic performance analysis.
+
+Every week is designed to strengthen concepts, improve answer-writing skills, eliminate mistakes and build examination confidence. Every preparatory examination becomes an opportunity to identify weaknesses, while the days between examinations become valuable opportunities to improve.
+
+The final examination period is equally important. Students will be guided to utilise the gaps between individual board examinations strategically, focusing on the next subject rather than following a common timetable.
+
+This is more than a timetable. It is a complete preparation strategy that tells students what to study, when to study, how much to practise and how to evaluate their progress.
+
+Five hundred hours. Six subjects. One extraordinary goal.
+
+Your preparation is in your hands. Make every hour count. Chase excellence. Fight for every mark.
+
+YOUR MISSION: 625/625
+PLAN. PRACTISE. EVALUATE. IMPROVE. ACHIEVE.
+
+ZENOVA EDUCATIONS — Turning Preparation into Performance.`;
+const IMGBB_API_KEY = "PASTE_YOUR_IMGBB_API_KEY_HERE"; // Add your key locally before publishing.
+const MAX_SCREENSHOT_BYTES = 8 * 1024 * 1024;
+const $ = id => document.getElementById(id);
+let currentUser = null;
+let profile = {};
+let quantity = 1;
+
+const money = value => new Intl.NumberFormat("en-IN",{style:"currency",currency:"INR",maximumFractionDigits:0}).format(value);
+$("bookTitle").textContent = BOOK_TITLE;
+$("bookDescription").textContent = BOOK_DESCRIPTION;
+$("priceText").textContent = BOOK_PRICE > 0 ? money(BOOK_PRICE) : "Price not configured";
+$("summaryTitle").textContent = BOOK_TITLE;
+
+function updateSummary(){
+  const total = BOOK_PRICE * quantity;
+  $("quantity").textContent = quantity;
+  $("summaryQty").textContent = quantity;
+  $("summaryUnit").textContent = money(BOOK_PRICE);
+  $("summaryTotal").textContent = money(total);
+  $("buyButton").disabled = BOOK_PRICE <= 0;
+  $("buyButton").title = BOOK_PRICE <= 0 ? "Set BOOK_PRICE in the script before accepting orders" : "";
+}
+updateSummary();
+
+$("minusQty").addEventListener("click",()=>{quantity=Math.max(1,quantity-1);updateSummary()});
+$("plusQty").addEventListener("click",()=>{quantity=Math.min(10,quantity+1);updateSummary()});
+$("buyButton").addEventListener("click",()=>{
+  $("checkoutSection").classList.remove("hidden");
+  $("checkoutSection").scrollIntoView({behavior:"smooth",block:"start"});
+});
+$("downloadQR").addEventListener("click",()=>{
+  const a=document.createElement("a");a.href="./pay.png";a.download="Zenova-Payment-QR.png";document.body.appendChild(a);a.click();a.remove();
+});
+
+onAuthStateChanged(learningAuth,async user=>{
+  if(!user){window.location.href="../login/";return;}
+  currentUser=user;
+  try{
+    const snap=await getDoc(doc(learningDb,"learningUsers",user.uid));
+    if(snap.exists()){
+      profile=snap.data();
+      $("customerName").value=profile.studentName||profile.name||profile.fullName||"";
+      $("phone").value=(profile.phoneNumber||profile.phone||user.phoneNumber||"").replace(/\D/g,"").slice(-10);
+      $("email").value=profile.email||user.email||"";
+      $("district").value=profile.district||"";
+      $("taluk").value=profile.taluk||"";
+      $("city").value=profile.village||profile.city||"";
+      $("state").value=profile.state||"Karnataka";
+      $("address").value=profile.address||"";
+      $("pincode").value=profile.pincode||profile.pinCode||"";
+    }else{
+      $("customerName").value=user.displayName||"";
+      $("email").value=user.email||"";
+      $("phone").value=(user.phoneNumber||"").replace(/\D/g,"").slice(-10);
+    }
+  }catch(err){console.warn("Could not prefill student profile",err);}
+});
+
+function showMessage(message,type="error"){
+  $("formMessage").textContent=message;
+  $("formMessage").className="status-msg "+type;
+}
+$("paymentScreenshot").addEventListener("change",()=>{
+  const file=$("paymentScreenshot").files?.[0];
+  if(!file){$("screenshotPreview").classList.add("hidden");return;}
+  if(file.size>MAX_SCREENSHOT_BYTES){showMessage("Screenshot is larger than 8 MB. Please choose a smaller image.");$("paymentScreenshot").value="";return;}
+  if(!["image/jpeg","image/png","image/webp"].includes(file.type)){showMessage("Please upload a JPG, PNG or WebP screenshot.");$("paymentScreenshot").value="";return;}
+  $("screenshotPreview").src=URL.createObjectURL(file);
+  $("screenshotPreview").classList.remove("hidden");
+  showMessage("");
+});
+
+async function uploadScreenshotToImgBB(file){
+  if(!IMGBB_API_KEY || IMGBB_API_KEY==="PASTE_YOUR_IMGBB_API_KEY_HERE") throw new Error("Add your ImgBB API key in the store configuration before accepting orders.");
+  const data=new FormData();
+  data.append("image",file);
+  const response=await fetch(`https://api.imgbb.com/1/upload?key=${encodeURIComponent(IMGBB_API_KEY)}`,{method:"POST",body:data});
+  const result=await response.json();
+  if(!response.ok || !result?.success || !result?.data?.url) throw new Error(result?.error?.message||"Screenshot upload failed. Please retry.");
+  return {url:result.data.url,displayUrl:result.data.display_url||result.data.url,deleteUrl:result.data.delete_url||""};
+}
+
+$("submitOrder").addEventListener("click",async()=>{
+  if(!currentUser){showMessage("Please sign in again.");return;}
+  if(BOOK_PRICE<=0){showMessage("Store price is not configured. Please contact Zenova.");return;}
+  const form=$("orderForm");
+  if(!form.reportValidity()) return;
+  const transactionId=$("transactionId").value.trim();
+  const payerName=$("payerName").value.trim();
+  const screenshot=$("paymentScreenshot").files?.[0];
+  if(!transactionId||!payerName){showMessage("Enter the transaction ID and payer name.");return;}
+  if(!screenshot){showMessage("Please upload your successful payment screenshot.");return;}
+  if(screenshot.size>MAX_SCREENSHOT_BYTES){showMessage("Screenshot must be 8 MB or smaller.");return;}
+  const phone=$("phone").value.trim(), alternatePhone=$("alternatePhone").value.trim();
+  if(!/^\d{10}$/.test(phone)){showMessage("Enter a valid 10-digit phone number.");return;}
+  if(alternatePhone && !/^\d{10}$/.test(alternatePhone)){showMessage("Alternate phone must contain 10 digits.");return;}
+  if(!/^\d{6}$/.test($("pincode").value.trim())){showMessage("Enter a valid 6-digit PIN code.");return;}
+
+  const button=$("submitOrder");
+  button.disabled=true;button.textContent="Uploading screenshot…";showMessage("Uploading your payment screenshot securely…","success");
+  try{
+    const uploaded=await uploadScreenshotToImgBB(screenshot);
+    button.textContent="Saving order…";
+    const order={
+      orderType:"book",
+      productId:"zenova-study-book",
+      productTitle:BOOK_TITLE,
+      quantity,
+      unitPrice:BOOK_PRICE,
+      subtotal:BOOK_PRICE*quantity,
+      deliveryCharge:null,
+      totalAmount:BOOK_PRICE*quantity,
+      currency:"INR",
+      uid:currentUser.uid,
+      customerName:$("customerName").value.trim(),
+      email:$("email").value.trim(),
+      phone,
+      alternatePhone,
+      address:$("address").value.trim(),
+      villageOrCity:$("city").value.trim(),
+      taluk:$("taluk").value.trim(),
+      district:$("district").value.trim(),
+      state:$("state").value.trim(),
+      pincode:$("pincode").value.trim(),
+      landmark:$("landmark").value.trim(),
+      paymentMethod:"UPI_QR",
+      transactionId,
+      payerName,
+      paymentScreenshotUrl:uploaded.url,
+      paymentScreenshotDisplayUrl:uploaded.displayUrl,
+      paymentStatus:"pending",
+      orderStatus:"pending_verification",
+      createdAt:serverTimestamp(),
+      updatedAt:serverTimestamp()
+    };
+    const ref=await addDoc(collection(learningDb,"learningBookOrders"),order);
+    $("checkoutSection").classList.add("hidden");
+    $("orderSuccess").classList.remove("hidden");
+    $("successText").textContent=`Your order reference is ${ref.id}. Payment verification is pending. Zenova will contact you on ${phone} regarding confirmation and delivery.`;
+    $("orderSuccess").scrollIntoView({behavior:"smooth"});
+  }catch(error){
+    console.error("Book order submission failed:",error);
+    showMessage(error.message||"Could not submit the order. Please try again.");
+  }finally{
+    button.disabled=false;button.textContent="Submit book order";
+  }
+});
+</script>
+</body>
+</html>
